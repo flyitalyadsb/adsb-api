@@ -41,7 +41,7 @@
     },
     {
       "name": "flights",
-      "description": "Flight history: the flights the network saw (departure and arrival airport, times, duration), built every night from its own tracks since 2026-10-23; yesterday and earlier; not airline schedules. How far back depends on the plan. On Fleet the aircraft and callsign answers also carry today's flights, from takeoffs and landings detected in real time. https://flyitalyadsb.com/data/api/docs/endpoints/#observed-flights"
+      "description": "Flight history: the flights the network saw (departure and arrival airport, times, duration), built every night from its own tracks since 2026-10-23; yesterday and earlier; not airline schedules. How far back depends on the plan. On the Production plan the aircraft and callsign answers also carry today's flights, from takeoffs and landings detected in real time. https://flyitalyadsb.com/data/api/docs/endpoints/#observed-flights"
     },
     {
       "name": "keys",
@@ -57,11 +57,11 @@
     },
     {
       "name": "webhooks",
-      "description": "Signed push alerts on the same events, paid plans only; on Fleet also the takeoffs and landings of the watched aircraft. https://flyitalyadsb.com/data/api/docs/alerts/"
+      "description": "Signed push alerts on the same events, paid plans only; on the Production plan also the takeoffs and landings of the watched aircraft. https://flyitalyadsb.com/data/api/docs/alerts/"
     },
     {
       "name": "watch",
-      "description": "The aircraft the account watches for takeoff and landing webhooks (Fleet 25). Not counted as requests. https://flyitalyadsb.com/data/api/docs/alerts/#aircraft"
+      "description": "The aircraft the account watches for takeoff and landing webhooks (Production 25). Not counted as requests. https://flyitalyadsb.com/data/api/docs/alerts/#aircraft"
     }
   ],
   "paths": {
@@ -1764,7 +1764,7 @@
     "/v2/flights/callsign/{callsign}": {
       "get": {
         "summary": "Flight history of a callsign, and its usual routes",
-        "description": "The flights of a callsign the network observed in the last days, newest first, and its usual routes (`usual`, with how many times each was flown). The callsign takes the same forms as /v2/callsign, so a flight number works too (matched_as/matched_value say which form matched). A callsign with no flights answers 200 with count 0. How far back `days` can go depends on the plan: https://flyitalyadsb.com/data/api/docs/endpoints/#observed-flights-depth. On Fleet the JSON answer also carries `today`: the flights since `since` (today, UTC), from takeoffs and landings detected in real time, with an estimated arrival time for an aircraft in flight; on other plans `today` is {available: false, error, plans}. These answers are cached privately for at most 15 seconds. https://flyitalyadsb.com/data/api/docs/endpoints/#todays-flights",
+        "description": "The flights of a callsign the network observed in the last days, newest first, and its usual routes (`usual`, with how many times each was flown). The callsign takes the same forms as /v2/callsign, so a flight number works too (matched_as/matched_value say which form matched). A callsign with no flights answers 200 with count 0. How far back `days` can go depends on the plan: https://flyitalyadsb.com/data/api/docs/endpoints/#observed-flights-depth. On the Production plan the JSON answer also carries `today`: the flights since `since` (today, UTC), from takeoffs and landings detected in real time, with an estimated arrival time for an aircraft in flight; on other plans `today` is {available: false, error, plans}. These answers are cached privately for at most 15 seconds. https://flyitalyadsb.com/data/api/docs/endpoints/#todays-flights",
         "tags": [
           "flights"
         ],
@@ -1845,7 +1845,7 @@
     "/v2/flights/icao/{hex}": {
       "get": {
         "summary": "Flight history of one aircraft (flight log)",
-        "description": "One aircraft's flight history (the flights the network saw) between two UTC days (default the last 7 available days, at most 31 per request), newest first, with a summary (flights, minutes, airports) for flight hours. An aircraft with no flights in the period answers 200 with count 0. `format=csv` returns the same flights as a CSV flight log (text/csv), one row per flight, oldest first. How far back `from` can go depends on the plan (403 code flights-depth beyond it, not counted): https://flyitalyadsb.com/data/api/docs/endpoints/#observed-flights-depth. On Fleet the JSON answer also carries `today`: the flights since `since` (today, UTC), from takeoffs and landings detected in real time, with an estimated arrival time for an aircraft in flight; on other plans `today` is {available: false, error, plans}. These answers are cached privately for at most 15 seconds. https://flyitalyadsb.com/data/api/docs/endpoints/#todays-flights",
+        "description": "One aircraft's flight history (the flights the network saw) between two UTC days (default the last 7 available days, at most 31 per request), newest first, with a summary (flights, minutes, airports) for flight hours. An aircraft with no flights in the period answers 200 with count 0. `format=csv` returns the same flights as a CSV flight log (text/csv), one row per flight, oldest first. How far back `from` can go depends on the plan (403 code flights-depth beyond it, not counted): https://flyitalyadsb.com/data/api/docs/endpoints/#observed-flights-depth. On the Production plan the JSON answer also carries `today`: the flights since `since` (today, UTC), from takeoffs and landings detected in real time, with an estimated arrival time for an aircraft in flight; on other plans `today` is {available: false, error, plans}. These answers are cached privately for at most 15 seconds. https://flyitalyadsb.com/data/api/docs/endpoints/#todays-flights",
         "tags": [
           "flights"
         ],
@@ -1952,7 +1952,7 @@
     "/v2/flights/reg/{reg}": {
       "get": {
         "summary": "Flight history of one aircraft, by registration",
-        "description": "One aircraft's flight history (the flights the network saw) between two UTC days (default the last 7 available days, at most 31 per request), newest first, with a summary (flights, minutes, airports) for flight hours. An aircraft with no flights in the period answers 200 with count 0. `format=csv` returns the same flights as a CSV flight log (text/csv), one row per flight, oldest first. How far back `from` can go depends on the plan (403 code flights-depth beyond it, not counted): https://flyitalyadsb.com/data/api/docs/endpoints/#observed-flights-depth. On Fleet the JSON answer also carries `today`: the flights since `since` (today, UTC), from takeoffs and landings detected in real time, with an estimated arrival time for an aircraft in flight; on other plans `today` is {available: false, error, plans}. These answers are cached privately for at most 15 seconds. https://flyitalyadsb.com/data/api/docs/endpoints/#todays-flights",
+        "description": "One aircraft's flight history (the flights the network saw) between two UTC days (default the last 7 available days, at most 31 per request), newest first, with a summary (flights, minutes, airports) for flight hours. An aircraft with no flights in the period answers 200 with count 0. `format=csv` returns the same flights as a CSV flight log (text/csv), one row per flight, oldest first. How far back `from` can go depends on the plan (403 code flights-depth beyond it, not counted): https://flyitalyadsb.com/data/api/docs/endpoints/#observed-flights-depth. On the Production plan the JSON answer also carries `today`: the flights since `since` (today, UTC), from takeoffs and landings detected in real time, with an estimated arrival time for an aircraft in flight; on other plans `today` is {available: false, error, plans}. These answers are cached privately for at most 15 seconds. https://flyitalyadsb.com/data/api/docs/endpoints/#todays-flights",
         "tags": [
           "flights"
         ],
@@ -2572,7 +2572,7 @@
       },
       "post": {
         "summary": "Create a webhook",
-        "description": "Paid plans only, at most 5 per account. The URL must be https on port 443 or 8443 and resolve only to public addresses. The answer carries the signing secret, shown this once. An area webhook has lat, lon and dist (capped by the plan's radius) and area kinds. A webhook for the watched aircraft (Fleet) has kinds takeoff and/or landing and no area: it receives flight.takeoff, flight.landing and flight.landing_retracted for every aircraft in /v2/watch. https://flyitalyadsb.com/data/api/docs/alerts/#aircraft",
+        "description": "Paid plans only, at most 5 per account. The URL must be https on port 443 or 8443 and resolve only to public addresses. The answer carries the signing secret, shown this once. An area webhook has lat, lon and dist (capped by the plan's radius) and area kinds. A webhook for the watched aircraft (Production) has kinds takeoff and/or landing and no area: it receives flight.takeoff, flight.landing and flight.landing_retracted for every aircraft in /v2/watch. https://flyitalyadsb.com/data/api/docs/alerts/#aircraft",
         "tags": [
           "webhooks"
         ],
@@ -2699,7 +2699,7 @@
             "$ref": "#/components/responses/Unauthorized"
           },
           "403": {
-            "description": "Webhooks are for paid plans (code \"paid-plan-required\"); takeoff and landing webhooks are for the plan with watched aircraft, Fleet (code \"watch-plan-required\").",
+            "description": "Webhooks are for paid plans (code \"paid-plan-required\"); takeoff and landing webhooks are for the plan with watched aircraft, Production (code \"watch-plan-required\").",
             "content": {
               "application/json": {
                 "schema": {
@@ -3035,7 +3035,7 @@
       },
       "post": {
         "summary": "Watch aircraft",
-        "description": "Adds up to 50 aircraft in one request, by ICAO address, registration or callsign. Fleet only (up to 25). An aircraft already on the list counts in already_watched. All or nothing: an invalid aircraft (400) or one over the plan's max (409) adds none. Not counted as a request. https://flyitalyadsb.com/data/api/docs/alerts/#aircraft",
+        "description": "Adds up to 50 aircraft in one request, by ICAO address, registration or callsign. Production plan only (up to 25). An aircraft already on the list counts in already_watched. All or nothing: an invalid aircraft (400) or one over the plan's max (409) adds none. Not counted as a request. https://flyitalyadsb.com/data/api/docs/alerts/#aircraft",
         "tags": [
           "watch"
         ],
@@ -3122,7 +3122,7 @@
             "$ref": "#/components/responses/Unauthorized"
           },
           "403": {
-            "description": "The plan has no watched aircraft (code \"watch-plan-required\", with plans): Fleet has them.",
+            "description": "The plan has no watched aircraft (code \"watch-plan-required\", with plans): the Production plan has them.",
             "content": {
               "application/json": {
                 "schema": {
@@ -3484,7 +3484,7 @@
     },
     "flightAlert": {
       "post": {
-        "summary": "A takeoff or landing of a watched aircraft, sent to a takeoff/landing webhook (Fleet)",
+        "summary": "A takeoff or landing of a watched aircraft, sent to a takeoff/landing webhook (Production)",
         "description": "Signed and retried like trafficEvent. Detected in real time from the network's receivers, best effort: a takeoff or landing the network does not see is not sent. One alert per aircraft and kind every 20 minutes (circuits). A landing deduced from the aircraft disappearing near a field comes about 2.5 minutes after its last signal; if the aircraft is seen flying again within 10 minutes, flight.landing_retracted follows (same event_id), only to the webhooks that got the landing. Events detected more than 15 minutes earlier are never sent. https://flyitalyadsb.com/data/api/docs/alerts/#aircraft",
         "tags": [
           "webhooks"
@@ -3555,7 +3555,7 @@
     },
     "headers": {
       "X-FIA-Plan": {
-        "description": "The key's plan (free, feeder, starter, pro, fleet, enterprise).",
+        "description": "The key's plan (free, feeder, starter, pro, production, enterprise).",
         "schema": {
           "type": "string"
         }
@@ -3972,7 +3972,7 @@
         "description": "Today's flights (JSON answers of /v2/flights/icao, /hex, /reg, /callsign). https://flyitalyadsb.com/data/api/docs/endpoints/#todays-flights",
         "oneOf": [
           {
-            "title": "Today (Fleet)",
+            "title": "Today (Production)",
             "type": "object",
             "required": [
               "available",
@@ -4850,7 +4850,7 @@
           },
           "max": {
             "type": "integer",
-            "description": "The plan's maximum: Fleet 25, Enterprise 250, other plans 0."
+            "description": "The plan's maximum: Production 25, Enterprise 250, other plans 0."
           },
           "added": {
             "type": "integer",
