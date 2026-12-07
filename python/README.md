@@ -39,7 +39,7 @@ Every method is one request on your key; the account calls through `request()` (
 | Method | Endpoint | Returns |
 | --- | --- | --- |
 | `near(lat, lon, radius_km)` | `/lat/{lat}/lon/{lon}/dist/{km}` | `AircraftList`: every aircraft within the radius, anywhere on Earth |
-| `world()` | `/lat/0/lon/0/dist/20040` | `AircraftList`: the whole world in one request (Pro and Fleet plans) |
+| `world()` | `/lat/0/lon/0/dist/20040` | `AircraftList`: the whole world in one request (Pro and Production plans) |
 | `by_icao(icao)` | `/icao/{hex}` | `Aircraft`, or `None` if it isn't seen now |
 | `by_callsign(callsign)` | `/callsign/{callsign}` | `Aircraft` or `None` |
 | `by_registration(registration)` | `/reg/{reg}` | `Aircraft` or `None` |
@@ -85,10 +85,10 @@ Choose mostly by area: each request asks for the aircraft in a circle, and the l
 | Free | €0 | 30 | 300,000 | up to 500 km | last 7 days | not included |
 | Starter | €9 | 60 | 1,000,000 | up to 1,000 km | last 30 days | 10 km, 6 h window |
 | Pro | €49 | 300 | 10,000,000 | whole world | last 90 days | 50 km, 24 h |
-| Fleet | €149 | 300 | 10,000,000 | whole world | the whole archive | 50 km, 24 h |
+| Production | €149 | 300 | 10,000,000 | whole world | the whole archive | 50 km, 24 h |
 
 - The Free plan also has a cap of 100 requests a minute per IP.
-- Fleet adds a list of up to 25 watched aircraft, with a webhook at every takeoff and landing.
+- Production adds a list of up to 25 watched aircraft, with a webhook at every takeoff and landing, the freshest answers (the live picture re-read at least every 0.5 s, 0.8 s on Pro) and the highest priority: it is served first when the servers are at full load.
 - More than 25 aircraft, more volume, an SLA or reselling the data as an API or feed: [get in touch](https://flyitalyadsb.com/contact/?utm_source=pypi&utm_campaign=python-client).
 - A paid plan raises the limits of the key you already have.
 - Requests refused for a limit are not counted, and nothing is ever billed beyond the plan.
