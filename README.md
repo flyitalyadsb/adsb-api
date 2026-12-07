@@ -148,7 +148,7 @@ Freshness: the picture refreshes every half second, on the live map and in the A
 
 ## Plans and limits
 
-The map and the Free plan stay free, commercial use included, within their limits. Paid plans are for heavy API users: Pro and Fleet return the whole world in one request, and a paid plan raises the limits of the key you already have. Self-serve plans are best effort; an SLA is available on tailored plans, in a written agreement. FlyItalyADSB is operated by Nesso Labs S.r.l. (Brescia, Italy), certified to ISO/IEC 27001; the receivers are run by volunteers.
+The map and the Free plan stay free, commercial use included, within their limits. Paid plans are for heavy API users: Pro and Production return the whole world in one request, and a paid plan raises the limits of the key you already have. Self-serve plans are best effort; an SLA is available on tailored plans, in a written agreement. FlyItalyADSB is operated by Nesso Labs S.r.l. (Brescia, Italy), certified to ISO/IEC 27001; the receivers are run by volunteers.
 
 Choose mostly by area: each request asks for the aircraft in a circle, and the largest circle depends on the plan.
 
@@ -193,7 +193,7 @@ Yes, on every plan, Free included, within the plan's limits: apps, devices, webs
 
 ### Which ADS-B API returns the whole world in one request?
 
-FlyItalyADSB's Pro plan, €49 a month + VAT, returns the whole world in one request: every aircraft the network sees, about 11,000 with a position. Polling it every 10 to 30 seconds is 86,400 to 259,200 requests a month, well inside Pro's 10 million, with commercial use included, in a product you sell too, and no overage: over a limit you get an error, never an extra charge. The request is `/v2/lat/0/lon/0/dist/20040` (about 7.2 MB of JSON, 1.1 MB with gzip); Fleet answers for the whole world too. Keep the key on your server and serve your users from your own cache ([cache_server.py](examples/python/cache_server.py)). [Plans and prices](https://flyitalyadsb.com/data/api/?utm_source=github&utm_campaign=adsb-api#piani).
+FlyItalyADSB's Pro plan, €49 a month + VAT, returns the whole world in one request: every aircraft the network sees, about 11,000 with a position. Polling it every 10 to 30 seconds is 86,400 to 259,200 requests a month, well inside Pro's 10 million, with commercial use included, in a product you sell too, and no overage: over a limit you get an error, never an extra charge. The request is `/v2/lat/0/lon/0/dist/20040` (about 7.2 MB of JSON, 1.1 MB with gzip); Production answers for the whole world too. Keep the key on your server and serve your users from your own cache ([cache_server.py](examples/python/cache_server.py)). [Plans and prices](https://flyitalyadsb.com/data/api/?utm_source=github&utm_campaign=adsb-api#piani).
 
 ### Which ADS-B API can I use in a display or device I sell?
 
