@@ -16,6 +16,9 @@ node --check examples/node/near.mjs
 echo "== Shell example passes shellcheck"
 shellcheck examples/curl.sh scripts/checks.sh
 
+echo "== Claude Code plugin and agent skill match python/ (scripts/build_plugin.py)"
+python3 scripts/build_plugin.py --check
+
 echo "== OpenAPI copy is valid JSON and OpenAPI 3"
 python3 -c "import json,sys; d=json.load(open('openapi/openapi.json')); sys.exit(0 if str(d['openapi']).startswith('3.') and d['paths'] else 'not an OpenAPI 3 spec')"
 

@@ -15,10 +15,13 @@ from __future__ import annotations
 import argparse
 import csv
 import io
+import errno
 import json
 import math
 import os
+import stat
 import sys
+import tempfile
 import time
 import urllib.parse
 from contextlib import redirect_stdout
@@ -46,6 +49,9 @@ DEFAULT_LIMIT = 50
 MAX_LIMIT = 1000
 #: login --wait polls at most this long by default: under the 2 minutes of a Claude Code Bash call.
 LOGIN_WAIT_S = 110.0
+#: How this copy was installed, for the User-Agent and the login's name: None from PyPI,
+#: "plugin" when it runs as the Claude Code plugin's bin/flyitalyadsb (scripts/build_plugin.py).
+CHANNEL: Optional[str] = None
 
 # Environment variables that say an AI agent runs us, and its name (None: the variable's value).
 _AGENT_ENV: Tuple[Tuple[str, Optional[str]], ...] = (
@@ -60,12 +66,26 @@ _AGENT_ENV: Tuple[Tuple[str, Optional[str]], ...] = (
 )
 
 
+def _on(env: Mapping[str, str], name: str) -> bool:
+    value = (env.get(name) or "").strip()
+    return bool(value) and value.lower() not in ("0", "false", "no")
+
+
 def detect_agent(env: Mapping[str, str]) -> Optional[str]:
-    """The AI agent this runs under, from its environment variables; None for a person."""
+    """The AI agent this runs under, from its environment variables; None for a person.
+
+    AI_AGENT first, the agent's own name for itself: its first word, without the version
+    (Claude Code sets e.g. ``claude-code_2-1-345_agent``). Then each agent's own variables.
+    """
     for name, agent in _AGENT_ENV:
-        value = (env.get(name) or "").strip()
-        if value and value.lower() not in ("0", "false", "no"):
-            return agent or _slug(value) or "agent"
+        if not _on(env, name):
+            continue
+        if agent is None:
+            word = env[name].strip().replace("/", "_").replace(" ", "_").split("_")[0]
+            agent = _slug(word) or "agent"
+        if agent == "claude-code" and _on(env, "CLAUDE_CODE_REMOTE"):
+            agent = "claude-code-web"
+        return agent
     if any(k.startswith("COPILOT_AGENT_") for k in env):
         return "copilot"
     return None
@@ -211,18 +231,63 @@ def config_dir(env: Mapping[str, str]) -> Path:
     return Path(base) / "flyitalyadsb"
 
 
-class Credentials:
-    """credentials.json: the key from the login, its email, and a login in progress. Mode 0600."""
+def config_dirs(env: Mapping[str, str]) -> List[Path]:
+    """config_dir, then a private folder in the temp dir: agent sandboxes (Codex's, Claude Code's)
+    often let commands write only the project and the temp dir, and the project is no place for a
+    key. An explicit $FLYITALYADSB_CONFIG_DIR is the only place."""
+    first = config_dir(env)
+    if env.get(CONFIG_DIR_ENV):
+        return [first]
+    owner = str(os.getuid()) if hasattr(os, "getuid") else (env.get("USERNAME") or "user")
+    return [first, Path(env.get("TMPDIR") or tempfile.gettempdir()) / f"flyitalyadsb-{owner}"]
 
-    def __init__(self, path: Path) -> None:
-        self.path = path
+
+#: The write errors of a read-only or sandboxed folder, where the next folder may work.
+_NOT_WRITABLE = (errno.EROFS, errno.EACCES, errno.EPERM)
+
+
+def _private_dir(folder: Path) -> None:
+    """Create the folder 0700, and refuse one that someone else owns or can read (a shared temp dir)."""
+    folder.mkdir(parents=True, exist_ok=True)
+    try:
+        os.chmod(folder, 0o700)
+    except OSError:
+        pass
+    if hasattr(os, "getuid"):
+        st = folder.stat()
+        if st.st_uid != os.getuid() or stat.S_IMODE(st.st_mode) & 0o077:
+            raise PermissionError(errno.EACCES, "not a private folder", str(folder))
+
+
+class Credentials:
+    """credentials.json: the key from the login, its email, and a login in progress. Mode 0600.
+
+    Read from the most recently written of the folders in config_dirs; written to the first that
+    takes it."""
+
+    def __init__(self, paths: Sequence[Path]) -> None:
+        self.paths = list(paths)
+        self.path = self.paths[0]
         self.data: Dict[str, Any] = {}
-        try:
-            loaded = json.loads(path.read_text(encoding="utf-8"))
+        found = []
+        for p in self.paths:
+            try:
+                found.append((p.stat().st_mtime, p))
+            except OSError:
+                pass
+        for _mtime, p in sorted(found, key=lambda t: t[0], reverse=True):
+            try:
+                loaded = json.loads(p.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
             if isinstance(loaded, dict):
-                self.data = loaded
-        except (OSError, ValueError):
-            pass
+                self.data, self.path = loaded, p
+                break
+
+    @property
+    def fallback(self) -> bool:
+        """True when the login sits in the temp dir because the config folder could not be written."""
+        return len(self.paths) > 1 and self.path != self.paths[0]
 
     def get(self, name: str) -> Any:
         return self.data.get(name)
@@ -233,16 +298,32 @@ class Credentials:
                 self.data.pop(k, None)
             else:
                 self.data[k] = v
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        try:
-            os.chmod(self.path.parent, 0o700)
-        except OSError:
-            pass
-        tmp = self.path.with_name(self.path.name + ".tmp")
+        # The folder it came from first, then the others in order.
+        order = [self.path] + [p for p in self.paths if p != self.path]
+        failures = []
+        for path in order:
+            try:
+                self._write(path)
+            except OSError as exc:
+                if exc.errno not in _NOT_WRITABLE:
+                    raise
+                failures.append(f"{path.parent} ({exc.strerror or exc})")
+                continue
+            self.path = path
+            return
+        first = self.paths[0].parent
+        raise CliError("config-not-writable", "can't save the login: " + "; ".join(failures),
+                       next_step=f"This environment blocks writes there. Ask the user to allow writes to {first}, or "
+                                 f"to set {CONFIG_DIR_ENV} to a private folder outside the project; or the user sets "
+                                 f"{API_KEY_ENV} (never paste the key into the chat).")
+
+    def _write(self, path: Path) -> None:
+        _private_dir(path.parent)
+        tmp = path.with_name(path.name + ".tmp")
         fd = os.open(str(tmp), os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
         with os.fdopen(fd, "w", encoding="utf-8") as f:
             json.dump(self.data, f, indent=2)
-        os.replace(tmp, self.path)
+        os.replace(tmp, path)
 
 
 # --------------------------------------------------------------------------- context
@@ -264,12 +345,13 @@ class Ctx:
         self.format = fmt
         self.base_url = (env.get(BASE_URL_ENV) or BASE_URL).rstrip("/")
         self.site_url = (env.get(SITE_URL_ENV) or SITE_URL).rstrip("/")
-        self.creds = Credentials(config_dir(env) / "credentials.json")
+        self.creds = Credentials([d / "credentials.json" for d in config_dirs(env)])
         self.requests: List[Dict[str, str]] = []
         self._client: Optional[Client] = None
         ua = f"flyitalyadsb-cli/{__version__}"
-        #: Ours, before the library's: flyitalyadsb-cli/<v> (<agent>) flyitalyadsb-python/<v>.
-        self.user_agent = f"{ua} ({self.agent})" if self.agent else ua
+        tags = "; ".join(t for t in (self.agent, CHANNEL) if t)
+        #: Ours, before the library's: flyitalyadsb-cli/<v> (<agent>; <channel>) flyitalyadsb-python/<v>.
+        self.user_agent = f"{ua} ({tags})" if tags else ua
 
     @property
     def human(self) -> bool:
@@ -358,6 +440,10 @@ def _truncate(data: Dict[str, Any], key: str, limit: Optional[int]) -> Dict[str,
     return out
 
 
+def _iso_utc(t: float) -> str:
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t))
+
+
 def _aircraft(data: Any, args: argparse.Namespace, center: Optional[Tuple[float, float]] = None) -> Dict[str, Any]:
     """A live list: ``ac`` becomes ``aircraft``, nearest first around ``center``, at most --limit."""
     if not isinstance(data, dict):
@@ -369,7 +455,14 @@ def _aircraft(data: Any, args: argparse.Namespace, center: Optional[Tuple[float,
             if isinstance(lat, (int, float)) and isinstance(lon, (int, float)):
                 a["distance_km"] = round(_haversine_km(center[0], center[1], float(lat), float(lon)), 2)
         ac.sort(key=lambda a: a.get("distance_km", math.inf))
-    body = {k: v for k, v in data.items() if k not in ("ac", "count", "total")}
+    body: Dict[str, Any] = {}
+    for k, v in data.items():
+        if k in ("ac", "count", "total"):
+            continue
+        body[k] = v
+        if k == "now" and isinstance(v, (int, float)) and not isinstance(v, bool):
+            # Agents misread Unix times (12 hours off, seen in tests): the same moment, readable.
+            body["now_utc"] = _iso_utc(float(v))
     body["aircraft"] = ac
     body["total"] = data.get("total") if isinstance(data.get("total"), int) else len(ac)
     out = _truncate(body, "aircraft", _limit(args))
@@ -646,6 +739,8 @@ def cmd_login(ctx: Ctx, a: argparse.Namespace) -> Any:
         return _whoami(ctx, "login")
     if a.email and not a.wait:
         email = a.email.strip().lower()
+        # Somewhere to keep the login before asking for one: a login started and not saved can't be finished.
+        ctx.creds.update()
         status, body = _site_post(ctx, "/oauth/agent/identity",
                                   {"type": "service_auth", "login_hint": email, "lang": a.lang,
                                    "client_name": _client_name(ctx)})
@@ -672,7 +767,8 @@ def cmd_login(ctx: Ctx, a: argparse.Namespace) -> Any:
 
 
 def _client_name(ctx: Ctx) -> str:
-    return f"flyitalyadsb CLI ({ctx.agent})" if ctx.agent else "flyitalyadsb CLI"
+    name = f"flyitalyadsb CLI {CHANNEL}" if CHANNEL else "flyitalyadsb CLI"
+    return f"{name} ({ctx.agent})" if ctx.agent else name
 
 
 def _poll(ctx: Ctx, timeout: float) -> Any:
@@ -721,6 +817,10 @@ def _whoami(ctx: Ctx, how: str = "whoami") -> Any:
     })
     if out["plan"] == "free":
         out["paid_plans"] = "flyitalyadsb plans"
+    if how == "login" and ctx.creds.fallback:
+        out["saved_in"] = str(ctx.creds.path)
+        out["note"] = ("the config folder is read-only here, so the login is saved in the temp folder: "
+                       "it lasts until that folder is cleared")
     return out
 
 
@@ -823,6 +923,7 @@ FIELDS: Tuple[Tuple[str, str], ...] = (
     ("dbFlags", "bit 0 military, 1 interesting, 2 PIA, 3 LADD"),
     ("distance_km", "added by this CLI: distance from the point asked for (near)"),
     ("now", "Unix time the answer was built"),
+    ("now_utc", "the same moment as now, ISO 8601 in UTC (added by the CLI)"),
 )
 
 
@@ -1058,7 +1159,7 @@ def render(ctx: Ctx, result: Any) -> str:
         return buf.getvalue().rstrip("\n")
     # table, for a person
     if rows is not None and isinstance(result, dict):
-        head = {k: v for k, v in result.items() if not isinstance(v, (list, dict)) and k not in ("now",)}
+        head = {k: v for k, v in result.items() if not isinstance(v, (list, dict)) and k not in ("now", "now_utc")}
         top = "  ".join(f"{k}: {_cell(v)}" for k, v in head.items())
         text = (top + "\n" if top else "") + _table(rows)
         if result.get("truncated"):

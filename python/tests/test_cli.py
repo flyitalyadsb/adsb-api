@@ -70,6 +70,7 @@ def test_near_is_json_nearest_first_with_distance(api: FakeApi, tmp_path: Path) 
     assert "distance_km" not in doc["aircraft"][2]
     assert (doc["count"], doc["total"], doc["truncated"]) == (3, 3, False)
     assert doc["center"] == {"lat": 45.46, "lon": 9.19} and doc["radius_km"] == 60
+    assert doc["now"] == 1797000000.5 and doc["now_utc"] == "2026-12-11T14:40:00Z"
     assert api.last["headers"]["x-api-key"] == KEY
     assert api.last["headers"]["user-agent"].startswith(f"flyitalyadsb-cli/{cli.__version__} flyitalyadsb-python/")
 
@@ -96,6 +97,13 @@ def test_agent_is_named_in_the_user_agent(api: FakeApi, tmp_path: Path) -> None:
     json.loads(out)  # an agent at a terminal still gets JSON
     assert "flyitalyadsb-cli/" in api.last["headers"]["user-agent"]
     assert "(claude-code)" in api.last["headers"]["user-agent"]
+
+
+def test_the_plugin_says_so_in_the_user_agent(api: FakeApi, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(cli, "CHANNEL", "plugin")
+    api.add("GET", "/v2/mil?fields=light", reply(200, {"ac": [], "count": 0, "total": 0}))
+    code, _, _ = run(api, tmp_path, "mil", extra_env={"CLAUDECODE": "1"})
+    assert code == 0 and "(claude-code; plugin)" in api.last["headers"]["user-agent"]
 
 
 def test_a_person_at_a_terminal_gets_a_table(api: FakeApi, tmp_path: Path) -> None:
@@ -391,8 +399,86 @@ def test_help_and_version_exit_0(api: FakeApi, tmp_path: Path) -> None:
 
 def test_detect_agent() -> None:
     assert cli.detect_agent({}) is None
-    assert cli.detect_agent({"AI_AGENT": "Some Agent/2"}) == "some-agent-2"
+    assert cli.detect_agent({"AI_AGENT": "Some-Agent/2.0"}) == "some-agent"
+    assert cli.detect_agent({"AI_AGENT": "claude-code_2-1-345_agent", "CLAUDECODE": "1"}) == "claude-code"
+    assert cli.detect_agent({"AI_AGENT": "claude-code_2-1-345_agent", "CLAUDE_CODE_REMOTE": "true"}) == "claude-code-web"
     assert cli.detect_agent({"CLAUDECODE": "1", "CLAUDE_CODE_REMOTE": "true"}) == "claude-code-web"
     assert cli.detect_agent({"GEMINI_CLI": "1"}) == "gemini-cli"
     assert cli.detect_agent({"COPILOT_AGENT_ACTION": "x"}) == "copilot"
     assert cli.detect_agent({"CLAUDECODE": "0"}) is None
+
+
+# ------------------------------------------------------------- where the login is saved
+
+posix_only = pytest.mark.skipif(not hasattr(os, "getuid") or os.getuid() == 0,
+                                reason="read-only folders need POSIX permissions and a non-root user")
+
+
+def _readonly(path: Path) -> Path:
+    path.mkdir(parents=True)
+    path.chmod(0o500)
+    return path
+
+
+def test_an_explicit_config_dir_is_the_only_place(tmp_path: Path) -> None:
+    assert cli.config_dirs({"FLYITALYADSB_CONFIG_DIR": str(tmp_path / "c")}) == [tmp_path / "c"]
+
+
+@posix_only
+def test_a_read_only_config_folder_falls_back_to_a_private_temp_folder(tmp_path: Path) -> None:
+    (tmp_path / "tmp").mkdir()
+    env = {"XDG_CONFIG_HOME": str(_readonly(tmp_path / "ro")), "TMPDIR": str(tmp_path / "tmp")}
+    dirs = cli.config_dirs(env)
+    assert dirs == [tmp_path / "ro" / "flyitalyadsb", tmp_path / "tmp" / f"flyitalyadsb-{os.getuid()}"]
+    creds = cli.Credentials([d / "credentials.json" for d in dirs])
+    creds.update(api_key="k1")
+    assert creds.fallback and creds.path == dirs[1] / "credentials.json"
+    assert stat.S_IMODE(creds.path.stat().st_mode) == 0o600
+    assert stat.S_IMODE(dirs[1].stat().st_mode) == 0o700
+    again = cli.Credentials([d / "credentials.json" for d in dirs])
+    assert again.get("api_key") == "k1" and again.fallback
+
+
+@posix_only
+def test_the_most_recently_saved_login_wins(tmp_path: Path) -> None:
+    first, second = tmp_path / "a" / "credentials.json", tmp_path / "b" / "credentials.json"
+    for path, key, when in ((first, "old", 1_700_000_000), (second, "new", 1_800_000_000)):
+        path.parent.mkdir()
+        path.write_text(json.dumps({"api_key": key}))
+        os.utime(path, (when, when))
+    creds = cli.Credentials([first, second])
+    assert creds.get("api_key") == "new" and creds.path == second
+    creds.update(pending=None)  # written back where it came from
+    assert json.loads(second.read_text()) == {"api_key": "new"}
+
+
+@posix_only
+def test_nowhere_to_save_the_login_says_what_to_do(tmp_path: Path) -> None:
+    env = {"XDG_CONFIG_HOME": str(_readonly(tmp_path / "ro")), "TMPDIR": str(_readonly(tmp_path / "ro-tmp"))}
+    creds = cli.Credentials([d / "credentials.json" for d in cli.config_dirs(env)])
+    with pytest.raises(cli.CliError) as caught:
+        creds.update(api_key="k1")
+    assert caught.value.code == "config-not-writable"
+    assert "FLYITALYADSB_API_KEY" in (caught.value.next_step or "")
+    assert "FLYITALYADSB_CONFIG_DIR" in (caught.value.next_step or "")
+
+
+@posix_only
+def test_logout_in_a_sandbox_reports_a_json_error_not_a_crash(api: FakeApi, tmp_path: Path) -> None:
+    env = {"FLYITALYADSB_BASE_URL": api.url, "HOME": str(tmp_path), "AI_AGENT": "codex",
+           "XDG_CONFIG_HOME": str(_readonly(tmp_path / "ro")), "TMPDIR": str(_readonly(tmp_path / "ro-tmp"))}
+    out, err = io.StringIO(), io.StringIO()
+    code = cli.main(["logout"], env=env, stdout=out, stderr=err)
+    assert code == 1 and out.getvalue() == ""
+    assert error_of(err.getvalue())["code"] == "config-not-writable"
+
+
+@posix_only
+def test_login_with_nowhere_to_save_fails_before_registering(api: FakeApi, tmp_path: Path) -> None:
+    env = {"FLYITALYADSB_BASE_URL": api.url, "FLYITALYADSB_SITE_URL": api.url[: -len("/v2")],
+           "HOME": str(tmp_path), "AI_AGENT": "codex",
+           "XDG_CONFIG_HOME": str(_readonly(tmp_path / "ro")), "TMPDIR": str(_readonly(tmp_path / "ro-tmp"))}
+    out, err = io.StringIO(), io.StringIO()
+    code = cli.main(["login", "--email", "someone@example.com"], env=env, stdout=out, stderr=err)
+    assert code == 1 and error_of(err.getvalue())["code"] == "config-not-writable"
+    assert api.requests == []  # no registration left behind on the server

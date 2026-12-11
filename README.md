@@ -240,6 +240,26 @@ See the factual [ADS-B API comparison](https://flyitalyadsb.com/data/comparison/
 
 More answers in the [FAQ](https://flyitalyadsb.com/faq/?utm_source=github&utm_campaign=adsb-api).
 
+## In Claude Code and other coding agents (CLI, plugin, skill)
+
+The `flyitalyadsb` command (in the Python package) gives an agent the API in the terminal: JSON output, errors that say what to do next, and a login by email that keeps the key out of the chat.
+
+In Claude Code, the plugin puts the command on the agent's PATH (no pip or uv needed, only Python 3.9+) and adds the skill that tells Claude how to use it:
+
+```text
+/plugin install flyitalyadsb --marketplace flyitalyadsb/adsb-api
+```
+
+On Claude Code older than 2.1.275: `/plugin marketplace add flyitalyadsb/adsb-api`, then `/plugin install flyitalyadsb@flyitalyadsb`.
+
+In other agents (Codex, Gemini CLI, Cursor, OpenCode, Copilot and more), install the skill, which runs the command with `uvx flyitalyadsb`:
+
+```bash
+npx skills add flyitalyadsb/adsb-api
+```
+
+Without an agent: `uvx flyitalyadsb near 45.46 9.19`. Commands and options: [python/README.md](python/README.md#command-line-for-people-and-ai-agents).
+
 ## Use it from an AI assistant (MCP)
 
 The same data is available to Claude, ChatGPT and other assistants through an MCP server at `https://flyitalyadsb.com/mcp` (Streamable HTTP), listed in the official MCP registry as `com.flyitalyadsb/mcp`. Ask "which aircraft are near Rome Fiumicino right now?" and, in Claude and ChatGPT, the answer comes with an interactive map in the chat.
