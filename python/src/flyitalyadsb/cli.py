@@ -728,6 +728,8 @@ def cmd_login(ctx: Ctx, a: argparse.Namespace) -> Any:
         return _whoami(ctx, "login")
     if a.email and not a.wait:
         email = a.email.strip().lower()
+        # Somewhere to keep the login before asking for one: a login started and not saved can't be finished.
+        ctx.creds.update()
         status, body = _site_post(ctx, "/oauth/agent/identity",
                                   {"type": "service_auth", "login_hint": email, "lang": a.lang,
                                    "client_name": _client_name(ctx)})

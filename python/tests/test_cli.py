@@ -470,3 +470,14 @@ def test_logout_in_a_sandbox_reports_a_json_error_not_a_crash(api: FakeApi, tmp_
     code = cli.main(["logout"], env=env, stdout=out, stderr=err)
     assert code == 1 and out.getvalue() == ""
     assert error_of(err.getvalue())["code"] == "config-not-writable"
+
+
+@posix_only
+def test_login_with_nowhere_to_save_fails_before_registering(api: FakeApi, tmp_path: Path) -> None:
+    env = {"FLYITALYADSB_BASE_URL": api.url, "FLYITALYADSB_SITE_URL": api.url[: -len("/v2")],
+           "HOME": str(tmp_path), "AI_AGENT": "codex",
+           "XDG_CONFIG_HOME": str(_readonly(tmp_path / "ro")), "TMPDIR": str(_readonly(tmp_path / "ro-tmp"))}
+    out, err = io.StringIO(), io.StringIO()
+    code = cli.main(["login", "--email", "someone@example.com"], env=env, stdout=out, stderr=err)
+    assert code == 1 and error_of(err.getvalue())["code"] == "config-not-writable"
+    assert api.requests == []  # no registration left behind on the server
