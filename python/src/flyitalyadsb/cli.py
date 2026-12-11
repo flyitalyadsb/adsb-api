@@ -46,6 +46,9 @@ DEFAULT_LIMIT = 50
 MAX_LIMIT = 1000
 #: login --wait polls at most this long by default: under the 2 minutes of a Claude Code Bash call.
 LOGIN_WAIT_S = 110.0
+#: How this copy was installed, for the User-Agent and the login's name: None from PyPI,
+#: "plugin" when it runs as the Claude Code plugin's bin/flyitalyadsb (scripts/build_plugin.py).
+CHANNEL: Optional[str] = None
 
 # Environment variables that say an AI agent runs us, and its name (None: the variable's value).
 _AGENT_ENV: Tuple[Tuple[str, Optional[str]], ...] = (
@@ -60,12 +63,26 @@ _AGENT_ENV: Tuple[Tuple[str, Optional[str]], ...] = (
 )
 
 
+def _on(env: Mapping[str, str], name: str) -> bool:
+    value = (env.get(name) or "").strip()
+    return bool(value) and value.lower() not in ("0", "false", "no")
+
+
 def detect_agent(env: Mapping[str, str]) -> Optional[str]:
-    """The AI agent this runs under, from its environment variables; None for a person."""
+    """The AI agent this runs under, from its environment variables; None for a person.
+
+    AI_AGENT first, the agent's own name for itself: its first word, without the version
+    (Claude Code sets e.g. ``claude-code_2-1-345_agent``). Then each agent's own variables.
+    """
     for name, agent in _AGENT_ENV:
-        value = (env.get(name) or "").strip()
-        if value and value.lower() not in ("0", "false", "no"):
-            return agent or _slug(value) or "agent"
+        if not _on(env, name):
+            continue
+        if agent is None:
+            word = env[name].strip().replace("/", "_").replace(" ", "_").split("_")[0]
+            agent = _slug(word) or "agent"
+        if agent == "claude-code" and _on(env, "CLAUDE_CODE_REMOTE"):
+            agent = "claude-code-web"
+        return agent
     if any(k.startswith("COPILOT_AGENT_") for k in env):
         return "copilot"
     return None
@@ -268,8 +285,9 @@ class Ctx:
         self.requests: List[Dict[str, str]] = []
         self._client: Optional[Client] = None
         ua = f"flyitalyadsb-cli/{__version__}"
-        #: Ours, before the library's: flyitalyadsb-cli/<v> (<agent>) flyitalyadsb-python/<v>.
-        self.user_agent = f"{ua} ({self.agent})" if self.agent else ua
+        tags = "; ".join(t for t in (self.agent, CHANNEL) if t)
+        #: Ours, before the library's: flyitalyadsb-cli/<v> (<agent>; <channel>) flyitalyadsb-python/<v>.
+        self.user_agent = f"{ua} ({tags})" if tags else ua
 
     @property
     def human(self) -> bool:
@@ -672,7 +690,8 @@ def cmd_login(ctx: Ctx, a: argparse.Namespace) -> Any:
 
 
 def _client_name(ctx: Ctx) -> str:
-    return f"flyitalyadsb CLI ({ctx.agent})" if ctx.agent else "flyitalyadsb CLI"
+    name = f"flyitalyadsb CLI {CHANNEL}" if CHANNEL else "flyitalyadsb CLI"
+    return f"{name} ({ctx.agent})" if ctx.agent else name
 
 
 def _poll(ctx: Ctx, timeout: float) -> Any:

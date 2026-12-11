@@ -98,6 +98,13 @@ def test_agent_is_named_in_the_user_agent(api: FakeApi, tmp_path: Path) -> None:
     assert "(claude-code)" in api.last["headers"]["user-agent"]
 
 
+def test_the_plugin_says_so_in_the_user_agent(api: FakeApi, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(cli, "CHANNEL", "plugin")
+    api.add("GET", "/v2/mil?fields=light", reply(200, {"ac": [], "count": 0, "total": 0}))
+    code, _, _ = run(api, tmp_path, "mil", extra_env={"CLAUDECODE": "1"})
+    assert code == 0 and "(claude-code; plugin)" in api.last["headers"]["user-agent"]
+
+
 def test_a_person_at_a_terminal_gets_a_table(api: FakeApi, tmp_path: Path) -> None:
     api.add("GET", "/v2/lat/45.46/lon/9.19/dist/25?fields=light", reply(200, NEAR))
     code, out, _ = run(api, tmp_path, "near", "45.46", "9.19", tty=True)
@@ -391,7 +398,9 @@ def test_help_and_version_exit_0(api: FakeApi, tmp_path: Path) -> None:
 
 def test_detect_agent() -> None:
     assert cli.detect_agent({}) is None
-    assert cli.detect_agent({"AI_AGENT": "Some Agent/2"}) == "some-agent-2"
+    assert cli.detect_agent({"AI_AGENT": "Some-Agent/2.0"}) == "some-agent"
+    assert cli.detect_agent({"AI_AGENT": "claude-code_2-1-345_agent", "CLAUDECODE": "1"}) == "claude-code"
+    assert cli.detect_agent({"AI_AGENT": "claude-code_2-1-345_agent", "CLAUDE_CODE_REMOTE": "true"}) == "claude-code-web"
     assert cli.detect_agent({"CLAUDECODE": "1", "CLAUDE_CODE_REMOTE": "true"}) == "claude-code-web"
     assert cli.detect_agent({"GEMINI_CLI": "1"}) == "gemini-cli"
     assert cli.detect_agent({"COPILOT_AGENT_ACTION": "x"}) == "copilot"

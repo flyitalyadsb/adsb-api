@@ -1,0 +1,21 @@
+{
+  "name": "flyitalyadsb",
+  "version": "0.3.0",
+  "description": "Live and historical aircraft positions worldwide (ADS-B and MLAT): the flyitalyadsb command, and a skill that tells Claude how to use it. Commercial use is allowed on the free plan.",
+  "author": {
+    "name": "FlyItalyADSB",
+    "email": "admin@flyitalyadsb.com",
+    "url": "https://flyitalyadsb.com"
+  },
+  "homepage": "https://flyitalyadsb.com/data/api/",
+  "repository": "https://github.com/flyitalyadsb/adsb-api",
+  "license": "MIT",
+  "keywords": [
+    "ads-b",
+    "aviation",
+    "flight tracking",
+    "aircraft",
+    "mlat",
+    "api"
+  ]
+}

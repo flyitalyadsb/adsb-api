@@ -1,0 +1,30 @@
+{
+  "name": "flyitalyadsb",
+  "owner": {
+    "name": "FlyItalyADSB",
+    "email": "admin@flyitalyadsb.com"
+  },
+  "metadata": {
+    "description": "FlyItalyADSB for Claude Code: live and historical aircraft data (ADS-B and MLAT) from the terminal."
+  },
+  "plugins": [
+    {
+      "name": "flyitalyadsb",
+      "source": "./plugins/flyitalyadsb",
+      "description": "Live and historical aircraft positions worldwide (ADS-B and MLAT): the flyitalyadsb command, and a skill that tells Claude how to use it. Commercial use is allowed on the free plan.",
+      "version": "0.3.0",
+      "category": "data",
+      "keywords": [
+        "ads-b",
+        "aviation",
+        "flight tracking",
+        "aircraft",
+        "mlat",
+        "api"
+      ],
+      "homepage": "https://flyitalyadsb.com/data/api/",
+      "repository": "https://github.com/flyitalyadsb/adsb-api",
+      "license": "MIT"
+    }
+  ]
+}
