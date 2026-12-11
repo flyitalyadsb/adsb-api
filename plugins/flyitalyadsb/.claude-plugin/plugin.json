@@ -17,5 +17,11 @@
     "aircraft",
     "mlat",
     "api"
-  ]
+  ],
+  "network": {
+    "hosts": [
+      "api.flyitalyadsb.com",
+      "flyitalyadsb.com"
+    ]
+  }
 }
