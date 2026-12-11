@@ -1,6 +1,6 @@
 # flyitalyadsb: official Python client for the FlyItalyADSB ADS-B API
 
-**flyitalyadsb** is the official Python client for the [FlyItalyADSB](https://flyitalyadsb.com/data/api/?utm_source=pypi&utm_campaign=python-client) ADS-B API: live and historical aircraft positions as JSON for any point on Earth, from a community network of about 3,200 ADS-B and MLAT receivers. Commercial use is allowed on every plan, Free included. The Free key is self-serve and answers up to 500 km around a point; the Pro plan (€49/month) returns the whole world in one request. The data is unfiltered: military, PIA and LADD aircraft are flagged, not removed, and the network's own MLAT locates aircraft that don't broadcast a position. Beyond live positions there are per-aircraft history, overflights of a place, notable-traffic events and an MCP server for AI assistants. Standard library only (no dependencies), fully typed, Python 3.9+.
+**flyitalyadsb** is the official Python client for the [FlyItalyADSB](https://flyitalyadsb.com/data/api/?utm_source=pypi&utm_campaign=python-client) ADS-B API: live and historical aircraft positions as JSON for any point on Earth, from a community network of about 3,200 ADS-B and MLAT receivers. Commercial use is allowed on every plan, Free included. The Free key is self-serve and answers up to 500 km around a point; the Pro plan (€49/month) returns the whole world in one request. The data is unfiltered: military, PIA and LADD aircraft are flagged, not removed, and the network's own MLAT locates aircraft that don't broadcast a position. Beyond live positions there are per-aircraft history, overflights of a place, notable-traffic events, a command-line tool for people and AI agents, and an MCP server for AI assistants. Standard library only (no dependencies), fully typed, Python 3.9+.
 
 ```bash
 pip install flyitalyadsb
@@ -24,7 +24,7 @@ print(client.limits)  # your plan and usage this month, from the X-FIA-* headers
 
 Keep the key out of your code and out of git: an environment variable, or your secret store.
 
-Or from code, with an address its owner gave you for this. `audience` (who the data is for: `AUDIENCES`) and `other_source` (another flight data source already in use, and the role of this one: `OTHER_SOURCES`) are accepted now and will soon be required by the API:
+Or from code, with an address its owner gave you for this. `audience` (who the data is for: `AUDIENCES`) and `other_source` (another flight data source already in use, and the role of this one: `OTHER_SOURCES`) are required by the API:
 
 ```python
 from flyitalyadsb import request_key
@@ -145,6 +145,22 @@ Flight data: FlyItalyADSB (flyitalyadsb.com), CC BY-SA 4.0
 The same line is `flyitalyadsb.ATTRIBUTION`. Share-alike covers the data and adapted versions of it (a dataset, feed or API built from it), not your product's code, artwork or design. Details: [using the data in a product](https://flyitalyadsb.com/data/products/using-the-data/?utm_source=pypi&utm_campaign=python-client) and the [terms of service](https://flyitalyadsb.com/terms/?utm_source=pypi&utm_campaign=python-client).
 
 The code of this package is [MIT](https://github.com/flyitalyadsb/adsb-api/blob/main/python/LICENSE); the data it returns is not MIT (see [NOTICE](https://github.com/flyitalyadsb/adsb-api/blob/main/python/NOTICE)).
+
+## Command line, for people and AI agents
+
+The package installs a `flyitalyadsb` command. Without installing anything: `uvx flyitalyadsb ...` or `pipx run flyitalyadsb ...`.
+
+```bash
+flyitalyadsb login --email you@example.com      # a key for this computer: confirm on the page it prints
+flyitalyadsb login --wait                       # saves the key (no key in the chat, the shell history or git)
+flyitalyadsb near 45.46 9.19 --radius 30        # aircraft within 30 km of Milan, nearest first
+flyitalyadsb find RYR55NU EI-DCL 4ca7b5         # by callsign, registration or ICAO address
+flyitalyadsb flights airport LIML --type departures
+flyitalyadsb whoami                             # plan, limits, usage this month
+flyitalyadsb near 41.8 12.25 --show-request     # also the API URL and curl, to write your own code
+```
+
+The key is `FLYITALYADSB_API_KEY` or the one `login` saved (in `~/.config/flyitalyadsb/credentials.json`, mode 0600); never an argument. In a terminal the output is a table; for an AI agent (Claude Code, Codex, Gemini CLI, Cursor, Copilot, or `AI_AGENT` set) or a pipe it is one JSON document, and lists say `count`, `total` and `truncated` (50 by default, `--limit`, `--all`). An error is JSON on stderr with a `code`, what to do `next` and, when another plan would allow the request, `upgrade_to`; exit codes are 0 ok, 1 error, 2 usage, 4 login needed. `flyitalyadsb upgrade --plan starter` prints a checkout link for the user to open; the command never pays. `flyitalyadsb skill` prints the instructions for an AI agent (an [Agent Skill](https://agentskills.io)); `flyitalyadsb api GET /watch` reaches any other endpoint.
 
 ## MCP server for AI assistants
 

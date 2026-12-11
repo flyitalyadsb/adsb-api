@@ -436,7 +436,7 @@ def test_request_key_refuses_wrong_answers_before_sending(api: FakeApi) -> None:
     assert api.requests == []
 
 
-def test_request_key_warns_without_the_answers_the_api_will_require(api: FakeApi) -> None:
+def test_request_key_warns_without_the_answers_the_api_requires(api: FakeApi) -> None:
     api.add("POST", "/v2/keys", reply(202, {"status": "ok"}))
     with pytest.warns(FutureWarning, match="audience= and other_source="):
         request_key("you@example.com", base_url=api.url)
