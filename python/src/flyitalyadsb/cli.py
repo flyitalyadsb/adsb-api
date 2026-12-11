@@ -15,10 +15,13 @@ from __future__ import annotations
 import argparse
 import csv
 import io
+import errno
 import json
 import math
 import os
+import stat
 import sys
+import tempfile
 import time
 import urllib.parse
 from contextlib import redirect_stdout
@@ -228,18 +231,63 @@ def config_dir(env: Mapping[str, str]) -> Path:
     return Path(base) / "flyitalyadsb"
 
 
-class Credentials:
-    """credentials.json: the key from the login, its email, and a login in progress. Mode 0600."""
+def config_dirs(env: Mapping[str, str]) -> List[Path]:
+    """config_dir, then a private folder in the temp dir: agent sandboxes (Codex's, Claude Code's)
+    often let commands write only the project and the temp dir, and the project is no place for a
+    key. An explicit $FLYITALYADSB_CONFIG_DIR is the only place."""
+    first = config_dir(env)
+    if env.get(CONFIG_DIR_ENV):
+        return [first]
+    owner = str(os.getuid()) if hasattr(os, "getuid") else (env.get("USERNAME") or "user")
+    return [first, Path(env.get("TMPDIR") or tempfile.gettempdir()) / f"flyitalyadsb-{owner}"]
 
-    def __init__(self, path: Path) -> None:
-        self.path = path
+
+#: The write errors of a read-only or sandboxed folder, where the next folder may work.
+_NOT_WRITABLE = (errno.EROFS, errno.EACCES, errno.EPERM)
+
+
+def _private_dir(folder: Path) -> None:
+    """Create the folder 0700, and refuse one that someone else owns or can read (a shared temp dir)."""
+    folder.mkdir(parents=True, exist_ok=True)
+    try:
+        os.chmod(folder, 0o700)
+    except OSError:
+        pass
+    if hasattr(os, "getuid"):
+        st = folder.stat()
+        if st.st_uid != os.getuid() or stat.S_IMODE(st.st_mode) & 0o077:
+            raise PermissionError(errno.EACCES, "not a private folder", str(folder))
+
+
+class Credentials:
+    """credentials.json: the key from the login, its email, and a login in progress. Mode 0600.
+
+    Read from the most recently written of the folders in config_dirs; written to the first that
+    takes it."""
+
+    def __init__(self, paths: Sequence[Path]) -> None:
+        self.paths = list(paths)
+        self.path = self.paths[0]
         self.data: Dict[str, Any] = {}
-        try:
-            loaded = json.loads(path.read_text(encoding="utf-8"))
+        found = []
+        for p in self.paths:
+            try:
+                found.append((p.stat().st_mtime, p))
+            except OSError:
+                pass
+        for _mtime, p in sorted(found, key=lambda t: t[0], reverse=True):
+            try:
+                loaded = json.loads(p.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
             if isinstance(loaded, dict):
-                self.data = loaded
-        except (OSError, ValueError):
-            pass
+                self.data, self.path = loaded, p
+                break
+
+    @property
+    def fallback(self) -> bool:
+        """True when the login sits in the temp dir because the config folder could not be written."""
+        return len(self.paths) > 1 and self.path != self.paths[0]
 
     def get(self, name: str) -> Any:
         return self.data.get(name)
@@ -250,16 +298,32 @@ class Credentials:
                 self.data.pop(k, None)
             else:
                 self.data[k] = v
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        try:
-            os.chmod(self.path.parent, 0o700)
-        except OSError:
-            pass
-        tmp = self.path.with_name(self.path.name + ".tmp")
+        # The folder it came from first, then the others in order.
+        order = [self.path] + [p for p in self.paths if p != self.path]
+        failures = []
+        for path in order:
+            try:
+                self._write(path)
+            except OSError as exc:
+                if exc.errno not in _NOT_WRITABLE:
+                    raise
+                failures.append(f"{path.parent} ({exc.strerror or exc})")
+                continue
+            self.path = path
+            return
+        first = self.paths[0].parent
+        raise CliError("config-not-writable", "can't save the login: " + "; ".join(failures),
+                       next_step=f"This environment blocks writes there. Ask the user to allow writes to {first}, or "
+                                 f"to set {CONFIG_DIR_ENV} to a private folder outside the project; or the user sets "
+                                 f"{API_KEY_ENV} (never paste the key into the chat).")
+
+    def _write(self, path: Path) -> None:
+        _private_dir(path.parent)
+        tmp = path.with_name(path.name + ".tmp")
         fd = os.open(str(tmp), os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
         with os.fdopen(fd, "w", encoding="utf-8") as f:
             json.dump(self.data, f, indent=2)
-        os.replace(tmp, self.path)
+        os.replace(tmp, path)
 
 
 # --------------------------------------------------------------------------- context
@@ -281,7 +345,7 @@ class Ctx:
         self.format = fmt
         self.base_url = (env.get(BASE_URL_ENV) or BASE_URL).rstrip("/")
         self.site_url = (env.get(SITE_URL_ENV) or SITE_URL).rstrip("/")
-        self.creds = Credentials(config_dir(env) / "credentials.json")
+        self.creds = Credentials([d / "credentials.json" for d in config_dirs(env)])
         self.requests: List[Dict[str, str]] = []
         self._client: Optional[Client] = None
         ua = f"flyitalyadsb-cli/{__version__}"
@@ -740,6 +804,10 @@ def _whoami(ctx: Ctx, how: str = "whoami") -> Any:
     })
     if out["plan"] == "free":
         out["paid_plans"] = "flyitalyadsb plans"
+    if how == "login" and ctx.creds.fallback:
+        out["saved_in"] = str(ctx.creds.path)
+        out["note"] = ("the config folder is read-only here, so the login is saved in the temp folder: "
+                       "it lasts until that folder is cleared")
     return out
 
 
