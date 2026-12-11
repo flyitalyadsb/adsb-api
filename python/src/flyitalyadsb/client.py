@@ -398,11 +398,12 @@ def request_key(email: str, found_via: str = "pypi", *, audience: Optional[str] 
             other. Defaults to ``"pypi"`` (this package). An AI agent asking for its user
             passes the assistant it is.
         audience: who the data is for, one of :data:`AUDIENCES`: ``just_me``,
-            ``my_product_users``, ``internal_org``, ``research``, ``other``. Accepted now and
-            soon required by the API: pass it (an agent asks its user rather than guessing).
+            ``my_product_users``, ``internal_org``, ``research``, ``other``. Required by the API,
+            which answers 400 ``audience-required`` without it (an agent asks its user rather
+            than guessing).
         other_source: whether you already use another flight data source and what role this
             one will have, one of :data:`OTHER_SOURCES`: ``none``, ``switching``, ``backup``,
-            ``comparing``. Accepted now and soon required, like ``audience``.
+            ``comparing``. Required, like ``audience`` (400 ``other-source-required``).
         audience_other: with ``audience="other"``, what (up to 120 characters).
         other_source_name: with an ``other_source`` other than ``"none"``, which source (up to
             120 characters).
@@ -431,7 +432,7 @@ def request_key(email: str, found_via: str = "pypi", *, audience: Optional[str] 
     if prompt and found_via.strip().lower() not in AI_FOUND_VIA:
         raise ValueError("ai_prompt goes with an AI assistant in found_via: " + ", ".join(sorted(AI_FOUND_VIA)))
     if aud is None or src is None:
-        warnings.warn("request_key(): pass audience= and other_source=; the API will soon require them "
+        warnings.warn("request_key(): pass audience= and other_source=; the API requires them "
                       f"(audience: {', '.join(AUDIENCES)}; other_source: {', '.join(OTHER_SOURCES)})",
                       FutureWarning, stacklevel=2)
     payload: Dict[str, Any] = {"email": email, "found_via": found_via, "lang": lang}

@@ -61,7 +61,7 @@ for a in client.near(51.47, -0.45, 25):  # 25 km around London Heathrow
     print(a.callsign, a.registration, a.icao_type, a.altitude)
 ```
 
-One method per endpoint (`near`, `world`, `by_icao`, `military`, `squawk`, `history`, `profile`, `overflights`, `events`…), typed errors for the plan limits (403 and 429) and your usage from the `X-FIA-*` headers in `client.limits`. Details: [python/README.md](python/README.md).
+One method per endpoint (`near`, `world`, `by_icao`, `military`, `squawk`, `history`, `profile`, `overflights`, `events`…), typed errors for the plan limits (403 and 429) and your usage from the `X-FIA-*` headers in `client.limits`. The same package installs the `flyitalyadsb` command, for people and AI agents (`uvx flyitalyadsb near 45.46 9.19`): JSON output for agents, a login by email that keeps the key out of the chat. Details: [python/README.md](python/README.md).
 
 ## Endpoints
 
