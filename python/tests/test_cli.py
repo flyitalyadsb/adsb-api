@@ -70,6 +70,7 @@ def test_near_is_json_nearest_first_with_distance(api: FakeApi, tmp_path: Path) 
     assert "distance_km" not in doc["aircraft"][2]
     assert (doc["count"], doc["total"], doc["truncated"]) == (3, 3, False)
     assert doc["center"] == {"lat": 45.46, "lon": 9.19} and doc["radius_km"] == 60
+    assert doc["now"] == 1797000000.5 and doc["now_utc"] == "2026-12-11T14:40:00Z"
     assert api.last["headers"]["x-api-key"] == KEY
     assert api.last["headers"]["user-agent"].startswith(f"flyitalyadsb-cli/{cli.__version__} flyitalyadsb-python/")
 

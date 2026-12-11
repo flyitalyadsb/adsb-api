@@ -440,6 +440,10 @@ def _truncate(data: Dict[str, Any], key: str, limit: Optional[int]) -> Dict[str,
     return out
 
 
+def _iso_utc(t: float) -> str:
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t))
+
+
 def _aircraft(data: Any, args: argparse.Namespace, center: Optional[Tuple[float, float]] = None) -> Dict[str, Any]:
     """A live list: ``ac`` becomes ``aircraft``, nearest first around ``center``, at most --limit."""
     if not isinstance(data, dict):
@@ -451,7 +455,14 @@ def _aircraft(data: Any, args: argparse.Namespace, center: Optional[Tuple[float,
             if isinstance(lat, (int, float)) and isinstance(lon, (int, float)):
                 a["distance_km"] = round(_haversine_km(center[0], center[1], float(lat), float(lon)), 2)
         ac.sort(key=lambda a: a.get("distance_km", math.inf))
-    body = {k: v for k, v in data.items() if k not in ("ac", "count", "total")}
+    body: Dict[str, Any] = {}
+    for k, v in data.items():
+        if k in ("ac", "count", "total"):
+            continue
+        body[k] = v
+        if k == "now" and isinstance(v, (int, float)) and not isinstance(v, bool):
+            # Agents misread Unix times (12 hours off, seen in tests): the same moment, readable.
+            body["now_utc"] = _iso_utc(float(v))
     body["aircraft"] = ac
     body["total"] = data.get("total") if isinstance(data.get("total"), int) else len(ac)
     out = _truncate(body, "aircraft", _limit(args))
@@ -912,6 +923,7 @@ FIELDS: Tuple[Tuple[str, str], ...] = (
     ("dbFlags", "bit 0 military, 1 interesting, 2 PIA, 3 LADD"),
     ("distance_km", "added by this CLI: distance from the point asked for (near)"),
     ("now", "Unix time the answer was built"),
+    ("now_utc", "the same moment as now, ISO 8601 in UTC (added by the CLI)"),
 )
 
 
@@ -1147,7 +1159,7 @@ def render(ctx: Ctx, result: Any) -> str:
         return buf.getvalue().rstrip("\n")
     # table, for a person
     if rows is not None and isinstance(result, dict):
-        head = {k: v for k, v in result.items() if not isinstance(v, (list, dict)) and k not in ("now",)}
+        head = {k: v for k, v in result.items() if not isinstance(v, (list, dict)) and k not in ("now", "now_utc")}
         top = "  ".join(f"{k}: {_cell(v)}" for k, v in head.items())
         text = (top + "\n" if top else "") + _table(rows)
         if result.get("truncated"):

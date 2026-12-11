@@ -5,7 +5,7 @@ description: Live and historical aircraft data (ADS-B and MLAT) worldwide from t
 
 # FlyItalyADSB CLI
 
-Run `flyitalyadsb <command>`. If it is not installed: `uvx flyitalyadsb <command>` (or `pipx run flyitalyadsb <command>`). It needs Python 3.9+ and nothing else.
+Run `flyitalyadsb <command>`: with the Claude Code plugin it is already on the PATH. Only if `command -v flyitalyadsb` finds nothing, use `uvx flyitalyadsb <command>` (or `pipx run flyitalyadsb <command>`) for every command. It needs Python 3.9+ and nothing else.
 
 - **Output:** one JSON document on stdout.
 - **Errors:** one JSON document on stderr, `{"error": {"code", "message", "next", ...}}`. Do what `next` says.
