@@ -4454,6 +4454,14 @@
           "plans": {
             "type": "string",
             "format": "uri"
+          },
+          "upgrade_to": {
+            "enum": [
+              "starter",
+              "pro",
+              "production"
+            ],
+            "description": "The cheapest plan that goes back this far; missing when none does."
           }
         }
       },
@@ -4473,6 +4481,19 @@
             "type": "string",
             "format": "uri",
             "description": "On 401, 403 and 429: the FAQ answer for this error."
+          },
+          "upgrade_to": {
+            "enum": [
+              "starter",
+              "pro",
+              "production"
+            ],
+            "description": "On a 403 or 429 of a plan limit: the cheapest plan that would lift it. Missing when no plan would."
+          },
+          "get_a_key": {
+            "type": "string",
+            "format": "uri",
+            "description": "On the 401 without a key (code key-missing): where to get a free key."
           }
         },
         "additionalProperties": true
