@@ -1024,7 +1024,7 @@ def build_parser() -> Tuple[argparse.ArgumentParser, List[str]]:
     sp.add_argument("--since", help="with --day: only points after this time")
     sp = add("profile", cmd_profile, "one aircraft: identity, live status, history, links")
     sp.add_argument("icao")
-    sp = add("flights", cmd_flights, "observed flights: by callsign, icao, reg, airport or route", [lists])
+    sp = add("flights", cmd_flights, "flight history: by callsign, icao, reg, airport or route", [lists])
     sp.add_argument("kind", choices=("callsign", "icao", "reg", "airport", "route"))
     sp.add_argument("values", nargs="+", metavar="value")
     sp.add_argument("--days", help="callsign/route: how many days back")
