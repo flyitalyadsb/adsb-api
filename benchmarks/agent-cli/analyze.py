@@ -62,6 +62,7 @@ def arm_stats(rows):
     out["cost_per_success"] = cost / k if k else None
     out["cli_used_runs"] = sum(1 for r in rows if r["cli_commands"] > 0)
     out["runs_with_429"] = sum(1 for r in rows if r["http_429_seen"])
+    out["runs_with_waf_block"] = sum(1 for r in rows if r.get("waf_block_seen"))
     out["timeouts"] = sum(1 for r in rows if r["rc"] == "timeout")
     return out
 
@@ -155,6 +156,7 @@ def main():
         md.append(f"| cost per task done right, USD | {fmt(d['cost_per_success'])} | {fmt(c['cost_per_success'])} | |")
         md.append(f"| runs that used the CLI | {d['cli_used_runs']} | {c['cli_used_runs']} | |")
         md.append(f"| runs that saw a 429 | {d['runs_with_429']} | {c['runs_with_429']} | |")
+        md.append(f"| runs that met our site's bot block | {d['runs_with_waf_block']} | {c['runs_with_waf_block']} | |")
         md.append(f"| timeouts | {d['timeouts']} | {c['timeouts']} | |")
         md += ["", "| task | done right, docs | done right, CLI | USD docs | USD CLI | s docs | s CLI |",
                "|---|---|---|---|---|---|---|"]

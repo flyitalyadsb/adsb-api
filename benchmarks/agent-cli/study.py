@@ -612,6 +612,9 @@ def summarize(raw: str):
         "cli_commands": cli, "curl_commands": curl,
         "permission_denials": len(final.get("permission_denials") or []),
         "http_429_seen": sum(1 for r in results if re.search(r"\b429\b|Too Many Requests|rate.?limit", r or "", re.I)),
+        # Our site's bot protection answering a datacenter IP (Cloudflare's challenge page).
+        "waf_block_seen": sum(1 for r in results if re.search(r"Attention Required|cf-error-details|Just a moment\.\.\.|"
+                                                              r"Enable JavaScript and cookies to continue", r or "")),
         "answer": final.get("result"),
     }
 
