@@ -1,0 +1,34 @@
+{
+  "aircraft": [
+    {
+      "hex": "440047",
+      "callsign": "EJU32NP",
+      "alt_ft": 325,
+      "dist_km": 7.9
+    },
+    {
+      "hex": "3c66ac",
+      "callsign": "DLH9CV",
+      "alt_ft": 5500,
+      "dist_km": 12.9
+    },
+    {
+      "hex": "06a0fb",
+      "callsign": "QTR96A",
+      "alt_ft": 11925,
+      "dist_km": 13.7
+    },
+    {
+      "hex": "300575",
+      "callsign": "IXPRA",
+      "alt_ft": 5325,
+      "dist_km": 19.5
+    },
+    {
+      "hex": "4cad5e",
+      "callsign": "ITY2056",
+      "alt_ft": 3000,
+      "dist_km": 20.2
+    }
+  ]
+}

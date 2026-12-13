@@ -1,0 +1,40 @@
+{
+  "flights": [
+    {
+      "callsign": "BAW567",
+      "count": 5
+    },
+    {
+      "callsign": "BAW573",
+      "count": 5
+    },
+    {
+      "callsign": "BAW575",
+      "count": 5
+    },
+    {
+      "callsign": "BAW577",
+      "count": 5
+    },
+    {
+      "callsign": "BAW569J",
+      "count": 4
+    },
+    {
+      "callsign": "BAW571",
+      "count": 4
+    },
+    {
+      "callsign": "BAW5KY",
+      "count": 4
+    },
+    {
+      "callsign": "BAW579V",
+      "count": 3
+    },
+    {
+      "callsign": "BAW57KA",
+      "count": 1
+    }
+  ]
+}

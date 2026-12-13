@@ -1,0 +1,476 @@
+{
+ "created_utc": "2026-12-13T18:23:20+00:00",
+ "d1": "2026-12-12",
+ "d2": "2026-12-11",
+ "d3": "2026-12-10",
+ "d5": "2026-12-08",
+ "hex": "4ca900",
+ "hex3": "4cad5e",
+ "reg": "EI-EID",
+ "reg2": "EI-HHV",
+ "truth": {
+  "aircraft_log": [
+   [
+    "2026-12-10",
+    "LFPO",
+    "LIML"
+   ],
+   [
+    "2026-12-10",
+    "LICA",
+    "LIML"
+   ],
+   [
+    "2026-12-10",
+    "LIML",
+    "LFPO"
+   ],
+   [
+    "2026-12-10",
+    "LIML",
+    "LIEA"
+   ],
+   [
+    "2026-12-10",
+    "LIML",
+    "LIRF"
+   ],
+   [
+    "2026-12-10",
+    "LIRF",
+    "LIML"
+   ],
+   [
+    "2026-12-11",
+    "LIBD",
+    "LIML"
+   ],
+   [
+    "2026-12-11",
+    "LIBD",
+    "LIML"
+   ],
+   [
+    "2026-12-11",
+    "LIEA",
+    "LIML"
+   ],
+   [
+    "2026-12-11",
+    "LIML",
+    "LIBD"
+   ],
+   [
+    "2026-12-11",
+    "LIML",
+    "LIBD"
+   ],
+   [
+    "2026-12-11",
+    "LIML",
+    "LIRN"
+   ],
+   [
+    "2026-12-11",
+    "LIRN",
+    "LIML"
+   ],
+   [
+    "2026-12-12",
+    "LICA",
+    "LIML"
+   ],
+   [
+    "2026-12-12",
+    "LIEA",
+    "LIML"
+   ],
+   [
+    "2026-12-12",
+    "LIEA",
+    "LIML"
+   ],
+   [
+    "2026-12-12",
+    "LIML",
+    "LICA"
+   ],
+   [
+    "2026-12-12",
+    "LIML",
+    "LIEA"
+   ],
+   [
+    "2026-12-12",
+    "LIML",
+    "LIEA"
+   ]
+  ],
+  "departures_script": {
+   "LIMC 2026-12-12": {
+    "count": 282,
+    "dest_counts": {
+     "BIKF": 2,
+     "EBBR": 1,
+     "EDDB": 2,
+     "EDDF": 7,
+     "EDDH": 1,
+     "EDDL": 1,
+     "EDDM": 3,
+     "EDDP": 2,
+     "EDLW": 1,
+     "EETN": 1,
+     "EFHK": 2,
+     "EGCC": 2,
+     "EGGW": 3,
+     "EGKK": 5,
+     "EGLL": 1,
+     "EGNX": 1,
+     "EGSS": 3,
+     "EHAM": 1,
+     "EHEH": 1,
+     "EIDW": 2,
+     "EKCH": 2,
+     "ELLX": 2,
+     "ENTC": 1,
+     "EPKK": 2,
+     "EPWA": 4,
+     "EVRA": 1,
+     "GCFV": 1,
+     "GCRR": 1,
+     "KATL": 1,
+     "KCVG": 1,
+     "KEWR": 2,
+     "KJFK": 3,
+     "LATI": 5,
+     "LEAL": 1,
+     "LEBB": 3,
+     "LEBL": 9,
+     "LEMD": 10,
+     "LEMG": 3,
+     "LEPA": 1,
+     "LEVC": 4,
+     "LEZL": 1,
+     "LFPG": 7,
+     "LFPO": 1,
+     "LGAV": 3,
+     "LGTS": 1,
+     "LHBP": 3,
+     "LIBD": 3,
+     "LIBP": 2,
+     "LIBR": 3,
+     "LICA": 7,
+     "LICB": 1,
+     "LICC": 5,
+     "LICR": 2,
+     "LIMC": 1,
+     "LIML": 1,
+     "LIPE": 1,
+     "LIRI": 1,
+     "LIRN": 8,
+     "LKPR": 3,
+     "LLBG": 3,
+     "LOWW": 2,
+     "LPPR": 1,
+     "LPPT": 6,
+     "LRBV": 1,
+     "LROP": 1,
+     "LSZH": 5,
+     "LTFM": 5,
+     "LZIB": 1,
+     "OBBI": 2,
+     "OJAI": 1,
+     "OMAA": 1,
+     "OMDB": 1,
+     "RCTP": 1,
+     "RKSI": 1,
+     "SBGR": 1,
+     "VHHH": 3,
+     "VTBS": 1,
+     "VVNB": 1,
+     "WSSS": 1
+    }
+   },
+   "LIRF 2026-12-11": {
+    "count": 429,
+    "dest_counts": {
+     "BIKF": 1,
+     "CYUL": 1,
+     "CYYZ": 3,
+     "EBBR": 7,
+     "EDDB": 6,
+     "EDDF": 6,
+     "EDDH": 2,
+     "EDDK": 3,
+     "EDDL": 1,
+     "EDDM": 6,
+     "EDFH": 1,
+     "EDJA": 1,
+     "EETN": 1,
+     "EFHK": 1,
+     "EGAA": 1,
+     "EGBB": 3,
+     "EGCC": 2,
+     "EGGD": 1,
+     "EGGW": 3,
+     "EGKK": 3,
+     "EGLL": 8,
+     "EGNT": 2,
+     "EGPF": 1,
+     "EHAM": 7,
+     "EHEH": 1,
+     "EHRD": 1,
+     "EIDW": 3,
+     "EKCH": 3,
+     "ELLX": 1,
+     "EPGD": 1,
+     "EPKK": 1,
+     "EPKT": 2,
+     "EPRZ": 1,
+     "EPWA": 3,
+     "ESSA": 2,
+     "EVRA": 1,
+     "KATL": 3,
+     "KBOS": 1,
+     "KDTW": 1,
+     "KEWR": 1,
+     "KIAD": 2,
+     "KJFK": 4,
+     "KLAX": 1,
+     "KMIA": 1,
+     "KMSP": 1,
+     "KORD": 1,
+     "KPHL": 1,
+     "LATI": 2,
+     "LBSF": 1,
+     "LCLK": 1,
+     "LCPH": 1,
+     "LDSP": 1,
+     "LDZA": 1,
+     "LEAL": 1,
+     "LEBB": 2,
+     "LEBL": 12,
+     "LEMD": 18,
+     "LEMG": 4,
+     "LEVC": 5,
+     "LEZL": 4,
+     "LFBD": 1,
+     "LFLL": 2,
+     "LFMN": 4,
+     "LFOB": 2,
+     "LFPG": 10,
+     "LFPO": 11,
+     "LFRS": 1,
+     "LFSB": 1,
+     "LFST": 1,
+     "LGAV": 7,
+     "LGTS": 2,
+     "LHBP": 3,
+     "LIBC": 1,
+     "LIBD": 5,
+     "LIBR": 4,
+     "LICA": 5,
+     "LICB": 2,
+     "LICC": 13,
+     "LICR": 2,
+     "LIEA": 3,
+     "LIMC": 1,
+     "LIMF": 6,
+     "LIMJ": 5,
+     "LIML": 13,
+     "LIPE": 3,
+     "LIPQ": 4,
+     "LIPX": 1,
+     "LIPZ": 4,
+     "LIRF": 1,
+     "LIRN": 4,
+     "LIRQ": 3,
+     "LKPR": 2,
+     "LLBG": 3,
+     "LMML": 8,
+     "LOWS": 1,
+     "LOWW": 6,
+     "LPPR": 2,
+     "LPPT": 6,
+     "LRCL": 1,
+     "LROD": 1,
+     "LROP": 2,
+     "LSGG": 4,
+     "LSZH": 6,
+     "LTFJ": 3,
+     "LTFM": 4,
+     "LZIB": 1,
+     "OERK": 1,
+     "OJAI": 2,
+     "OMAA": 2,
+     "OMDB": 1,
+     "OMSJ": 1,
+     "RJTT": 1,
+     "RKSI": 1,
+     "SAEZ": 1,
+     "SBGR": 2,
+     "UGKO": 1,
+     "VGHS": 1,
+     "WSSS": 1
+    }
+   }
+  },
+  "departures_top3": {
+   "count": 115,
+   "dest_counts": {
+    "EBBR": 3,
+    "EDDB": 1,
+    "EDDF": 6,
+    "EDDM": 2,
+    "EDDN": 1,
+    "EGCC": 1,
+    "EGKK": 1,
+    "EGLC": 2,
+    "EGLL": 6,
+    "EGPH": 1,
+    "EHAM": 8,
+    "EIDW": 1,
+    "ELLX": 1,
+    "ESSA": 1,
+    "KIAD": 1,
+    "LEBL": 1,
+    "LEMD": 5,
+    "LEPA": 1,
+    "LFMN": 2,
+    "LFPG": 9,
+    "LFPO": 6,
+    "LHDC": 1,
+    "LIBD": 3,
+    "LIBF": 1,
+    "LIBR": 2,
+    "LICA": 2,
+    "LICB": 1,
+    "LICC": 4,
+    "LICR": 1,
+    "LIEA": 3,
+    "LIML": 1,
+    "LIPE": 1,
+    "LIRA": 2,
+    "LIRF": 7,
+    "LIRN": 2,
+    "LMML": 1,
+    "LOWW": 4,
+    "LSZH": 1,
+    "OMDW": 1
+   }
+  },
+  "flightlog_script": [
+   [
+    "2026-12-10",
+    "EHAM",
+    "LIML"
+   ],
+   [
+    "2026-12-10",
+    "LICC",
+    "LIML"
+   ],
+   [
+    "2026-12-10",
+    "LIML",
+    "EHAM"
+   ],
+   [
+    "2026-12-10",
+    "LIML",
+    "LIRF"
+   ],
+   [
+    "2026-12-10",
+    "LIML",
+    "LIRN"
+   ],
+   [
+    "2026-12-10",
+    "LIRF",
+    "LIML"
+   ],
+   [
+    "2026-12-11",
+    null,
+    "LIRF"
+   ],
+   [
+    "2026-12-11",
+    "LICC",
+    "LIML"
+   ],
+   [
+    "2026-12-11",
+    "LIML",
+    "LICC"
+   ],
+   [
+    "2026-12-11",
+    "LIML",
+    "LIRF"
+   ],
+   [
+    "2026-12-11",
+    "LIRF",
+    null
+   ],
+   [
+    "2026-12-11",
+    "LIRF",
+    "LIML"
+   ],
+   [
+    "2026-12-11",
+    "LIRN",
+    "LIML"
+   ],
+   [
+    "2026-12-12",
+    "LIML",
+    "LIRF"
+   ],
+   [
+    "2026-12-12",
+    "LIML",
+    "LIRF"
+   ],
+   [
+    "2026-12-12",
+    "LIML",
+    "LIRN"
+   ],
+   [
+    "2026-12-12",
+    "LIRF",
+    "LIML"
+   ],
+   [
+    "2026-12-12",
+    "LIRF",
+    "LIML"
+   ],
+   [
+    "2026-12-12",
+    "LIRN",
+    "LIML"
+   ]
+  ],
+  "max_altitude": 38050,
+  "maxalt_script": {
+   "4ca900 2026-12-10": 38050,
+   "4cad5e 2026-12-11": 38025
+  },
+  "route_callsigns": {
+   "BAW567": 5,
+   "BAW569J": 4,
+   "BAW571": 4,
+   "BAW573": 5,
+   "BAW575": 5,
+   "BAW577": 5,
+   "BAW579V": 3,
+   "BAW57KA": 1,
+   "BAW5KY": 4
+  }
+ }
+}

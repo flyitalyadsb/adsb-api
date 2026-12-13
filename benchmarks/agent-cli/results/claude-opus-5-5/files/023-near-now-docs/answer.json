@@ -1,0 +1,34 @@
+{
+  "aircraft": [
+    {
+      "hex": "3c7e85",
+      "callsign": "VJH624",
+      "alt_ft": 2850,
+      "dist_km": 9.0
+    },
+    {
+      "hex": "3c5eeb",
+      "callsign": "EWG1JH",
+      "alt_ft": 8350,
+      "dist_km": 9.1
+    },
+    {
+      "hex": "48c130",
+      "callsign": "RYR37DK",
+      "alt_ft": 37000,
+      "dist_km": 20.7
+    },
+    {
+      "hex": "4cac8e",
+      "callsign": "SAS58M",
+      "alt_ft": 9250,
+      "dist_km": 22.8
+    },
+    {
+      "hex": "4ca739",
+      "callsign": "RYR91YU",
+      "alt_ft": 10650,
+      "dist_km": 24.1
+    }
+  ]
+}

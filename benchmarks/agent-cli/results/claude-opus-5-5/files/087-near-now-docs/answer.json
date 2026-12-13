@@ -1,0 +1,7 @@
+{"aircraft": [
+  {"hex": "300575", "callsign": "IXPRA", "alt_ft": 375, "dist_km": 7.9},
+  {"hex": "4d21cd", "callsign": "VJT643", "alt_ft": 7375, "dist_km": 13.35},
+  {"hex": "440181", "callsign": "EJU56BH", "alt_ft": 3050, "dist_km": 20.55},
+  {"hex": "39de58", "callsign": "TVF47ZD", "alt_ft": 38000, "dist_km": 23.71},
+  {"hex": "06a0fb", "callsign": "QTR96A", "alt_ft": 4750, "dist_km": 30.67}
+]}
