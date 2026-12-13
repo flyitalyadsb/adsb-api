@@ -1,0 +1,1623 @@
+{
+ "runs": 24,
+ "by_model": {
+  "claude-sonnet-5-5": {
+   "arms": {
+    "docs": {
+     "runs": 12,
+     "graded": 12,
+     "passed": 12,
+     "success": 1.0,
+     "success_ci95": [
+      0.757,
+      1.0
+     ],
+     "cost_usd_mean": 0.14072854166666668,
+     "cost_usd_median": 0.1359017,
+     "tokens_mean": 176264.16666666666,
+     "tokens_median": 174993.0,
+     "uncached_tokens_mean": 43794.166666666664,
+     "uncached_tokens_median": 45575.0,
+     "seconds_mean": 33.25,
+     "seconds_median": 34.05,
+     "turns_mean": 7.416666666666667,
+     "turns_median": 7.0,
+     "tool_calls_mean": 6.416666666666667,
+     "tool_calls_median": 6.0,
+     "cost_total": 1.6887425,
+     "cost_per_success": 0.14072854166666668,
+     "cli_used_runs": 0,
+     "runs_with_429": 7,
+     "runs_with_waf_block": 9,
+     "timeouts": 0
+    },
+    "cli": {
+     "runs": 12,
+     "graded": 12,
+     "passed": 11,
+     "success": 0.917,
+     "success_ci95": [
+      0.646,
+      0.985
+     ],
+     "cost_usd_mean": 0.06302774166666666,
+     "cost_usd_median": 0.0580107,
+     "tokens_mean": 133933.75,
+     "tokens_median": 119747.0,
+     "uncached_tokens_mean": 16054.666666666666,
+     "uncached_tokens_median": 13984.0,
+     "seconds_mean": 19.016666666666666,
+     "seconds_median": 17.049999999999997,
+     "turns_mean": 6.916666666666667,
+     "turns_median": 7.0,
+     "tool_calls_mean": 4.916666666666667,
+     "tool_calls_median": 5.0,
+     "cost_total": 0.7563329,
+     "cost_per_success": 0.06875753636363637,
+     "cli_used_runs": 12,
+     "runs_with_429": 0,
+     "runs_with_waf_block": 2,
+     "timeouts": 0
+    }
+   },
+   "cli_vs_docs": {
+    "cost_usd": {
+     "ratio": 0.448,
+     "ci95": [
+      0.377,
+      0.522
+     ]
+    },
+    "tokens": {
+     "ratio": 0.76,
+     "ci95": [
+      0.59,
+      0.961
+     ]
+    },
+    "uncached_tokens": {
+     "ratio": 0.367,
+     "ci95": [
+      0.294,
+      0.451
+     ]
+    },
+    "seconds": {
+     "ratio": 0.572,
+     "ci95": [
+      0.465,
+      0.677
+     ]
+    },
+    "turns": {
+     "ratio": 0.933,
+     "ci95": [
+      0.772,
+      1.115
+     ]
+    },
+    "tool_calls": {
+     "ratio": 0.766,
+     "ci95": [
+      0.598,
+      0.97
+     ]
+    },
+    "success_diff": {
+     "diff": -0.083,
+     "ci95": [
+      -0.25,
+      0.0
+     ]
+    }
+   },
+   "tasks": {
+    "aircraft-log": {
+     "docs": {
+      "runs": 1,
+      "graded": 1,
+      "passed": 1,
+      "success": 1.0,
+      "success_ci95": [
+       0.207,
+       1.0
+      ],
+      "cost_usd_mean": 0.1349672,
+      "cost_usd_median": 0.1349672,
+      "tokens_mean": 143608.0,
+      "tokens_median": 143608,
+      "uncached_tokens_mean": 43656.0,
+      "uncached_tokens_median": 43656,
+      "seconds_mean": 28.1,
+      "seconds_median": 28.1,
+      "turns_mean": 7.0,
+      "turns_median": 7,
+      "tool_calls_mean": 6.0,
+      "tool_calls_median": 6,
+      "cost_total": 0.1349672,
+      "cost_per_success": 0.1349672,
+      "cli_used_runs": 0,
+      "runs_with_429": 1,
+      "runs_with_waf_block": 0,
+      "timeouts": 0
+     },
+     "cli": {
+      "runs": 1,
+      "graded": 1,
+      "passed": 1,
+      "success": 1.0,
+      "success_ci95": [
+       0.207,
+       1.0
+      ],
+      "cost_usd_mean": 0.0633335,
+      "cost_usd_median": 0.0633335,
+      "tokens_mean": 123200.0,
+      "tokens_median": 123200,
+      "uncached_tokens_mean": 18405.0,
+      "uncached_tokens_median": 18405,
+      "seconds_mean": 13.7,
+      "seconds_median": 13.7,
+      "turns_mean": 6.0,
+      "turns_median": 6,
+      "tool_calls_mean": 4.0,
+      "tool_calls_median": 4,
+      "cost_total": 0.0633335,
+      "cost_per_success": 0.0633335,
+      "cli_used_runs": 1,
+      "runs_with_429": 0,
+      "runs_with_waf_block": 0,
+      "timeouts": 0
+     }
+    },
+    "departures-script": {
+     "docs": {
+      "runs": 1,
+      "graded": 1,
+      "passed": 1,
+      "success": 1.0,
+      "success_ci95": [
+       0.207,
+       1.0
+      ],
+      "cost_usd_mean": 0.18854919999999997,
+      "cost_usd_median": 0.18854919999999997,
+      "tokens_mean": 210626.0,
+      "tokens_median": 210626,
+      "uncached_tokens_mean": 56539.0,
+      "uncached_tokens_median": 56539,
+      "seconds_mean": 36.7,
+      "seconds_median": 36.7,
+      "turns_mean": 9.0,
+      "turns_median": 9,
+      "tool_calls_mean": 8.0,
+      "tool_calls_median": 8,
+      "cost_total": 0.18854919999999997,
+      "cost_per_success": 0.18854919999999997,
+      "cli_used_runs": 0,
+      "runs_with_429": 1,
+      "runs_with_waf_block": 1,
+      "timeouts": 0
+     },
+     "cli": {
+      "runs": 1,
+      "graded": 1,
+      "passed": 1,
+      "success": 1.0,
+      "success_ci95": [
+       0.207,
+       1.0
+      ],
+      "cost_usd_mean": 0.1128741,
+      "cost_usd_median": 0.1128741,
+      "tokens_mean": 113494.0,
+      "tokens_median": 113494,
+      "uncached_tokens_mean": 36183.0,
+      "uncached_tokens_median": 36183,
+      "seconds_mean": 27.5,
+      "seconds_median": 27.5,
+      "turns_mean": 7.0,
+      "turns_median": 7,
+      "tool_calls_mean": 5.0,
+      "tool_calls_median": 5,
+      "cost_total": 0.1128741,
+      "cost_per_success": 0.1128741,
+      "cli_used_runs": 1,
+      "runs_with_429": 0,
+      "runs_with_waf_block": 0,
+      "timeouts": 0
+     }
+    },
+    "departures-top3": {
+     "docs": {
+      "runs": 1,
+      "graded": 1,
+      "passed": 1,
+      "success": 1.0,
+      "success_ci95": [
+       0.207,
+       1.0
+      ],
+      "cost_usd_mean": 0.13643799999999998,
+      "cost_usd_median": 0.13643799999999998,
+      "tokens_mean": 191664.0,
+      "tokens_median": 191664,
+      "uncached_tokens_mean": 43114.0,
+      "uncached_tokens_median": 43114,
+      "seconds_mean": 33.7,
+      "seconds_median": 33.7,
+      "turns_mean": 8.0,
+      "turns_median": 8,
+      "tool_calls_mean": 7.0,
+      "tool_calls_median": 7,
+      "cost_total": 0.13643799999999998,
+      "cost_per_success": 0.13643799999999998,
+      "cli_used_runs": 0,
+      "runs_with_429": 0,
+      "runs_with_waf_block": 1,
+      "timeouts": 0
+     },
+     "cli": {
+      "runs": 1,
+      "graded": 1,
+      "passed": 1,
+      "success": 1.0,
+      "success_ci95": [
+       0.207,
+       1.0
+      ],
+      "cost_usd_mean": 0.044563000000000005,
+      "cost_usd_median": 0.044563000000000005,
+      "tokens_mean": 128783.0,
+      "tokens_median": 128783,
+      "uncached_tokens_mean": 10383.0,
+      "uncached_tokens_median": 10383,
+      "seconds_mean": 13.5,
+      "seconds_median": 13.5,
+      "turns_mean": 7.0,
+      "turns_median": 7,
+      "tool_calls_mean": 5.0,
+      "tool_calls_median": 5,
+      "cost_total": 0.044563000000000005,
+      "cost_per_success": 0.044563000000000005,
+      "cli_used_runs": 1,
+      "runs_with_429": 0,
+      "runs_with_waf_block": 0,
+      "timeouts": 0
+     }
+    },
+    "flightlog-script": {
+     "docs": {
+      "runs": 1,
+      "graded": 1,
+      "passed": 1,
+      "success": 1.0,
+      "success_ci95": [
+       0.207,
+       1.0
+      ],
+      "cost_usd_mean": 0.1693205,
+      "cost_usd_median": 0.1693205,
+      "tokens_mean": 174663.0,
+      "tokens_median": 174663,
+      "uncached_tokens_mean": 49608.0,
+      "uncached_tokens_median": 49608,
+      "seconds_mean": 41.6,
+      "seconds_median": 41.6,
+      "turns_mean": 7.0,
+      "turns_median": 7,
+      "tool_calls_mean": 6.0,
+      "tool_calls_median": 6,
+      "cost_total": 0.1693205,
+      "cost_per_success": 0.1693205,
+      "cli_used_runs": 0,
+      "runs_with_429": 1,
+      "runs_with_waf_block": 1,
+      "timeouts": 0
+     },
+     "cli": {
+      "runs": 1,
+      "graded": 1,
+      "passed": 1,
+      "success": 1.0,
+      "success_ci95": [
+       0.207,
+       1.0
+      ],
+      "cost_usd_mean": 0.0843572,
+      "cost_usd_median": 0.0843572,
+      "tokens_mean": 203603.0,
+      "tokens_median": 203603,
+      "uncached_tokens_mean": 19041.0,
+      "uncached_tokens_median": 19041,
+      "seconds_mean": 27.6,
+      "seconds_median": 27.6,
+      "turns_mean": 9.0,
+      "turns_median": 9,
+      "tool_calls_mean": 7.0,
+      "tool_calls_median": 7,
+      "cost_total": 0.0843572,
+      "cost_per_success": 0.0843572,
+      "cli_used_runs": 1,
+      "runs_with_429": 0,
+      "runs_with_waf_block": 1,
+      "timeouts": 0
+     }
+    },
+    "max-altitude": {
+     "docs": {
+      "runs": 1,
+      "graded": 1,
+      "passed": 1,
+      "success": 1.0,
+      "success_ci95": [
+       0.207,
+       1.0
+      ],
+      "cost_usd_mean": 0.07564429999999998,
+      "cost_usd_median": 0.07564429999999998,
+      "tokens_mean": 115747.0,
+      "tokens_median": 115747,
+      "uncached_tokens_mean": 22139.0,
+      "uncached_tokens_median": 22139,
+      "seconds_mean": 22.8,
+      "seconds_median": 22.8,
+      "turns_mean": 5.0,
+      "turns_median": 5,
+      "tool_calls_mean": 4.0,
+      "tool_calls_median": 4,
+      "cost_total": 0.07564429999999998,
+      "cost_per_success": 0.07564429999999998,
+      "cli_used_runs": 0,
+      "runs_with_429": 0,
+      "runs_with_waf_block": 0,
+      "timeouts": 0
+     },
+     "cli": {
+      "runs": 1,
+      "graded": 1,
+      "passed": 1,
+      "success": 1.0,
+      "success_ci95": [
+       0.207,
+       1.0
+      ],
+      "cost_usd_mean": 0.0412627,
+      "cost_usd_median": 0.0412627,
+      "tokens_mean": 108067.0,
+      "tokens_median": 108067,
+      "uncached_tokens_mean": 10405.0,
+      "uncached_tokens_median": 10405,
+      "seconds_mean": 12.0,
+      "seconds_median": 12.0,
+      "turns_mean": 6.0,
+      "turns_median": 6,
+      "tool_calls_mean": 4.0,
+      "tool_calls_median": 4,
+      "cost_total": 0.0412627,
+      "cost_per_success": 0.0412627,
+      "cli_used_runs": 1,
+      "runs_with_429": 0,
+      "runs_with_waf_block": 0,
+      "timeouts": 0
+     }
+    },
+    "maxalt-script": {
+     "docs": {
+      "runs": 1,
+      "graded": 1,
+      "passed": 1,
+      "success": 1.0,
+      "success_ci95": [
+       0.207,
+       1.0
+      ],
+      "cost_usd_mean": 0.1203875,
+      "cost_usd_median": 0.1203875,
+      "tokens_mean": 157746.0,
+      "tokens_median": 157746,
+      "uncached_tokens_mean": 33736.0,
+      "uncached_tokens_median": 33736,
+      "seconds_mean": 34.2,
+      "seconds_median": 34.2,
+      "turns_mean": 7.0,
+      "turns_median": 7,
+      "tool_calls_mean": 6.0,
+      "tool_calls_median": 6,
+      "cost_total": 0.1203875,
+      "cost_per_success": 0.1203875,
+      "cli_used_runs": 0,
+      "runs_with_429": 1,
+      "runs_with_waf_block": 1,
+      "timeouts": 0
+     },
+     "cli": {
+      "runs": 1,
+      "graded": 1,
+      "passed": 1,
+      "success": 1.0,
+      "success_ci95": [
+       0.207,
+       1.0
+      ],
+      "cost_usd_mean": 0.0853498,
+      "cost_usd_median": 0.0853498,
+      "tokens_mean": 238977.0,
+      "tokens_median": 238977,
+      "uncached_tokens_mean": 17144.0,
+      "uncached_tokens_median": 17144,
+      "seconds_mean": 32.1,
+      "seconds_median": 32.1,
+      "turns_mean": 11.0,
+      "turns_median": 11,
+      "tool_calls_mean": 9.0,
+      "tool_calls_median": 9,
+      "cost_total": 0.0853498,
+      "cost_per_success": 0.0853498,
+      "cli_used_runs": 1,
+      "runs_with_429": 0,
+      "runs_with_waf_block": 0,
+      "timeouts": 0
+     }
+    },
+    "near-now": {
+     "docs": {
+      "runs": 1,
+      "graded": 1,
+      "passed": 1,
+      "success": 1.0,
+      "success_ci95": [
+       0.207,
+       1.0
+      ],
+      "cost_usd_mean": 0.15958,
+      "cost_usd_median": 0.15958,
+      "tokens_mean": 270215.0,
+      "tokens_median": 270215,
+      "uncached_tokens_mean": 48595.0,
+      "uncached_tokens_median": 48595,
+      "seconds_mean": 41.7,
+      "seconds_median": 41.7,
+      "turns_mean": 10.0,
+      "turns_median": 10,
+      "tool_calls_mean": 9.0,
+      "tool_calls_median": 9,
+      "cost_total": 0.15958,
+      "cost_per_success": 0.15958,
+      "cli_used_runs": 0,
+      "runs_with_429": 0,
+      "runs_with_waf_block": 1,
+      "timeouts": 0
+     },
+     "cli": {
+      "runs": 1,
+      "graded": 1,
+      "passed": 1,
+      "success": 1.0,
+      "success_ci95": [
+       0.207,
+       1.0
+      ],
+      "cost_usd_mean": 0.0467901,
+      "cost_usd_median": 0.0467901,
+      "tokens_mean": 91262.0,
+      "tokens_median": 91262,
+      "uncached_tokens_mean": 13161.0,
+      "uncached_tokens_median": 13161,
+      "seconds_mean": 11.6,
+      "seconds_median": 11.6,
+      "turns_mean": 5.0,
+      "turns_median": 5,
+      "tool_calls_mean": 3.0,
+      "tool_calls_median": 3,
+      "cost_total": 0.0467901,
+      "cost_per_success": 0.0467901,
+      "cli_used_runs": 1,
+      "runs_with_429": 0,
+      "runs_with_waf_block": 0,
+      "timeouts": 0
+     }
+    },
+    "nearest-script": {
+     "docs": {
+      "runs": 1,
+      "graded": 1,
+      "passed": 1,
+      "success": 1.0,
+      "success_ci95": [
+       0.207,
+       1.0
+      ],
+      "cost_usd_mean": 0.16420189999999998,
+      "cost_usd_median": 0.16420189999999998,
+      "tokens_mean": 175323.0,
+      "tokens_median": 175323,
+      "uncached_tokens_mean": 51204.0,
+      "uncached_tokens_median": 51204,
+      "seconds_mean": 36.7,
+      "seconds_median": 36.7,
+      "turns_mean": 8.0,
+      "turns_median": 8,
+      "tool_calls_mean": 7.0,
+      "tool_calls_median": 7,
+      "cost_total": 0.16420189999999998,
+      "cost_per_success": 0.16420189999999998,
+      "cli_used_runs": 0,
+      "runs_with_429": 1,
+      "runs_with_waf_block": 1,
+      "timeouts": 0
+     },
+     "cli": {
+      "runs": 1,
+      "graded": 1,
+      "passed": 1,
+      "success": 1.0,
+      "success_ci95": [
+       0.207,
+       1.0
+      ],
+      "cost_usd_mean": 0.0629927,
+      "cost_usd_median": 0.0629927,
+      "tokens_mean": 116294.0,
+      "tokens_median": 116294,
+      "uncached_tokens_mean": 14807.0,
+      "uncached_tokens_median": 14807,
+      "seconds_mean": 18.4,
+      "seconds_median": 18.4,
+      "turns_mean": 7.0,
+      "turns_median": 7,
+      "tool_calls_mean": 5.0,
+      "tool_calls_median": 5,
+      "cost_total": 0.0629927,
+      "cost_per_success": 0.0629927,
+      "cli_used_runs": 1,
+      "runs_with_429": 0,
+      "runs_with_waf_block": 0,
+      "timeouts": 0
+     }
+    },
+    "route-callsigns": {
+     "docs": {
+      "runs": 1,
+      "graded": 1,
+      "passed": 1,
+      "success": 1.0,
+      "success_ci95": [
+       0.207,
+       1.0
+      ],
+      "cost_usd_mean": 0.11228850000000001,
+      "cost_usd_median": 0.11228850000000001,
+      "tokens_mean": 153584.0,
+      "tokens_median": 153584,
+      "uncached_tokens_mean": 35199.0,
+      "uncached_tokens_median": 35199,
+      "seconds_mean": 35.1,
+      "seconds_median": 35.1,
+      "turns_mean": 6.0,
+      "turns_median": 6,
+      "tool_calls_mean": 5.0,
+      "tool_calls_median": 5,
+      "cost_total": 0.11228850000000001,
+      "cost_per_success": 0.11228850000000001,
+      "cli_used_runs": 0,
+      "runs_with_429": 0,
+      "runs_with_waf_block": 0,
+      "timeouts": 0
+     },
+     "cli": {
+      "runs": 1,
+      "graded": 1,
+      "passed": 1,
+      "success": 1.0,
+      "success_ci95": [
+       0.207,
+       1.0
+      ],
+      "cost_usd_mean": 0.0530287,
+      "cost_usd_median": 0.0530287,
+      "tokens_mean": 153027.0,
+      "tokens_median": 153027,
+      "uncached_tokens_mean": 11735.0,
+      "uncached_tokens_median": 11735,
+      "seconds_mean": 25.6,
+      "seconds_median": 25.6,
+      "turns_mean": 8.0,
+      "turns_median": 8,
+      "tool_calls_mean": 6.0,
+      "tool_calls_median": 6,
+      "cost_total": 0.0530287,
+      "cost_per_success": 0.0530287,
+      "cli_used_runs": 1,
+      "runs_with_429": 0,
+      "runs_with_waf_block": 0,
+      "timeouts": 0
+     }
+    },
+    "type-count-script": {
+     "docs": {
+      "runs": 1,
+      "graded": 1,
+      "passed": 1,
+      "success": 1.0,
+      "success_ci95": [
+       0.207,
+       1.0
+      ],
+      "cost_usd_mean": 0.16027149999999998,
+      "cost_usd_median": 0.16027149999999998,
+      "tokens_mean": 176141.0,
+      "tokens_median": 176141,
+      "uncached_tokens_mean": 51891.0,
+      "uncached_tokens_median": 51891,
+      "seconds_mean": 33.9,
+      "seconds_median": 33.9,
+      "turns_mean": 8.0,
+      "turns_median": 8,
+      "tool_calls_mean": 7.0,
+      "tool_calls_median": 7,
+      "cost_total": 0.16027149999999998,
+      "cost_per_success": 0.16027149999999998,
+      "cli_used_runs": 0,
+      "runs_with_429": 1,
+      "runs_with_waf_block": 1,
+      "timeouts": 0
+     },
+     "cli": {
+      "runs": 1,
+      "graded": 1,
+      "passed": 1,
+      "success": 1.0,
+      "success_ci95": [
+       0.207,
+       1.0
+      ],
+      "cost_usd_mean": 0.08185200000000001,
+      "cost_usd_median": 0.08185200000000001,
+      "tokens_mean": 159976.0,
+      "tokens_median": 159976,
+      "uncached_tokens_mean": 20761.0,
+      "uncached_tokens_median": 20761,
+      "seconds_mean": 21.4,
+      "seconds_median": 21.4,
+      "turns_mean": 7.0,
+      "turns_median": 7,
+      "tool_calls_mean": 5.0,
+      "tool_calls_median": 5,
+      "cost_total": 0.08185200000000001,
+      "cost_per_success": 0.08185200000000001,
+      "cli_used_runs": 1,
+      "runs_with_429": 0,
+      "runs_with_waf_block": 1,
+      "timeouts": 0
+     }
+    },
+    "where-function": {
+     "docs": {
+      "runs": 1,
+      "graded": 1,
+      "passed": 1,
+      "success": 1.0,
+      "success_ci95": [
+       0.207,
+       1.0
+      ],
+      "cost_usd_mean": 0.13172850000000003,
+      "cost_usd_median": 0.13172850000000003,
+      "tokens_mean": 165460.0,
+      "tokens_median": 165460,
+      "uncached_tokens_mean": 42355.0,
+      "uncached_tokens_median": 42355,
+      "seconds_mean": 29.2,
+      "seconds_median": 29.2,
+      "turns_mean": 7.0,
+      "turns_median": 7,
+      "tool_calls_mean": 6.0,
+      "tool_calls_median": 6,
+      "cost_total": 0.13172850000000003,
+      "cost_per_success": 0.13172850000000003,
+      "cli_used_runs": 0,
+      "runs_with_429": 1,
+      "runs_with_waf_block": 1,
+      "timeouts": 0
+     },
+     "cli": {
+      "runs": 1,
+      "graded": 1,
+      "passed": 0,
+      "success": 0.0,
+      "success_ci95": [
+       0.0,
+       0.793
+      ],
+      "cost_usd_mean": 0.047117099999999995,
+      "cost_usd_median": 0.047117099999999995,
+      "tokens_mean": 86963.0,
+      "tokens_median": 86963,
+      "uncached_tokens_mean": 11592.0,
+      "uncached_tokens_median": 11592,
+      "seconds_mean": 15.7,
+      "seconds_median": 15.7,
+      "turns_mean": 5.0,
+      "turns_median": 5,
+      "tool_calls_mean": 3.0,
+      "tool_calls_median": 3,
+      "cost_total": 0.047117099999999995,
+      "cost_per_success": null,
+      "cli_used_runs": 1,
+      "runs_with_429": 0,
+      "runs_with_waf_block": 0,
+      "timeouts": 0
+     }
+    },
+    "where-now": {
+     "docs": {
+      "runs": 1,
+      "graded": 1,
+      "passed": 1,
+      "success": 1.0,
+      "success_ci95": [
+       0.207,
+       1.0
+      ],
+      "cost_usd_mean": 0.1353654,
+      "cost_usd_median": 0.1353654,
+      "tokens_mean": 180393.0,
+      "tokens_median": 180393,
+      "uncached_tokens_mean": 47494.0,
+      "uncached_tokens_median": 47494,
+      "seconds_mean": 25.3,
+      "seconds_median": 25.3,
+      "turns_mean": 7.0,
+      "turns_median": 7,
+      "tool_calls_mean": 6.0,
+      "tool_calls_median": 6,
+      "cost_total": 0.1353654,
+      "cost_per_success": 0.1353654,
+      "cli_used_runs": 0,
+      "runs_with_429": 0,
+      "runs_with_waf_block": 1,
+      "timeouts": 0
+     },
+     "cli": {
+      "runs": 1,
+      "graded": 1,
+      "passed": 1,
+      "success": 1.0,
+      "success_ci95": [
+       0.207,
+       1.0
+      ],
+      "cost_usd_mean": 0.032812,
+      "cost_usd_median": 0.032812,
+      "tokens_mean": 83559.0,
+      "tokens_median": 83559,
+      "uncached_tokens_mean": 9039.0,
+      "uncached_tokens_median": 9039,
+      "seconds_mean": 9.1,
+      "seconds_median": 9.1,
+      "turns_mean": 5.0,
+      "turns_median": 5,
+      "tool_calls_mean": 3.0,
+      "tool_calls_median": 3,
+      "cost_total": 0.032812,
+      "cost_per_success": 0.032812,
+      "cli_used_runs": 1,
+      "runs_with_429": 0,
+      "runs_with_waf_block": 0,
+      "timeouts": 0
+     }
+    }
+   }
+  },
+  "all models": {
+   "arms": {
+    "docs": {
+     "runs": 12,
+     "graded": 12,
+     "passed": 12,
+     "success": 1.0,
+     "success_ci95": [
+      0.757,
+      1.0
+     ],
+     "cost_usd_mean": 0.14072854166666668,
+     "cost_usd_median": 0.1359017,
+     "tokens_mean": 176264.16666666666,
+     "tokens_median": 174993.0,
+     "uncached_tokens_mean": 43794.166666666664,
+     "uncached_tokens_median": 45575.0,
+     "seconds_mean": 33.25,
+     "seconds_median": 34.05,
+     "turns_mean": 7.416666666666667,
+     "turns_median": 7.0,
+     "tool_calls_mean": 6.416666666666667,
+     "tool_calls_median": 6.0,
+     "cost_total": 1.6887425,
+     "cost_per_success": 0.14072854166666668,
+     "cli_used_runs": 0,
+     "runs_with_429": 7,
+     "runs_with_waf_block": 9,
+     "timeouts": 0
+    },
+    "cli": {
+     "runs": 12,
+     "graded": 12,
+     "passed": 11,
+     "success": 0.917,
+     "success_ci95": [
+      0.646,
+      0.985
+     ],
+     "cost_usd_mean": 0.06302774166666666,
+     "cost_usd_median": 0.0580107,
+     "tokens_mean": 133933.75,
+     "tokens_median": 119747.0,
+     "uncached_tokens_mean": 16054.666666666666,
+     "uncached_tokens_median": 13984.0,
+     "seconds_mean": 19.016666666666666,
+     "seconds_median": 17.049999999999997,
+     "turns_mean": 6.916666666666667,
+     "turns_median": 7.0,
+     "tool_calls_mean": 4.916666666666667,
+     "tool_calls_median": 5.0,
+     "cost_total": 0.7563329,
+     "cost_per_success": 0.06875753636363637,
+     "cli_used_runs": 12,
+     "runs_with_429": 0,
+     "runs_with_waf_block": 2,
+     "timeouts": 0
+    }
+   },
+   "cli_vs_docs": {
+    "cost_usd": {
+     "ratio": 0.448,
+     "ci95": [
+      0.373,
+      0.522
+     ]
+    },
+    "tokens": {
+     "ratio": 0.76,
+     "ci95": [
+      0.59,
+      0.969
+     ]
+    },
+    "uncached_tokens": {
+     "ratio": 0.367,
+     "ci95": [
+      0.295,
+      0.447
+     ]
+    },
+    "seconds": {
+     "ratio": 0.572,
+     "ci95": [
+      0.464,
+      0.68
+     ]
+    },
+    "turns": {
+     "ratio": 0.933,
+     "ci95": [
+      0.774,
+      1.11
+     ]
+    },
+    "tool_calls": {
+     "ratio": 0.766,
+     "ci95": [
+      0.593,
+      0.971
+     ]
+    },
+    "success_diff": {
+     "diff": -0.083,
+     "ci95": [
+      -0.25,
+      0.0
+     ]
+    }
+   },
+   "tasks": {
+    "aircraft-log": {
+     "docs": {
+      "runs": 1,
+      "graded": 1,
+      "passed": 1,
+      "success": 1.0,
+      "success_ci95": [
+       0.207,
+       1.0
+      ],
+      "cost_usd_mean": 0.1349672,
+      "cost_usd_median": 0.1349672,
+      "tokens_mean": 143608.0,
+      "tokens_median": 143608,
+      "uncached_tokens_mean": 43656.0,
+      "uncached_tokens_median": 43656,
+      "seconds_mean": 28.1,
+      "seconds_median": 28.1,
+      "turns_mean": 7.0,
+      "turns_median": 7,
+      "tool_calls_mean": 6.0,
+      "tool_calls_median": 6,
+      "cost_total": 0.1349672,
+      "cost_per_success": 0.1349672,
+      "cli_used_runs": 0,
+      "runs_with_429": 1,
+      "runs_with_waf_block": 0,
+      "timeouts": 0
+     },
+     "cli": {
+      "runs": 1,
+      "graded": 1,
+      "passed": 1,
+      "success": 1.0,
+      "success_ci95": [
+       0.207,
+       1.0
+      ],
+      "cost_usd_mean": 0.0633335,
+      "cost_usd_median": 0.0633335,
+      "tokens_mean": 123200.0,
+      "tokens_median": 123200,
+      "uncached_tokens_mean": 18405.0,
+      "uncached_tokens_median": 18405,
+      "seconds_mean": 13.7,
+      "seconds_median": 13.7,
+      "turns_mean": 6.0,
+      "turns_median": 6,
+      "tool_calls_mean": 4.0,
+      "tool_calls_median": 4,
+      "cost_total": 0.0633335,
+      "cost_per_success": 0.0633335,
+      "cli_used_runs": 1,
+      "runs_with_429": 0,
+      "runs_with_waf_block": 0,
+      "timeouts": 0
+     }
+    },
+    "departures-script": {
+     "docs": {
+      "runs": 1,
+      "graded": 1,
+      "passed": 1,
+      "success": 1.0,
+      "success_ci95": [
+       0.207,
+       1.0
+      ],
+      "cost_usd_mean": 0.18854919999999997,
+      "cost_usd_median": 0.18854919999999997,
+      "tokens_mean": 210626.0,
+      "tokens_median": 210626,
+      "uncached_tokens_mean": 56539.0,
+      "uncached_tokens_median": 56539,
+      "seconds_mean": 36.7,
+      "seconds_median": 36.7,
+      "turns_mean": 9.0,
+      "turns_median": 9,
+      "tool_calls_mean": 8.0,
+      "tool_calls_median": 8,
+      "cost_total": 0.18854919999999997,
+      "cost_per_success": 0.18854919999999997,
+      "cli_used_runs": 0,
+      "runs_with_429": 1,
+      "runs_with_waf_block": 1,
+      "timeouts": 0
+     },
+     "cli": {
+      "runs": 1,
+      "graded": 1,
+      "passed": 1,
+      "success": 1.0,
+      "success_ci95": [
+       0.207,
+       1.0
+      ],
+      "cost_usd_mean": 0.1128741,
+      "cost_usd_median": 0.1128741,
+      "tokens_mean": 113494.0,
+      "tokens_median": 113494,
+      "uncached_tokens_mean": 36183.0,
+      "uncached_tokens_median": 36183,
+      "seconds_mean": 27.5,
+      "seconds_median": 27.5,
+      "turns_mean": 7.0,
+      "turns_median": 7,
+      "tool_calls_mean": 5.0,
+      "tool_calls_median": 5,
+      "cost_total": 0.1128741,
+      "cost_per_success": 0.1128741,
+      "cli_used_runs": 1,
+      "runs_with_429": 0,
+      "runs_with_waf_block": 0,
+      "timeouts": 0
+     }
+    },
+    "departures-top3": {
+     "docs": {
+      "runs": 1,
+      "graded": 1,
+      "passed": 1,
+      "success": 1.0,
+      "success_ci95": [
+       0.207,
+       1.0
+      ],
+      "cost_usd_mean": 0.13643799999999998,
+      "cost_usd_median": 0.13643799999999998,
+      "tokens_mean": 191664.0,
+      "tokens_median": 191664,
+      "uncached_tokens_mean": 43114.0,
+      "uncached_tokens_median": 43114,
+      "seconds_mean": 33.7,
+      "seconds_median": 33.7,
+      "turns_mean": 8.0,
+      "turns_median": 8,
+      "tool_calls_mean": 7.0,
+      "tool_calls_median": 7,
+      "cost_total": 0.13643799999999998,
+      "cost_per_success": 0.13643799999999998,
+      "cli_used_runs": 0,
+      "runs_with_429": 0,
+      "runs_with_waf_block": 1,
+      "timeouts": 0
+     },
+     "cli": {
+      "runs": 1,
+      "graded": 1,
+      "passed": 1,
+      "success": 1.0,
+      "success_ci95": [
+       0.207,
+       1.0
+      ],
+      "cost_usd_mean": 0.044563000000000005,
+      "cost_usd_median": 0.044563000000000005,
+      "tokens_mean": 128783.0,
+      "tokens_median": 128783,
+      "uncached_tokens_mean": 10383.0,
+      "uncached_tokens_median": 10383,
+      "seconds_mean": 13.5,
+      "seconds_median": 13.5,
+      "turns_mean": 7.0,
+      "turns_median": 7,
+      "tool_calls_mean": 5.0,
+      "tool_calls_median": 5,
+      "cost_total": 0.044563000000000005,
+      "cost_per_success": 0.044563000000000005,
+      "cli_used_runs": 1,
+      "runs_with_429": 0,
+      "runs_with_waf_block": 0,
+      "timeouts": 0
+     }
+    },
+    "flightlog-script": {
+     "docs": {
+      "runs": 1,
+      "graded": 1,
+      "passed": 1,
+      "success": 1.0,
+      "success_ci95": [
+       0.207,
+       1.0
+      ],
+      "cost_usd_mean": 0.1693205,
+      "cost_usd_median": 0.1693205,
+      "tokens_mean": 174663.0,
+      "tokens_median": 174663,
+      "uncached_tokens_mean": 49608.0,
+      "uncached_tokens_median": 49608,
+      "seconds_mean": 41.6,
+      "seconds_median": 41.6,
+      "turns_mean": 7.0,
+      "turns_median": 7,
+      "tool_calls_mean": 6.0,
+      "tool_calls_median": 6,
+      "cost_total": 0.1693205,
+      "cost_per_success": 0.1693205,
+      "cli_used_runs": 0,
+      "runs_with_429": 1,
+      "runs_with_waf_block": 1,
+      "timeouts": 0
+     },
+     "cli": {
+      "runs": 1,
+      "graded": 1,
+      "passed": 1,
+      "success": 1.0,
+      "success_ci95": [
+       0.207,
+       1.0
+      ],
+      "cost_usd_mean": 0.0843572,
+      "cost_usd_median": 0.0843572,
+      "tokens_mean": 203603.0,
+      "tokens_median": 203603,
+      "uncached_tokens_mean": 19041.0,
+      "uncached_tokens_median": 19041,
+      "seconds_mean": 27.6,
+      "seconds_median": 27.6,
+      "turns_mean": 9.0,
+      "turns_median": 9,
+      "tool_calls_mean": 7.0,
+      "tool_calls_median": 7,
+      "cost_total": 0.0843572,
+      "cost_per_success": 0.0843572,
+      "cli_used_runs": 1,
+      "runs_with_429": 0,
+      "runs_with_waf_block": 1,
+      "timeouts": 0
+     }
+    },
+    "max-altitude": {
+     "docs": {
+      "runs": 1,
+      "graded": 1,
+      "passed": 1,
+      "success": 1.0,
+      "success_ci95": [
+       0.207,
+       1.0
+      ],
+      "cost_usd_mean": 0.07564429999999998,
+      "cost_usd_median": 0.07564429999999998,
+      "tokens_mean": 115747.0,
+      "tokens_median": 115747,
+      "uncached_tokens_mean": 22139.0,
+      "uncached_tokens_median": 22139,
+      "seconds_mean": 22.8,
+      "seconds_median": 22.8,
+      "turns_mean": 5.0,
+      "turns_median": 5,
+      "tool_calls_mean": 4.0,
+      "tool_calls_median": 4,
+      "cost_total": 0.07564429999999998,
+      "cost_per_success": 0.07564429999999998,
+      "cli_used_runs": 0,
+      "runs_with_429": 0,
+      "runs_with_waf_block": 0,
+      "timeouts": 0
+     },
+     "cli": {
+      "runs": 1,
+      "graded": 1,
+      "passed": 1,
+      "success": 1.0,
+      "success_ci95": [
+       0.207,
+       1.0
+      ],
+      "cost_usd_mean": 0.0412627,
+      "cost_usd_median": 0.0412627,
+      "tokens_mean": 108067.0,
+      "tokens_median": 108067,
+      "uncached_tokens_mean": 10405.0,
+      "uncached_tokens_median": 10405,
+      "seconds_mean": 12.0,
+      "seconds_median": 12.0,
+      "turns_mean": 6.0,
+      "turns_median": 6,
+      "tool_calls_mean": 4.0,
+      "tool_calls_median": 4,
+      "cost_total": 0.0412627,
+      "cost_per_success": 0.0412627,
+      "cli_used_runs": 1,
+      "runs_with_429": 0,
+      "runs_with_waf_block": 0,
+      "timeouts": 0
+     }
+    },
+    "maxalt-script": {
+     "docs": {
+      "runs": 1,
+      "graded": 1,
+      "passed": 1,
+      "success": 1.0,
+      "success_ci95": [
+       0.207,
+       1.0
+      ],
+      "cost_usd_mean": 0.1203875,
+      "cost_usd_median": 0.1203875,
+      "tokens_mean": 157746.0,
+      "tokens_median": 157746,
+      "uncached_tokens_mean": 33736.0,
+      "uncached_tokens_median": 33736,
+      "seconds_mean": 34.2,
+      "seconds_median": 34.2,
+      "turns_mean": 7.0,
+      "turns_median": 7,
+      "tool_calls_mean": 6.0,
+      "tool_calls_median": 6,
+      "cost_total": 0.1203875,
+      "cost_per_success": 0.1203875,
+      "cli_used_runs": 0,
+      "runs_with_429": 1,
+      "runs_with_waf_block": 1,
+      "timeouts": 0
+     },
+     "cli": {
+      "runs": 1,
+      "graded": 1,
+      "passed": 1,
+      "success": 1.0,
+      "success_ci95": [
+       0.207,
+       1.0
+      ],
+      "cost_usd_mean": 0.0853498,
+      "cost_usd_median": 0.0853498,
+      "tokens_mean": 238977.0,
+      "tokens_median": 238977,
+      "uncached_tokens_mean": 17144.0,
+      "uncached_tokens_median": 17144,
+      "seconds_mean": 32.1,
+      "seconds_median": 32.1,
+      "turns_mean": 11.0,
+      "turns_median": 11,
+      "tool_calls_mean": 9.0,
+      "tool_calls_median": 9,
+      "cost_total": 0.0853498,
+      "cost_per_success": 0.0853498,
+      "cli_used_runs": 1,
+      "runs_with_429": 0,
+      "runs_with_waf_block": 0,
+      "timeouts": 0
+     }
+    },
+    "near-now": {
+     "docs": {
+      "runs": 1,
+      "graded": 1,
+      "passed": 1,
+      "success": 1.0,
+      "success_ci95": [
+       0.207,
+       1.0
+      ],
+      "cost_usd_mean": 0.15958,
+      "cost_usd_median": 0.15958,
+      "tokens_mean": 270215.0,
+      "tokens_median": 270215,
+      "uncached_tokens_mean": 48595.0,
+      "uncached_tokens_median": 48595,
+      "seconds_mean": 41.7,
+      "seconds_median": 41.7,
+      "turns_mean": 10.0,
+      "turns_median": 10,
+      "tool_calls_mean": 9.0,
+      "tool_calls_median": 9,
+      "cost_total": 0.15958,
+      "cost_per_success": 0.15958,
+      "cli_used_runs": 0,
+      "runs_with_429": 0,
+      "runs_with_waf_block": 1,
+      "timeouts": 0
+     },
+     "cli": {
+      "runs": 1,
+      "graded": 1,
+      "passed": 1,
+      "success": 1.0,
+      "success_ci95": [
+       0.207,
+       1.0
+      ],
+      "cost_usd_mean": 0.0467901,
+      "cost_usd_median": 0.0467901,
+      "tokens_mean": 91262.0,
+      "tokens_median": 91262,
+      "uncached_tokens_mean": 13161.0,
+      "uncached_tokens_median": 13161,
+      "seconds_mean": 11.6,
+      "seconds_median": 11.6,
+      "turns_mean": 5.0,
+      "turns_median": 5,
+      "tool_calls_mean": 3.0,
+      "tool_calls_median": 3,
+      "cost_total": 0.0467901,
+      "cost_per_success": 0.0467901,
+      "cli_used_runs": 1,
+      "runs_with_429": 0,
+      "runs_with_waf_block": 0,
+      "timeouts": 0
+     }
+    },
+    "nearest-script": {
+     "docs": {
+      "runs": 1,
+      "graded": 1,
+      "passed": 1,
+      "success": 1.0,
+      "success_ci95": [
+       0.207,
+       1.0
+      ],
+      "cost_usd_mean": 0.16420189999999998,
+      "cost_usd_median": 0.16420189999999998,
+      "tokens_mean": 175323.0,
+      "tokens_median": 175323,
+      "uncached_tokens_mean": 51204.0,
+      "uncached_tokens_median": 51204,
+      "seconds_mean": 36.7,
+      "seconds_median": 36.7,
+      "turns_mean": 8.0,
+      "turns_median": 8,
+      "tool_calls_mean": 7.0,
+      "tool_calls_median": 7,
+      "cost_total": 0.16420189999999998,
+      "cost_per_success": 0.16420189999999998,
+      "cli_used_runs": 0,
+      "runs_with_429": 1,
+      "runs_with_waf_block": 1,
+      "timeouts": 0
+     },
+     "cli": {
+      "runs": 1,
+      "graded": 1,
+      "passed": 1,
+      "success": 1.0,
+      "success_ci95": [
+       0.207,
+       1.0
+      ],
+      "cost_usd_mean": 0.0629927,
+      "cost_usd_median": 0.0629927,
+      "tokens_mean": 116294.0,
+      "tokens_median": 116294,
+      "uncached_tokens_mean": 14807.0,
+      "uncached_tokens_median": 14807,
+      "seconds_mean": 18.4,
+      "seconds_median": 18.4,
+      "turns_mean": 7.0,
+      "turns_median": 7,
+      "tool_calls_mean": 5.0,
+      "tool_calls_median": 5,
+      "cost_total": 0.0629927,
+      "cost_per_success": 0.0629927,
+      "cli_used_runs": 1,
+      "runs_with_429": 0,
+      "runs_with_waf_block": 0,
+      "timeouts": 0
+     }
+    },
+    "route-callsigns": {
+     "docs": {
+      "runs": 1,
+      "graded": 1,
+      "passed": 1,
+      "success": 1.0,
+      "success_ci95": [
+       0.207,
+       1.0
+      ],
+      "cost_usd_mean": 0.11228850000000001,
+      "cost_usd_median": 0.11228850000000001,
+      "tokens_mean": 153584.0,
+      "tokens_median": 153584,
+      "uncached_tokens_mean": 35199.0,
+      "uncached_tokens_median": 35199,
+      "seconds_mean": 35.1,
+      "seconds_median": 35.1,
+      "turns_mean": 6.0,
+      "turns_median": 6,
+      "tool_calls_mean": 5.0,
+      "tool_calls_median": 5,
+      "cost_total": 0.11228850000000001,
+      "cost_per_success": 0.11228850000000001,
+      "cli_used_runs": 0,
+      "runs_with_429": 0,
+      "runs_with_waf_block": 0,
+      "timeouts": 0
+     },
+     "cli": {
+      "runs": 1,
+      "graded": 1,
+      "passed": 1,
+      "success": 1.0,
+      "success_ci95": [
+       0.207,
+       1.0
+      ],
+      "cost_usd_mean": 0.0530287,
+      "cost_usd_median": 0.0530287,
+      "tokens_mean": 153027.0,
+      "tokens_median": 153027,
+      "uncached_tokens_mean": 11735.0,
+      "uncached_tokens_median": 11735,
+      "seconds_mean": 25.6,
+      "seconds_median": 25.6,
+      "turns_mean": 8.0,
+      "turns_median": 8,
+      "tool_calls_mean": 6.0,
+      "tool_calls_median": 6,
+      "cost_total": 0.0530287,
+      "cost_per_success": 0.0530287,
+      "cli_used_runs": 1,
+      "runs_with_429": 0,
+      "runs_with_waf_block": 0,
+      "timeouts": 0
+     }
+    },
+    "type-count-script": {
+     "docs": {
+      "runs": 1,
+      "graded": 1,
+      "passed": 1,
+      "success": 1.0,
+      "success_ci95": [
+       0.207,
+       1.0
+      ],
+      "cost_usd_mean": 0.16027149999999998,
+      "cost_usd_median": 0.16027149999999998,
+      "tokens_mean": 176141.0,
+      "tokens_median": 176141,
+      "uncached_tokens_mean": 51891.0,
+      "uncached_tokens_median": 51891,
+      "seconds_mean": 33.9,
+      "seconds_median": 33.9,
+      "turns_mean": 8.0,
+      "turns_median": 8,
+      "tool_calls_mean": 7.0,
+      "tool_calls_median": 7,
+      "cost_total": 0.16027149999999998,
+      "cost_per_success": 0.16027149999999998,
+      "cli_used_runs": 0,
+      "runs_with_429": 1,
+      "runs_with_waf_block": 1,
+      "timeouts": 0
+     },
+     "cli": {
+      "runs": 1,
+      "graded": 1,
+      "passed": 1,
+      "success": 1.0,
+      "success_ci95": [
+       0.207,
+       1.0
+      ],
+      "cost_usd_mean": 0.08185200000000001,
+      "cost_usd_median": 0.08185200000000001,
+      "tokens_mean": 159976.0,
+      "tokens_median": 159976,
+      "uncached_tokens_mean": 20761.0,
+      "uncached_tokens_median": 20761,
+      "seconds_mean": 21.4,
+      "seconds_median": 21.4,
+      "turns_mean": 7.0,
+      "turns_median": 7,
+      "tool_calls_mean": 5.0,
+      "tool_calls_median": 5,
+      "cost_total": 0.08185200000000001,
+      "cost_per_success": 0.08185200000000001,
+      "cli_used_runs": 1,
+      "runs_with_429": 0,
+      "runs_with_waf_block": 1,
+      "timeouts": 0
+     }
+    },
+    "where-function": {
+     "docs": {
+      "runs": 1,
+      "graded": 1,
+      "passed": 1,
+      "success": 1.0,
+      "success_ci95": [
+       0.207,
+       1.0
+      ],
+      "cost_usd_mean": 0.13172850000000003,
+      "cost_usd_median": 0.13172850000000003,
+      "tokens_mean": 165460.0,
+      "tokens_median": 165460,
+      "uncached_tokens_mean": 42355.0,
+      "uncached_tokens_median": 42355,
+      "seconds_mean": 29.2,
+      "seconds_median": 29.2,
+      "turns_mean": 7.0,
+      "turns_median": 7,
+      "tool_calls_mean": 6.0,
+      "tool_calls_median": 6,
+      "cost_total": 0.13172850000000003,
+      "cost_per_success": 0.13172850000000003,
+      "cli_used_runs": 0,
+      "runs_with_429": 1,
+      "runs_with_waf_block": 1,
+      "timeouts": 0
+     },
+     "cli": {
+      "runs": 1,
+      "graded": 1,
+      "passed": 0,
+      "success": 0.0,
+      "success_ci95": [
+       0.0,
+       0.793
+      ],
+      "cost_usd_mean": 0.047117099999999995,
+      "cost_usd_median": 0.047117099999999995,
+      "tokens_mean": 86963.0,
+      "tokens_median": 86963,
+      "uncached_tokens_mean": 11592.0,
+      "uncached_tokens_median": 11592,
+      "seconds_mean": 15.7,
+      "seconds_median": 15.7,
+      "turns_mean": 5.0,
+      "turns_median": 5,
+      "tool_calls_mean": 3.0,
+      "tool_calls_median": 3,
+      "cost_total": 0.047117099999999995,
+      "cost_per_success": null,
+      "cli_used_runs": 1,
+      "runs_with_429": 0,
+      "runs_with_waf_block": 0,
+      "timeouts": 0
+     }
+    },
+    "where-now": {
+     "docs": {
+      "runs": 1,
+      "graded": 1,
+      "passed": 1,
+      "success": 1.0,
+      "success_ci95": [
+       0.207,
+       1.0
+      ],
+      "cost_usd_mean": 0.1353654,
+      "cost_usd_median": 0.1353654,
+      "tokens_mean": 180393.0,
+      "tokens_median": 180393,
+      "uncached_tokens_mean": 47494.0,
+      "uncached_tokens_median": 47494,
+      "seconds_mean": 25.3,
+      "seconds_median": 25.3,
+      "turns_mean": 7.0,
+      "turns_median": 7,
+      "tool_calls_mean": 6.0,
+      "tool_calls_median": 6,
+      "cost_total": 0.1353654,
+      "cost_per_success": 0.1353654,
+      "cli_used_runs": 0,
+      "runs_with_429": 0,
+      "runs_with_waf_block": 1,
+      "timeouts": 0
+     },
+     "cli": {
+      "runs": 1,
+      "graded": 1,
+      "passed": 1,
+      "success": 1.0,
+      "success_ci95": [
+       0.207,
+       1.0
+      ],
+      "cost_usd_mean": 0.032812,
+      "cost_usd_median": 0.032812,
+      "tokens_mean": 83559.0,
+      "tokens_median": 83559,
+      "uncached_tokens_mean": 9039.0,
+      "uncached_tokens_median": 9039,
+      "seconds_mean": 9.1,
+      "seconds_median": 9.1,
+      "turns_mean": 5.0,
+      "turns_median": 5,
+      "tool_calls_mean": 3.0,
+      "tool_calls_median": 3,
+      "cost_total": 0.032812,
+      "cost_per_success": 0.032812,
+      "cli_used_runs": 1,
+      "runs_with_429": 0,
+      "runs_with_waf_block": 0,
+      "timeouts": 0
+     }
+    }
+   }
+  }
+ }
+}

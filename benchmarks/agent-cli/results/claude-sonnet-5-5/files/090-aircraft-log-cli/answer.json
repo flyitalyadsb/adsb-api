@@ -1,0 +1,99 @@
+{
+ "flights": [
+  {
+   "day": "2026-12-10",
+   "from": "LIML",
+   "to": "LIEA"
+  },
+  {
+   "day": "2026-12-10",
+   "from": "LFPO",
+   "to": "LIML"
+  },
+  {
+   "day": "2026-12-10",
+   "from": "LIML",
+   "to": "LFPO"
+  },
+  {
+   "day": "2026-12-10",
+   "from": "LIRF",
+   "to": "LIML"
+  },
+  {
+   "day": "2026-12-10",
+   "from": "LIML",
+   "to": "LIRF"
+  },
+  {
+   "day": "2026-12-10",
+   "from": "LICA",
+   "to": "LIML"
+  },
+  {
+   "day": "2026-12-11",
+   "from": "LIRN",
+   "to": "LIML"
+  },
+  {
+   "day": "2026-12-11",
+   "from": "LIML",
+   "to": "LIRN"
+  },
+  {
+   "day": "2026-12-11",
+   "from": "LIBD",
+   "to": "LIML"
+  },
+  {
+   "day": "2026-12-11",
+   "from": "LIML",
+   "to": "LIBD"
+  },
+  {
+   "day": "2026-12-11",
+   "from": "LIBD",
+   "to": "LIML"
+  },
+  {
+   "day": "2026-12-11",
+   "from": "LIML",
+   "to": "LIBD"
+  },
+  {
+   "day": "2026-12-11",
+   "from": "LIEA",
+   "to": "LIML"
+  },
+  {
+   "day": "2026-12-12",
+   "from": "LIEA",
+   "to": "LIML"
+  },
+  {
+   "day": "2026-12-12",
+   "from": "LIML",
+   "to": "LIEA"
+  },
+  {
+   "day": "2026-12-12",
+   "from": "LICA",
+   "to": "LIML"
+  },
+  {
+   "day": "2026-12-12",
+   "from": "LIML",
+   "to": "LICA"
+  },
+  {
+   "day": "2026-12-12",
+   "from": "LIEA",
+   "to": "LIML"
+  },
+  {
+   "day": "2026-12-12",
+   "from": "LIML",
+   "to": "LIEA"
+  }
+ ]
+}

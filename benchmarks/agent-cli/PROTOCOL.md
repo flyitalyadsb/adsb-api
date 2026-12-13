@@ -176,4 +176,6 @@ changed four things:
 
 ## Changes after pre-registration
 
-None yet.
+None. The main run used commit `03139e8` of this repository (13 December 2026), the commit that froze
+this protocol. After the run we added `explore.py`, which splits the same runs by task kind; its
+numbers are exploratory and are labelled so wherever they appear.

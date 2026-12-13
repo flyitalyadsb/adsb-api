@@ -1,0 +1,16 @@
+== UA: curl/8.5.0
+403 https://flyitalyadsb.com/data/api/docs/
+200 https://flyitalyadsb.com/data/api/docs/endpoints.md
+200 https://flyitalyadsb.com/llms.txt
+200 https://flyitalyadsb.com/openapi.json
+200 https://flyitalyadsb.com/
+200 https://api.flyitalyadsb.com/
+200 https://flyitalyadsb.com/data/api/docs/cli.md
+== UA: Mozilla/5.0 (compatible; Claude-User/1.0; +Claude-User@anthropic.com)
+200 https://flyitalyadsb.com/data/api/docs/
+200 https://flyitalyadsb.com/data/api/docs/endpoints.md
+200 https://flyitalyadsb.com/llms.txt
+200 https://flyitalyadsb.com/openapi.json
+200 https://flyitalyadsb.com/
+200 https://api.flyitalyadsb.com/
+200 https://flyitalyadsb.com/data/api/docs/cli.md

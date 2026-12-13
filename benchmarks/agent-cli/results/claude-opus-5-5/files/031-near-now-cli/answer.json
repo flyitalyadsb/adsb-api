@@ -1,0 +1,7 @@
+{"aircraft": [
+  {"hex": "4d00ca", "callsign": "LGL6495", "alt_ft": 8625, "dist_km": 11.87},
+  {"hex": "407f65", "callsign": "EZY82GA", "alt_ft": 7050, "dist_km": 13.78},
+  {"hex": "4691c4", "callsign": "AEE5IN", "alt_ft": 15125, "dist_km": 14.06},
+  {"hex": "4d2226", "callsign": "RYR5LV", "alt_ft": 35500, "dist_km": 22.79},
+  {"hex": "02a1ae", "callsign": "LBT247", "alt_ft": 37050, "dist_km": 24.74}
+]}
