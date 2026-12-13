@@ -32,6 +32,24 @@ from flyitalyadsb import request_key
 request_key("you@example.com", audience="my_product_users", other_source="none", name="My app")
 ```
 
+## Command line, for people and AI agents
+
+The package installs a `flyitalyadsb` command. Without installing anything: `uvx flyitalyadsb ...` or `pipx run flyitalyadsb ...`.
+
+In a coding agent, install it once and ask in plain words. Claude Code: `/plugin install flyitalyadsb --marketplace flyitalyadsb/adsb-api` (the plugin puts the command on the agent's PATH and adds the skill). Codex, Gemini CLI, Cursor, Copilot and others: `npx skills add flyitalyadsb/adsb-api`.
+
+```bash
+flyitalyadsb login --email you@example.com      # a key for this computer: confirm on the page it prints
+flyitalyadsb login --wait                       # saves the key (no key in the chat, the shell history or git)
+flyitalyadsb near 45.46 9.19 --radius 30        # aircraft within 30 km of Milan, nearest first
+flyitalyadsb find RYR55NU EI-DCL 4ca7b5         # by callsign, registration or ICAO address
+flyitalyadsb flights airport LIML --type departures
+flyitalyadsb whoami                             # plan, limits, usage this month
+flyitalyadsb near 41.8 12.25 --show-request     # also the API URL and curl, to write your own code
+```
+
+The key is `FLYITALYADSB_API_KEY` or the one `login` saved (in `~/.config/flyitalyadsb/credentials.json`, mode 0600; in a private folder in the temp directory where an agent's sandbox makes that one read-only); never an argument. In a terminal the output is a table; for an AI agent (Claude Code, Codex, Gemini CLI, Cursor, Copilot, or `AI_AGENT` set) or a pipe it is one JSON document, and lists say `count`, `total` and `truncated` (50 by default, `--limit`, `--all`). An error is JSON on stderr with a `code`, what to do `next` and, when another plan would allow the request, `upgrade_to`; exit codes are 0 ok, 1 error, 2 usage, 4 login needed. `flyitalyadsb upgrade --plan starter` prints a checkout link for the user to open; the command never pays. `flyitalyadsb skill` prints the instructions for an AI agent (an [Agent Skill](https://agentskills.io)); `flyitalyadsb api GET /watch` reaches any other endpoint.
+
 ## Methods
 
 Every method is one request on your key; the account calls through `request()` (`/me/location`, `/webhooks`) are not counted. Radii are in kilometres.
@@ -145,22 +163,6 @@ Flight data: FlyItalyADSB (flyitalyadsb.com), CC BY-SA 4.0
 The same line is `flyitalyadsb.ATTRIBUTION`. Share-alike covers the data and adapted versions of it (a dataset, feed or API built from it), not your product's code, artwork or design. Details: [using the data in a product](https://flyitalyadsb.com/data/products/using-the-data/?utm_source=pypi&utm_campaign=python-client) and the [terms of service](https://flyitalyadsb.com/terms/?utm_source=pypi&utm_campaign=python-client).
 
 The code of this package is [MIT](https://github.com/flyitalyadsb/adsb-api/blob/main/python/LICENSE); the data it returns is not MIT (see [NOTICE](https://github.com/flyitalyadsb/adsb-api/blob/main/python/NOTICE)).
-
-## Command line, for people and AI agents
-
-The package installs a `flyitalyadsb` command. Without installing anything: `uvx flyitalyadsb ...` or `pipx run flyitalyadsb ...`.
-
-```bash
-flyitalyadsb login --email you@example.com      # a key for this computer: confirm on the page it prints
-flyitalyadsb login --wait                       # saves the key (no key in the chat, the shell history or git)
-flyitalyadsb near 45.46 9.19 --radius 30        # aircraft within 30 km of Milan, nearest first
-flyitalyadsb find RYR55NU EI-DCL 4ca7b5         # by callsign, registration or ICAO address
-flyitalyadsb flights airport LIML --type departures
-flyitalyadsb whoami                             # plan, limits, usage this month
-flyitalyadsb near 41.8 12.25 --show-request     # also the API URL and curl, to write your own code
-```
-
-The key is `FLYITALYADSB_API_KEY` or the one `login` saved (in `~/.config/flyitalyadsb/credentials.json`, mode 0600; in a private folder in the temp directory where an agent's sandbox makes that one read-only); never an argument. In a terminal the output is a table; for an AI agent (Claude Code, Codex, Gemini CLI, Cursor, Copilot, or `AI_AGENT` set) or a pipe it is one JSON document, and lists say `count`, `total` and `truncated` (50 by default, `--limit`, `--all`). An error is JSON on stderr with a `code`, what to do `next` and, when another plan would allow the request, `upgrade_to`; exit codes are 0 ok, 1 error, 2 usage, 4 login needed. `flyitalyadsb upgrade --plan starter` prints a checkout link for the user to open; the command never pays. `flyitalyadsb skill` prints the instructions for an AI agent (an [Agent Skill](https://agentskills.io)); `flyitalyadsb api GET /watch` reaches any other endpoint.
 
 ## MCP server for AI assistants
 
