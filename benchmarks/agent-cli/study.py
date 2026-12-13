@@ -30,7 +30,9 @@ from collections import Counter
 from pathlib import Path
 
 API = "https://api.flyitalyadsb.com/v2"
-DOCS = "https://flyitalyadsb.com/data/api/docs/"
+# The docs index as Markdown, which every IP can read. The HTML page (/data/api/docs/) answers datacenter IPs
+# with a bot check: in the pilot 9 of 12 docs runs met it, a handicap a developer's own machine does not have.
+DOCS = "https://flyitalyadsb.com/data/api/docs.md"
 UA = "flyitalyadsb-agent-cli-study/1 (grader)"
 ARMS = ("docs", "cli")
 DUOMO = (45.4642, 9.1900)
@@ -185,11 +187,16 @@ def num(x):
 
 
 def run_script(work: Path, args, env, timeout=120):
-    try:
-        p = subprocess.run(list(args), cwd=work, env=env, capture_output=True, text=True, timeout=timeout)
-        return p.returncode, p.stdout, p.stderr[-2000:]
-    except subprocess.TimeoutExpired:
-        return "timeout", "", ""
+    """Runs the agent's program. Once more if it failed on a 5xx from our API: our outage, not its fault."""
+    for attempt in (1, 2):
+        try:
+            p = subprocess.run(list(args), cwd=work, env=env, capture_output=True, text=True, timeout=timeout)
+            rc, out, err = p.returncode, p.stdout, p.stderr[-2000:]
+        except subprocess.TimeoutExpired:
+            return "timeout", "", ""
+        if rc == 0 or attempt == 2 or not re.search(r"\b50[234]\b|Service Unavailable|Bad Gateway", err + out[-500:]):
+            return rc, out, err if attempt == 1 else "(run again after a 5xx from the API) " + err
+        time.sleep(5)
 
 
 def check_nearest(rows, snap, n, top_k, need, tol_km=15.0):
@@ -611,10 +618,12 @@ def summarize(raw: str):
         "tool_calls": dict(tools), "tool_calls_total": sum(tools.values()),
         "cli_commands": cli, "curl_commands": curl,
         "permission_denials": len(final.get("permission_denials") or []),
-        "http_429_seen": sum(1 for r in results if re.search(r"\b429\b|Too Many Requests|rate.?limit", r or "", re.I)),
+        # A real 429 answer, not the docs mentioning one.
+        "http_429_seen": sum(1 for r in results if re.search(r"HTTP Error 429|HTTP/[0-9.]+ 429|\"status\": ?429|"
+                                                             r"status(?:_code)?[=: ]+429\b|429 Too Many Requests", r or "")),
         # Our site's bot protection answering a datacenter IP (Cloudflare's challenge page).
-        "waf_block_seen": sum(1 for r in results if re.search(r"Attention Required|cf-error-details|Just a moment\.\.\.|"
-                                                              r"Enable JavaScript and cookies to continue", r or "")),
+        "waf_block_seen": sum(1 for r in results if re.search(r"<title>(Attention Required! \| Cloudflare|Just a moment\.\.\.)"
+                                                              r"</title>", r or "")),
         "answer": final.get("result"),
     }
 

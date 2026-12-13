@@ -165,6 +165,18 @@ def main():
                       f" | {fmt(s['docs']['cost_usd_mean'])} | {fmt(s['cli']['cost_usd_mean'])} | "
                       f"{fmt(s['docs']['seconds_mean'], 0)} | {fmt(s['cli']['seconds_mean'], 0)} |")
         md.append("")
+    # Sensitivity, fixed in advance: without the runs that met our site's bot block (a datacenter-IP effect).
+    clean = [r for r in rows if not r.get("waf_block_seen")]
+    if len(clean) < len(rows):
+        sens = {m: ratio_ci(clean, m, rng) for m in ("cost_usd", "tokens", "seconds")}
+        sens["success_diff"] = success_diff_ci(clean, rng)
+        res["sensitivity_without_bot_block"] = {"runs": len(clean), **sens}
+        md += ["## Sensitivity: without the runs that met our site's bot block", "",
+               f"{len(clean)} of {len(rows)} runs, both models. Share done right, CLI − docs: "
+               f"{sens['success_diff']['diff']} ({sens['success_diff']['ci95'][0]} to {sens['success_diff']['ci95'][1]}); "
+               f"cost {sens['cost_usd']['ratio']} ({sens['cost_usd']['ci95'][0]}–{sens['cost_usd']['ci95'][1]}); "
+               f"tokens {sens['tokens']['ratio']} ({sens['tokens']['ci95'][0]}–{sens['tokens']['ci95'][1]}); "
+               f"time {sens['seconds']['ratio']} ({sens['seconds']['ci95'][0]}–{sens['seconds']['ci95'][1]}).", ""]
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     (out / "results.json").write_text(json.dumps(res, indent=1) + "\n")

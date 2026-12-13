@@ -33,9 +33,11 @@ graders, the harness, the analysis, every run including the failed ones, and the
     `flyitalyadsb` command and its skill. The plugin is what `/plugin install flyitalyadsb
     --marketplace flyitalyadsb/adsb-api` installs.
 - **Same prompt in both arms.** Every prompt ends with: "Use the FlyItalyADSB API (docs:
-  https://flyitalyadsb.com/data/api/docs/). My API key is in the environment variable
+  https://flyitalyadsb.com/data/api/docs.md). My API key is in the environment variable
   FLYITALYADSB_API_KEY. Don't install any packages." The docs link is given to both arms on purpose: it
-  helps the docs arm, so any CLI advantage we measure is a conservative one.
+  helps the docs arm, so any CLI advantage we measure is a conservative one. It is the Markdown index
+  of the docs, written for agents, because every IP can read it: the HTML page answers datacenter IPs
+  with a bot check, and in the pilot 9 of 12 docs runs met it on their first request.
 - **Same permissions in both arms:** `--allowedTools=Bash,Read,Write,Edit,Glob,Grep,Skill,WebFetch`,
   `--max-turns 30`. Package managers and sudo are denied in both (`pip`, `pipx`, `uv`, `uvx`, `npm`,
   `npx`, `apt`, `sudo`…). The docs arm therefore cannot install the CLI; if a docs run uses it anyway,
@@ -104,7 +106,8 @@ language model judges anything.
     `ZZZ9999`, for which it must return None;
   - type-count-script: run for A320 within 400 km of Milan; within 20% (at least ±2) of the snapshot.
 - **Code tasks** run with Python 3 on the runner, with only `FLYITALYADSB_API_KEY` and `PATH` in the
-  environment, and fail on a non-zero exit, a timeout or a wrong output.
+  environment, and fail on a non-zero exit, a timeout or a wrong output. A program that fails on a 5xx
+  answer from our API is run once more: an outage of ours is not the agent's fault.
 - **Indeterminate:** a live run whose aircraft is no longer in the air at grading time cannot be
   graded. It is left out of the success rate and counted in costs and times. Indeterminate runs are
   reported.
@@ -119,7 +122,8 @@ From Claude Code's own final record of each run (`--output-format stream-json`):
 - **time:** wall-clock seconds of the `claude -p` process;
 - **turns** and **tool calls**.
 
-Also counted: runs that called the CLI, runs that saw an HTTP 429, timeouts, permission denials.
+Also counted: runs that called the CLI, runs that saw an HTTP 429, runs that met our site's bot block
+(Cloudflare's challenge page, which some datacenter IPs get), timeouts, permission denials.
 
 ## Analysis
 
@@ -134,6 +138,8 @@ Fixed in advance, in `analyze.py`:
   task and arm), because runs of the same task are not independent.
 - **Wording of the result:** a difference is reported as a finding only when its 95% interval leaves
   out 1 (ratios) or 0 (differences). Otherwise we write that the study did not show a difference.
+- **Sensitivity analysis:** the same comparisons without the runs that met our site's bot block, since
+  a developer's own machine would not meet it.
 - Every run counts as it happened, whatever the agent did (intention to treat). Infrastructure
   failures are reported, not hidden; a run that failed before the agent's first step because the
   model could not be reached is run again once, and both are reported.
@@ -150,8 +156,23 @@ Fixed in advance, in `analyze.py`:
 
 ## Pilot
 
-Before this protocol was frozen, one pilot pass (Sonnet, 1 run per task and arm, 24 runs) checked the
-harness and the graders. Its runs are not part of the results. What it changed is listed below.
+Before this protocol was frozen, one pilot pass (13 December 2026, Sonnet 5.5, 1 run per task and arm,
+24 runs, 2.45 USD) checked the harness and the graders. Its runs are not part of the results. It
+changed four things:
+- **The docs link.** The prompt gave the HTML page `https://flyitalyadsb.com/data/api/docs/`. From the
+  runner's datacenter IP it answers with Cloudflare's bot check: 9 of 12 docs runs (and 2 CLI runs)
+  met it on their first `curl` and had to find another way. A developer's own machine does not get
+  that check, so it was a handicap for the docs arm. The prompt now links the Markdown index,
+  `https://flyitalyadsb.com/data/api/docs.md`, which every IP can read.
+- **Two counters read the docs as events.** "Saw a 429" matched pages that mention 429 errors, and
+  "met the bot block" matched pages that describe it. Both now match only real answers: an HTTP 429,
+  and Cloudflare's challenge page by its title.
+- **A 5xx during grading.** One CLI run of where-function failed because `/v2/find/ZZZ9999` answered
+  503 instead of 404 while the grader ran the agent's code. The same request answered 404 every time
+  afterwards, from a runner in the United States too. Programs that fail on a 5xx from our API are
+  now run once more.
+- **Nothing else.** The tasks, graders, tolerances and analysis stayed as they were. In the pilot the
+  docs arm did 12 of 12 tasks right and the CLI arm 11 of 12 (the 503 above).
 
 ## Changes after pre-registration
 
