@@ -9,6 +9,7 @@
 [Python client](python/README.md) ·
 [Plans](#plans-and-limits) ·
 [FAQ](#faq) ·
+[CLI for coding agents](#in-claude-code-and-other-coding-agents-cli-plugin-skill) ·
 [MCP server for AI assistants](#use-it-from-an-ai-assistant-mcp) ·
 [Live map](https://map.flyitalyadsb.com/?utm_source=github&utm_campaign=adsb-api)
 
@@ -16,6 +17,26 @@
 curl -H "X-Api-Key: $FLYITALYADSB_API_KEY" \
   https://api.flyitalyadsb.com/v2/lat/51.47/lon/-0.45/dist/25
 ```
+
+## In Claude Code and other coding agents (CLI, plugin, skill)
+
+Building with Claude Code, Codex, Gemini CLI or Cursor? Install this and ask in plain words: the agent gets the API as the `flyitalyadsb` command (in the Python package), with JSON output, errors that say what to do next, and a login by email that keeps the key out of the chat.
+
+In Claude Code, the plugin puts the command on the agent's PATH (no pip or uv needed, only Python 3.9+) and adds the skill that tells Claude how to use it:
+
+```text
+/plugin install flyitalyadsb --marketplace flyitalyadsb/adsb-api
+```
+
+On Claude Code older than 2.1.275: `/plugin marketplace add flyitalyadsb/adsb-api`, then `/plugin install flyitalyadsb@flyitalyadsb`.
+
+In other agents (Codex, Gemini CLI, Cursor, OpenCode, Copilot and more), install the skill, which runs the command with `uvx flyitalyadsb`:
+
+```bash
+npx skills add flyitalyadsb/adsb-api
+```
+
+Without an agent: `uvx flyitalyadsb near 45.46 9.19`. Commands and options: [python/README.md](python/README.md#command-line-for-people-and-ai-agents).
 
 ## Quickstart (30 seconds)
 
@@ -239,26 +260,6 @@ The request was stopped before the API. Always send `X-Api-Key`, and send a `Use
 See the factual [ADS-B API comparison](https://flyitalyadsb.com/data/comparison/?utm_source=github&utm_campaign=adsb-api): rate limits, feeder requirements and commercial-use terms of each. Code written for ADS-B Exchange works here unchanged in [its format](#coming-from-ads-b-exchange): change the host and the key.
 
 More answers in the [FAQ](https://flyitalyadsb.com/faq/?utm_source=github&utm_campaign=adsb-api).
-
-## In Claude Code and other coding agents (CLI, plugin, skill)
-
-The `flyitalyadsb` command (in the Python package) gives an agent the API in the terminal: JSON output, errors that say what to do next, and a login by email that keeps the key out of the chat.
-
-In Claude Code, the plugin puts the command on the agent's PATH (no pip or uv needed, only Python 3.9+) and adds the skill that tells Claude how to use it:
-
-```text
-/plugin install flyitalyadsb --marketplace flyitalyadsb/adsb-api
-```
-
-On Claude Code older than 2.1.275: `/plugin marketplace add flyitalyadsb/adsb-api`, then `/plugin install flyitalyadsb@flyitalyadsb`.
-
-In other agents (Codex, Gemini CLI, Cursor, OpenCode, Copilot and more), install the skill, which runs the command with `uvx flyitalyadsb`:
-
-```bash
-npx skills add flyitalyadsb/adsb-api
-```
-
-Without an agent: `uvx flyitalyadsb near 45.46 9.19`. Commands and options: [python/README.md](python/README.md#command-line-for-people-and-ai-agents).
 
 ## Use it from an AI assistant (MCP)
 
