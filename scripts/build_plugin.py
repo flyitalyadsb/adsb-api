@@ -5,64 +5,60 @@
     python3 scripts/build_plugin.py --check  # exit 1 if anything is stale (CI, scripts/checks.sh)
 
 What it writes, all from python/src/flyitalyadsb (the one source):
-- plugins/flyitalyadsb/bin/flyitalyadsb: the CLI as one executable zip (a Python zipapp, standard
-  library only, Python 3.9+), so the plugin needs neither pip nor uv. Stored, not compressed, with fixed
-  dates: the same sources always give the same bytes, on any machine.
+- plugins/flyitalyadsb/bin/flyitalyadsb: a short launcher in plain text (Python 3.9+, standard library
+  only) that runs the CLI from plugins/flyitalyadsb/lib/flyitalyadsb/, so the plugin needs neither pip nor
+  uv. Everything in the plugin is readable text: the Claude directory holds back compiled or packed files.
+- plugins/flyitalyadsb/lib/flyitalyadsb/: copies of the package sources (.py, SKILL.md, py.typed).
 - plugins/flyitalyadsb/skills/flyitalyadsb-cli/SKILL.md and skills/flyitalyadsb-cli/SKILL.md: copies of
   python/src/flyitalyadsb/SKILL.md (`flyitalyadsb skill` prints the same text).
 - the version in plugins/flyitalyadsb/.claude-plugin/plugin.json and .claude-plugin/marketplace.json:
   the package's.
 """
 
-import io
 import json
 import re
 import sys
-import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "python" / "src" / "flyitalyadsb"
 PLUGIN = ROOT / "plugins" / "flyitalyadsb"
 BIN = PLUGIN / "bin" / "flyitalyadsb"
+LIB = PLUGIN / "lib" / "flyitalyadsb"
 SKILL_COPIES = (PLUGIN / "skills" / "flyitalyadsb-cli" / "SKILL.md", ROOT / "skills" / "flyitalyadsb-cli" / "SKILL.md")
 PLUGIN_JSON = PLUGIN / ".claude-plugin" / "plugin.json"
 MARKETPLACE_JSON = ROOT / ".claude-plugin" / "marketplace.json"
 
-# The zip's entry point: a clear error on an old Python, then the CLI, telling it how it was installed.
-MAIN = '''import sys
+# The launcher: a clear error on an old Python, then the CLI from ../lib, telling it how it was installed.
+LAUNCHER = '''#!/usr/bin/env python3
+"""The flyitalyadsb command of the Claude Code plugin: runs the CLI from ../lib/flyitalyadsb."""
+
+import os
+import sys
 
 if sys.version_info < (3, 9):
     sys.stderr.write('{"error": {"code": "python-too-old", "message": "flyitalyadsb needs Python 3.9 or newer", '
                      '"next": "install Python 3.9+, or run: uvx flyitalyadsb"}}\\n')
     sys.exit(1)
 
+sys.dont_write_bytecode = True  # no .pyc files inside the plugin folder
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.realpath(__file__)), os.pardir, "lib"))
+
 from flyitalyadsb import cli  # noqa: E402
 
 cli.CHANNEL = "plugin"
 cli.run()
 '''
-DATE = (1980, 1, 1, 0, 0, 0)
+
+
+def lib_files():
+    return sorted(p for p in SRC.rglob("*") if p.is_file() and "__pycache__" not in p.parts
+                  and p.suffix in (".py", ".md", ".typed"))
 
 
 def version():
     text = (SRC / "_version.py").read_text(encoding="utf-8")
     return re.search(r'__version__ = "([^"]+)"', text).group(1)
-
-
-def zipapp_bytes():
-    files = sorted(p for p in SRC.rglob("*") if p.is_file() and "__pycache__" not in p.parts
-                   and p.suffix in (".py", ".md", ".typed"))
-    buf = io.BytesIO()
-    with zipfile.ZipFile(buf, "w", zipfile.ZIP_STORED) as z:
-        entries = [("__main__.py", MAIN.encode())]
-        entries += [("flyitalyadsb/" + p.relative_to(SRC).as_posix(), p.read_bytes()) for p in files]
-        for name, data in entries:
-            info = zipfile.ZipInfo(name, DATE)
-            info.external_attr = 0o644 << 16
-            info.compress_type = zipfile.ZIP_STORED
-            z.writestr(info, data)
-    return b"#!/usr/bin/env python3\n" + buf.getvalue()
 
 
 def with_version(path, v):
@@ -79,7 +75,8 @@ def with_version(path, v):
 def wanted():
     v = version()
     skill = (SRC / "SKILL.md").read_bytes()
-    out = {BIN: zipapp_bytes()}
+    out = {BIN: LAUNCHER.encode()}
+    out.update({LIB / p.relative_to(SRC): p.read_bytes() for p in lib_files()})
     out.update({p: skill for p in SKILL_COPIES})
     out[PLUGIN_JSON] = with_version(PLUGIN_JSON, v)
     out[MARKETPLACE_JSON] = with_version(MARKETPLACE_JSON, v)
