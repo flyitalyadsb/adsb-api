@@ -11,6 +11,9 @@ What it writes, all from python/src/flyitalyadsb (the one source):
 - plugins/flyitalyadsb/lib/flyitalyadsb/: copies of the package sources (.py, SKILL.md, py.typed).
 - plugins/flyitalyadsb/skills/flyitalyadsb-cli/SKILL.md and skills/flyitalyadsb-cli/SKILL.md: copies of
   python/src/flyitalyadsb/SKILL.md (`flyitalyadsb skill` prints the same text).
+- plugins/flyitalyadsb-skill/: the plugin for the Claude directory, which takes no bin/, scripts or programs
+  from an organization that is not Verified. Only the skill (worded for `uvx flyitalyadsb`) and the manifest;
+  the manifest has no `network` field, which the directory does not accept.
 - the version in plugins/flyitalyadsb/.claude-plugin/plugin.json and .claude-plugin/marketplace.json:
   the package's.
 """
@@ -27,6 +30,16 @@ BIN = PLUGIN / "bin" / "flyitalyadsb"
 LIB = PLUGIN / "lib" / "flyitalyadsb"
 SKILL_COPIES = (PLUGIN / "skills" / "flyitalyadsb-cli" / "SKILL.md", ROOT / "skills" / "flyitalyadsb-cli" / "SKILL.md")
 PLUGIN_JSON = PLUGIN / ".claude-plugin" / "plugin.json"
+DIR_PLUGIN = ROOT / "plugins" / "flyitalyadsb-skill"
+DIR_PLUGIN_JSON = DIR_PLUGIN / ".claude-plugin" / "plugin.json"
+DIR_SKILL = DIR_PLUGIN / "skills" / "flyitalyadsb-cli" / "SKILL.md"
+DIR_ICON = DIR_PLUGIN / ".claude-plugin" / "icon.png"
+
+# The first paragraph of the skill says the plugin puts the command on the PATH; this plugin does not.
+SKILL_PATH_OLD = ("Run `flyitalyadsb <command>`: with the Claude Code plugin it is already on the PATH. Only if "
+                  "`command -v flyitalyadsb` finds nothing, use `uvx flyitalyadsb <command>`")
+SKILL_PATH_NEW = ("Run `flyitalyadsb <command>` if `command -v flyitalyadsb` finds it (`pip install flyitalyadsb`). "
+                  "Otherwise use `uvx flyitalyadsb <command>`")
 MARKETPLACE_JSON = ROOT / ".claude-plugin" / "marketplace.json"
 
 # The launcher: a clear error on an old Python, then the CLI from ../lib, telling it how it was installed.
@@ -78,6 +91,11 @@ def wanted():
     out = {BIN: LAUNCHER.encode()}
     out.update({LIB / p.relative_to(SRC): p.read_bytes() for p in lib_files()})
     out.update({p: skill for p in SKILL_COPIES})
+    text = skill.decode("utf-8")
+    assert SKILL_PATH_OLD in text, "SKILL.md first paragraph changed: update SKILL_PATH_OLD"
+    out[DIR_SKILL] = text.replace(SKILL_PATH_OLD, SKILL_PATH_NEW).encode("utf-8")
+    out[DIR_PLUGIN_JSON] = with_version(DIR_PLUGIN_JSON, v)
+    out[DIR_ICON] = (PLUGIN / ".claude-plugin" / "icon.png").read_bytes()
     out[PLUGIN_JSON] = with_version(PLUGIN_JSON, v)
     out[MARKETPLACE_JSON] = with_version(MARKETPLACE_JSON, v)
     return out
