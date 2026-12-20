@@ -28,7 +28,10 @@ The free plan allows commercial use: 500 km radius, 30 requests a minute, 300,00
 - `flights airport ICAO --type departures|arrivals [--date YYYY-MM-DD]`, `flights callsign CS`, `flights route FROM TO --around HH:MM`, `flights icao HEX`: flights the network observed.
 - `history HEX [--day YYYY-MM-DD]`, `profile HEX`: an aircraft's days and tracks, and its identity and status.
 - `squawk 7700`, `mil`, `type A320`, `box S N W E`: aircraft in the air now.
-- Starter and up: `overflights LAT LON --radius KM --from T --to T`, `events LAT LON`, `runway ICAO`.
+- Starter and up (on a lower plan, run them anyway: the error's `upgrade_to` names the plan):
+  - `events LAT LON [--since T]`: emergencies (squawk 7500, 7600, 7700), military and other notable aircraft seen around a point, by default in the last 24 hours.
+  - `overflights LAT LON --radius KM --from T --to T`: the aircraft that flew within a radius of a place between two times.
+  - `runway ICAO`: the runway in use at an airport now.
 - Account: `whoami`, `plans`, `upgrade --plan PLAN`.
 - `fields`: what each field means, with units. `api GET /path`: any other endpoint.
 
