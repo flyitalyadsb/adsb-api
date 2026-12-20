@@ -1,6 +1,6 @@
 {
   "name": "flyitalyadsb",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Live and historical aircraft positions worldwide (ADS-B and MLAT): the flyitalyadsb command, and a skill that tells Claude how to use it. Commercial use is allowed on the free plan.",
   "author": {
     "name": "FlyItalyADSB",
