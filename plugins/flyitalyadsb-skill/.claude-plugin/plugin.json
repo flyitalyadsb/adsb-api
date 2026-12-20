@@ -1,7 +1,7 @@
 {
   "name": "flyitalyadsb-skill",
   "displayName": "FlyItalyADSB",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "A skill that lets Claude answer from live and historical aircraft data worldwide (ADS-B and MLAT) through the flyitalyadsb command: aircraft near a place, a flight by callsign, airport departures and arrivals, tracks, emergencies. Commercial use is allowed on the free plan.",
   "author": {
     "name": "FlyItalyADSB",

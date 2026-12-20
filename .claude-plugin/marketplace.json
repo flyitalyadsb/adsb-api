@@ -12,7 +12,7 @@
       "name": "flyitalyadsb",
       "source": "./plugins/flyitalyadsb",
       "description": "Live and historical aircraft positions worldwide (ADS-B and MLAT): the flyitalyadsb command, and a skill that tells Claude how to use it. Commercial use is allowed on the free plan.",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "category": "data",
       "keywords": [
         "ads-b",
