@@ -63,7 +63,8 @@ func TestMissingIsNotZero(t *testing.T) {
 
 func TestFollow(t *testing.T) {
 	t.Run("goes on after a dropped connection and a 500", func(t *testing.T) {
-		f := newFake(t, Options{}, ok(1), answer{}, answer{Status: 500, Body: json.RawMessage(`{"error":"oops"}`)}, ok(2))
+		// Two drops: net/http itself asks again once when an open connection is closed.
+		f := newFake(t, Options{}, ok(1), answer{}, answer{}, answer{Status: 500, Body: json.RawMessage(`{"error":"oops"}`)}, ok(2))
 		var seen []float64
 		failed := 0
 		for list, err := range f.Follow(context.Background(), 45, 9, 50, time.Second, nil) {
