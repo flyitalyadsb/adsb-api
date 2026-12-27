@@ -12,11 +12,13 @@ on:
   pull_request:
     paths:
       - "python/**"
+      - "clients/**"
       - ".github/workflows/python-client.yml"
   push:
     branches: [main]
     paths:
       - "python/**"
+      - "clients/**"
       - ".github/workflows/python-client.yml"
     tags: ["python-v*"]  # path filters do not apply to tags
   workflow_dispatch:

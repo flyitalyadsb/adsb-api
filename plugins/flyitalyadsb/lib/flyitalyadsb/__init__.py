@@ -50,6 +50,7 @@ from .models import (
     Trace,
     TracePoint,
 )
+from .webhook import verify_webhook
 
 #: The credit the data's licence asks for, where your users see the data.
 ATTRIBUTION = "Flight data: FlyItalyADSB (flyitalyadsb.com), CC BY-SA 4.0"
@@ -87,4 +88,5 @@ __all__ = [
     "TransportError",
     "__version__",
     "request_key",
+    "verify_webhook",
 ]

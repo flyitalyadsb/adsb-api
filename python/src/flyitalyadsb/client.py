@@ -51,6 +51,11 @@ Number = Union[int, float]
 #: A time: a ``datetime`` (naive = UTC), Unix seconds, or an ISO 8601 string.
 TimeLike = Union[datetime, int, float, str]
 Day = Union[date, str]
+#: Fields of the aircraft records: ``"light"``, ``"light,rssi"`` or ``["light", "rssi"]``.
+Fields = Union[str, Iterable[str], None]
+
+#: How many times a call waits and tries again, and only when the API says how long to wait.
+MAX_RETRIES = 3
 
 _ICAO = re.compile(r"[0-9a-fA-F]{6}")
 _SQUAWK = re.compile(r"[0-7]{4}")
@@ -118,11 +123,15 @@ class Client:
         user_agent: your app's name and version, e.g. ``"my-app/1.0"``; it goes before
             ``flyitalyadsb-python/<version>`` in the User-Agent header.
         max_retry_wait: on a 429 or 503 that carries ``Retry-After``, wait that long and
-            try once more if it is at most this many seconds. 0 never retries.
+            try again, at most three times, if it is at most this many seconds. 0 never retries.
 
     Every method raises ``PlanLimitError`` on a plan limit (403 or 429), ``AuthError``
     on a bad key (401), ``ApiError`` on other error answers and ``TransportError`` when
-    there is no answer. ``limits`` holds the plan and usage of the last answer.
+    there is no answer.
+
+    The methods that return live aircraft take ``fields``, to receive only those fields
+    (``"light"`` is a much smaller answer; ``military`` needs ``["light", "dbFlags"]``), and
+    ``route=True``, to add each aircraft's usual route (``a.get("route")``). ``limits`` holds the plan and usage of the last answer.
     """
 
     def __init__(self, api_key: Optional[str] = None, *, base_url: str = BASE_URL,
@@ -147,7 +156,8 @@ class Client:
 
     # ------------------------------------------------------------------ live
 
-    def near(self, lat: Number, lon: Number, radius_km: Number) -> AircraftList:
+    def near(self, lat: Number, lon: Number, radius_km: Number, *, fields: Fields = None,
+             route: bool = False) -> AircraftList:
         """Every aircraft within ``radius_km`` kilometres of a point, anywhere on Earth.
 
         ``/lat/{lat}/lon/{lon}/dist/{km}``. The largest radius depends on the plan:
@@ -156,53 +166,62 @@ class Client:
         """
         _check_point(lat, lon)
         _check_radius(radius_km, allow_zero=True)
-        return self._aircraft_list(f"/lat/{_fmt(lat)}/lon/{_fmt(lon)}/dist/{_fmt(radius_km)}")
+        return self._aircraft_list(f"/lat/{_fmt(lat)}/lon/{_fmt(lon)}/dist/{_fmt(radius_km)}", fields, route)
 
-    def world(self) -> AircraftList:
+    def world(self, *, fields: Fields = None,
+              route: bool = False) -> AircraftList:
         """Every aircraft the network sees now, worldwide, in one request.
 
         Needs the Pro or Production plan (``/lat/0/lon/0/dist/20040``); on Free and
         Starter it raises ``PlanLimitError`` with ``reason == "radius"``.
         """
-        return self.near(0, 0, WORLD_RADIUS_KM)
+        return self.near(0, 0, WORLD_RADIUS_KM, fields=fields, route=route)
 
-    def by_icao(self, icao: str) -> Optional[Aircraft]:
+    def by_icao(self, icao: str, *, fields: Fields = None,
+                route: bool = False) -> Optional[Aircraft]:
         """One aircraft by 24-bit ICAO address (hex, either case); None if not seen now."""
-        return self._one("/icao/", icao, "icao")
+        return self._one("/icao/", icao, "icao", fields, route)
 
-    def by_callsign(self, callsign: str) -> Optional[Aircraft]:
+    def by_callsign(self, callsign: str, *, fields: Fields = None,
+                    route: bool = False) -> Optional[Aircraft]:
         """One aircraft by callsign (case and spaces ignored); None if not seen now."""
-        return self._one("/callsign/", callsign, "callsign")
+        return self._one("/callsign/", callsign, "callsign", fields, route)
 
-    def by_registration(self, registration: str) -> Optional[Aircraft]:
+    def by_registration(self, registration: str, *, fields: Fields = None,
+                        route: bool = False) -> Optional[Aircraft]:
         """One aircraft by registration, e.g. ``"G-TTSI"``; None if not seen now."""
-        return self._one("/reg/", registration, "registration")
+        return self._one("/reg/", registration, "registration", fields, route)
 
-    def military(self) -> AircraftList:
+    def military(self, *, fields: Fields = None,
+                 route: bool = False) -> AircraftList:
         """The military aircraft seen now, network-wide (``dbFlags`` bit 0)."""
-        return self._aircraft_list("/mil")
+        return self._aircraft_list("/mil", fields, route)
 
-    def pia(self) -> AircraftList:
+    def pia(self, *, fields: Fields = None,
+            route: bool = False) -> AircraftList:
         """The aircraft with a Privacy ICAO Address seen now (flagged, never hidden)."""
-        return self._aircraft_list("/pia")
+        return self._aircraft_list("/pia", fields, route)
 
-    def ladd(self) -> AircraftList:
+    def ladd(self, *, fields: Fields = None,
+             route: bool = False) -> AircraftList:
         """The LADD aircraft seen now (flagged, never hidden)."""
-        return self._aircraft_list("/ladd")
+        return self._aircraft_list("/ladd", fields, route)
 
-    def squawk(self, code: Union[str, int]) -> AircraftList:
+    def squawk(self, code: Union[str, int], *, fields: Fields = None,
+               route: bool = False) -> AircraftList:
         """The aircraft squawking a code, network-wide, e.g. ``7700``, ``7600``, ``7500``."""
         text = f"{code:04d}" if isinstance(code, int) and not isinstance(code, bool) else str(code).strip()
         if not _SQUAWK.fullmatch(text):
             raise ValueError(f"squawk must be 4 octal digits, e.g. 7700, not {code!r}")
-        return self._aircraft_list(f"/sqk/{text}")
+        return self._aircraft_list(f"/sqk/{text}", fields, route)
 
-    def aircraft_type(self, designator: str) -> AircraftList:
+    def aircraft_type(self, designator: str, *, fields: Fields = None,
+                      route: bool = False) -> AircraftList:
         """The aircraft of an ICAO type designator seen now, e.g. ``"A320"``, ``"B738"``, ``"EC35"``."""
         text = str(designator).strip()
         if not _TYPE.fullmatch(text):
             raise ValueError(f"an ICAO type designator is 2-4 letters or digits, not {designator!r}")
-        return self._aircraft_list(f"/type/{text}")
+        return self._aircraft_list(f"/type/{text}", fields, route)
 
     # --------------------------------------------------------------- history
 
@@ -306,16 +325,16 @@ class Client:
     def _get(self, path: str, params: Optional[Mapping[str, Optional[str]]] = None) -> _Answer:
         return self._call("GET", path, {k: v for k, v in (params or {}).items() if v is not None})
 
-    def _aircraft_list(self, path: str) -> AircraftList:
-        answer = self._get(path)
+    def _aircraft_list(self, path: str, fields: Fields, route: bool) -> AircraftList:
+        answer = self._get(path, _list_options(fields, route))
         return AircraftList.from_json(_mapping(answer.data), answer.limits)
 
-    def _one(self, prefix: str, value: str, what: str) -> Optional[Aircraft]:
+    def _one(self, prefix: str, value: str, what: str, fields: Fields, route: bool) -> Optional[Aircraft]:
         text = str(value).strip()
         if not text:
             raise ValueError(f"{what} is empty")
         try:
-            answer = self._get(prefix + urllib.parse.quote(text, safe=""))
+            answer = self._get(prefix + urllib.parse.quote(text, safe=""), _list_options(fields, route))
         except NotFoundError:
             return None
         return Aircraft.from_json(_mapping(answer.data))
@@ -335,7 +354,7 @@ class Client:
         if body is not None:
             data = json.dumps(body).encode("utf-8")
             headers["Content-Type"] = "application/json"
-        retried = False
+        attempt = 0
         while True:
             status, resp_headers, raw = _send(self._opener, method, url, headers, data, self.timeout)
             limits = Limits.from_headers(resp_headers)
@@ -344,9 +363,8 @@ class Client:
             if 200 <= status < 300:
                 return _Answer(_json(raw, method, path), resp_headers, limits)
             wait = retry_after(resp_headers)
-            if status in (429, 503) and not retried and wait is not None and wait <= self.max_retry_wait:
-                # At most one retry, and only when the API says when.
-                retried = True
+            if status in (429, 503) and attempt < MAX_RETRIES and wait is not None and wait <= self.max_retry_wait:
+                attempt += 1
                 self._sleep(wait)
                 continue
             raise error_from_response(status, resp_headers, raw, limits)
@@ -480,6 +498,11 @@ def _fmt(value: Number) -> str:
     if float(value).is_integer():
         return str(int(value))
     return ("%.6f" % value).rstrip("0").rstrip(".")
+
+
+def _list_options(fields: Fields, route: bool) -> Dict[str, Optional[str]]:
+    names = fields if fields is None or isinstance(fields, str) else ",".join(fields)
+    return {"fields": names or None, "with": "route" if route else None}
 
 
 def _check_point(lat: Number, lon: Number) -> None:
