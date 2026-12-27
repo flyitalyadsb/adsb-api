@@ -1,6 +1,10 @@
 # flyitalyadsb
 
-Live aircraft positions in Node.js and TypeScript, from the [FlyItalyADSB](https://flyitalyadsb.com/data/api/?utm_source=npm&utm_campaign=node-client) API: a worldwide community network of ADS-B and MLAT receivers. The free key allows commercial use. This is the official client; it has no dependencies.
+Live aircraft positions for Node.js and TypeScript. Ask for an area, one aircraft or the whole world, and get JSON.
+
+The data comes from [FlyItalyADSB](https://flyitalyadsb.com/data/api/?utm_source=npm&utm_campaign=node-client): about 3,200 ADS-B receivers around the world send it to us directly. It is unfiltered, military aircraft included, and you can use it commercially on every plan, Free included.
+
+This is the official client. It has no dependencies.
 
 ```sh
 npm install flyitalyadsb
