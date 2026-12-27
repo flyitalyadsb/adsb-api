@@ -30,8 +30,10 @@ void loop() {
       Serial.printf("\n%d aircraft within 15 km\n", sky.total());
       for (int i = 0; i < count; i++) {
         const Plane& p = planes[i];
-        Serial.printf("%-8s %-4s %6ld ft %5.1f km %s\n", p.callsign[0] ? p.callsign : p.hex, p.type,
-                      (long)p.altitudeFt, p.km, p.direction());
+        char altitude[12] = "?";
+        if (p.hasAltitude) snprintf(altitude, sizeof altitude, "%ld ft", (long)p.altitudeFt);
+        Serial.printf("%-8s %-4s %9s %5.1f km %s\n", p.callsign[0] ? p.callsign : p.hex, p.type, altitude,
+                      p.km, p.direction());
       }
     }
   }
