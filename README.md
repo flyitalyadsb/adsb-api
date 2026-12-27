@@ -8,6 +8,7 @@
 [Examples](#examples) ·
 [Python client](python/README.md) ·
 [Plans](#plans-and-limits) ·
+[Who uses it](#who-uses-it-and-what-others-say) ·
 [FAQ](#faq) ·
 [CLI for coding agents](#in-claude-code-and-other-coding-agents-cli-plugin-skill) ·
 [MCP server for AI assistants](#use-it-from-an-ai-assistant-mcp) ·
@@ -50,7 +51,7 @@ Without an agent: `uvx flyitalyadsb near 45.46 9.19`. Commands and options: [pyt
    curl -H "X-Api-Key: $FLYITALYADSB_API_KEY" \
      https://api.flyitalyadsb.com/v2/lat/51.47/lon/-0.45/dist/25
    ```
-4. **Read the JSON.** `now` is Unix seconds, `ac` has one record per aircraft in [readsb's aircraft.json format](https://github.com/wiedehopf/readsb/blob/dev/README-json.md), the same as tar1090 and adsb.lol. Shortened, real values:
+4. **Read the JSON.** `now` is Unix seconds, `ac` has one record per aircraft in [readsb's aircraft.json format](https://github.com/wiedehopf/readsb/blob/dev/README-json.md), the same as tar1090. Shortened, real values:
    ```json
    {
      "now": 1793114821.1,
@@ -95,9 +96,10 @@ Base URL `https://api.flyitalyadsb.com/v2`. Every request carries the key in the
 | `/mil` · `/pia` · `/ladd` | Military, PIA and LADD aircraft seen now, network-wide |
 | `/sqk/{squawk}` · `/type/{type}` | Aircraft squawking a code (7700, 7600, 7500) or of an ICAO type (A320, B738, R44) |
 | `/profile/{icao}` | One aircraft in one call: identity, live status, first and last day in the history |
-| `/history/{icao}` · `/history/{icao}/{YYYY-MM-DD}` | The days with a track for an aircraft, and one day's track (every day since 2023-03-03; from 2022-04-10 only the first and last point of each flight) |
-| `/overflights?lat=&lon=&dist=&from=&to=` | The aircraft that flew over a place between two times (since 2026-08-17) |
-| `/events?lat=&lon=&dist=` | Emergencies, military and other notable traffic in an area, up to 7 days back |
+| `/history/{icao}` · `/history/{icao}/{YYYY-MM-DD}` | The days with a track for an aircraft, and one day's track (the last 7 days on Free, 30 on Starter, 90 on Pro; on Production every day since 2023-03-03; from 2022-04-10 only the first and last point of each flight) |
+| `/overflights?lat=&lon=&dist=&from=&to=` | The aircraft that flew over a place between two times (since 2026-08-17; from Starter) |
+| `/flights/airport/{code}` · `/flights/callsign/{callsign}` · `/flights/icao/{hex}` | Flights the network observed: departures and arrivals at an airport, a callsign's usual route, an aircraft's flight log |
+| `/events?lat=&lon=&dist=` | Emergencies, military and other notable traffic in an area: the last 24 hours on Starter, 7 days on Pro and Production |
 | `POST /webhooks` | The same events pushed to your URL, signed (paid plans) |
 
 ### Coming from ADS-B Exchange?
@@ -107,7 +109,7 @@ The same data is also served in its format, at `https://api.flyitalyadsb.com/api
 - the same key headers: `api-auth`, `X-RapidAPI-Key` or `X-Api-Key`;
 - the same JSON: `ac`, `msg`, `now` in milliseconds, `total`, `ctime`, `ptime`, radius in nautical miles, with `dst` and `dir`.
 
-Existing code only changes the host and the key:
+Code that calls ADS-B Exchange directly only changes the host and the key. Through RapidAPI the start of the path changes too, from `/v2` to `/api/aircraft/v2`:
 
 ```diff
 - https://adsbexchange-com1.p.rapidapi.com/v2/lat/51.47/lon/-0.45/dist/25/
@@ -127,6 +129,20 @@ The `/v2` base above is our own format: radius in **kilometres**, `/icao`, `/cal
 - **Aircraft noise monitoring**: `/overflights` answers "what flew over this address between 6 and 7 am", with the closest distance and the lowest altitude. See [overflights.py](examples/python/overflights.py).
 - **Helicopter tracking**: rotorcraft that broadcast an emitter category carry `category: "A7"`; or query a type such as `/type/EC35`.
 
+## Who uses it, and what others say
+
+Products that run on this data and say so on their own pages: [FlyScout](https://www.flyscout.app/map/) (unusual flights worldwide), [Deskrad](https://deskrad.com/manual.html) (a desk radar display), [Preflight Lens](https://preflightlens.com/legal.html) (runway in use) and [Spotterra](https://spotterra.com/) (plane spotting).
+
+Measured or written by others:
+
+| Who | What they say | Date |
+| --- | --- | --- |
+| [Free Public APIs](https://www.freepublicapis.com/flyitalyadsb-api) | 100% of its daily test calls succeeded over 30 days; health score 95 out of 100. It tests one endpoint, the network statistics | 27 December 2026 |
+| [APIs.io](https://apis.io/providers/flyitalyadsb/) | 64 out of 100, "strong". It rates the API's specification and documentation, not the flight data | 27 December 2026 |
+| [MilanoToday](https://www.milanotoday.it/attualita/aereo-sorvola-milano-notte.html) (in Italian) | Explained a night survey flight over Milan, citing data from FlyItalyADSB and Flightradar24, with our track of the flight as its picture | 8 December 2026 |
+
+Our own measurement, every minute from outside our servers: [service status](https://flyitalyadsb.com/status/?utm_source=github&utm_campaign=adsb-api).
+
 ## Examples
 
 All examples read the key from the `FLYITALYADSB_API_KEY` environment variable and have no third-party dependencies unless noted.
@@ -137,7 +153,7 @@ All examples read the key from the `FLYITALYADSB_API_KEY` environment variable a
 | [`python/`](python/README.md) | The official Python client, `pip install flyitalyadsb` (standard library only) |
 | [`examples/python/quickstart.py`](examples/python/quickstart.py) | The smallest Python client (standard library) |
 | [`examples/python/near_me.py`](examples/python/near_me.py) | "Aircraft near me" CLI: nearest first, with distance and direction, `--watch` to refresh, handles 403/429 |
-| [`examples/python/overflights.py`](examples/python/overflights.py) | What flew over a place in a time window (noise, helicopters, "what was that?") |
+| [`examples/python/overflights.py`](examples/python/overflights.py) | What flew over a place in a time window (noise, helicopters, "what was that?"). Needs Starter or above |
 | [`examples/python/cache_server.py`](examples/python/cache_server.py) | One key for a whole product: your server fetches once every 30 s, your devices ask your server |
 | [`examples/node/near.mjs`](examples/node/near.mjs) | Node.js 18+ with built-in `fetch` |
 | [`examples/esp32/planes-overhead/`](examples/esp32/planes-overhead/) | ESP32 desk display of the planes overhead (serial monitor or SSD1306 OLED; ArduinoJson) |
@@ -165,7 +181,7 @@ Check your area before you build on it:
   ```
 - or a request with a Free key, or a look at the [live map](https://map.flyitalyadsb.com/?utm_source=github&utm_campaign=adsb-api).
 
-Freshness: the picture refreshes every half second, on the live map and in the API; each aircraft carries `seen_pos`, and positions older than about 60 seconds are not returned.
+Freshness: API answers are refreshed at least every 1.3 seconds on Free and Starter, 0.8 on Pro and 0.5 on Production; each aircraft carries `seen_pos`, and positions older than about 60 seconds are not returned.
 
 ## Plans and limits
 
@@ -202,7 +218,7 @@ The only thing we ask is a credit with the licence, where your users see the dat
 Flight data: FlyItalyADSB (flyitalyadsb.com), CC BY-SA 4.0
 ```
 
-If space is tight: `Data: flyitalyadsb.com (CC BY-SA 4.0)`. Your app's code, artwork and design stay yours. The details are in [using the data in a product](https://flyitalyadsb.com/data/products/using-the-data/?utm_source=github&utm_campaign=adsb-api#licence) and the [terms of service](https://flyitalyadsb.com/terms/?utm_source=github&utm_campaign=adsb-api).
+If space is tight: `Data: flyitalyadsb.com (CC BY-SA 4.0)`. Your app's code, artwork and design stay yours. The details are in [using the data in a product](https://flyitalyadsb.com/data/products/using-the-data/?utm_source=github&utm_campaign=adsb-api#licence) and the [terms of service](https://flyitalyadsb.com/terms/?utm_source=github&utm_campaign=adsb-api), in force in the version of 27 December 2026.
 
 **This repository:** the code (examples, scripts and the [Python client](python/)) is [MIT](LICENSE). The flight data the API returns is not MIT: it is CC BY-SA 4.0 under the API terms. See [NOTICE](NOTICE).
 
@@ -238,14 +254,15 @@ Pick by radius first, then size the volume as requests per minute per device × 
 
 ### Are routes, military aircraft and squawk codes in the data?
 
-- Routes (departure and arrival airports), airlines, schedules and photos: **no**. For those you need another source.
+- Departure and arrival airports: **yes, as observed**. `/flights` and `?with=route` give the airports where the receivers saw a flight start and end. A flight they did not see is missing.
+- Airline schedules and photos: **no**. For those you need another source.
 - Military: **yes**. The data is unfiltered: military, PIA and LADD aircraft are flagged, not hidden. `dbFlags & 1` marks military (2 interesting, 4 PIA, 8 LADD), and `/mil` lists them all.
 - Squawk: **yes**, `squawk` on every record that transmits one, and `/sqk/7700` finds emergencies network-wide.
 - Registration and ICAO type are present for about 99% of aircraft.
 
 ### Is there history?
 
-Yes, self-serve with the same key: per-aircraft daily tracks, every day since 2023-03-03 except 2026-05-05 and 2026-05-06 (from 2022-04-10 to 2023-03-02 only the first and last point of each flight), and overflights of a place since 2026-08-17. See [history](https://flyitalyadsb.com/data/api/docs/history/?utm_source=github&utm_campaign=adsb-api).
+Yes, with the same key. How far back depends on the plan: the last 7 days on Free, 30 on Starter, 90 on Pro, the whole archive on Production. The archive has per-aircraft daily tracks, every day since 2023-03-03 except 2026-05-05 and 2026-05-06 (from 2022-04-10 to 2023-03-02 only the first and last point of each flight), and overflights of a place since 2026-08-17 (from Starter). See [history](https://flyitalyadsb.com/data/api/docs/history/?utm_source=github&utm_campaign=adsb-api).
 
 ### Can I call it from a web page?
 
@@ -257,7 +274,7 @@ The request was stopped before the API. Always send `X-Api-Key`, and send a `Use
 
 ### How does it compare with other ADS-B APIs?
 
-See the factual [ADS-B API comparison](https://flyitalyadsb.com/data/comparison/?utm_source=github&utm_campaign=adsb-api): rate limits, feeder requirements and commercial-use terms of each. Code written for ADS-B Exchange works here unchanged in [its format](#coming-from-ads-b-exchange): change the host and the key.
+See the factual [ADS-B API comparison](https://flyitalyadsb.com/data/comparison/?utm_source=github&utm_campaign=adsb-api): rate limits, feeder requirements and commercial-use terms of each. Code written for ADS-B Exchange works here in [its format](#coming-from-ads-b-exchange).
 
 More answers in the [FAQ](https://flyitalyadsb.com/faq/?utm_source=github&utm_campaign=adsb-api).
 
@@ -272,7 +289,7 @@ The same data is available to Claude, ChatGPT and other assistants through an MC
     --header "X-Api-Key: $FLYITALYADSB_API_KEY"
   ```
 
-Tools: `find_aircraft`, `aircraft_near`, `special_traffic`, `aircraft_history`, `aircraft_profile`, `overflights`, `notable_traffic`, `set_my_location`, `clear_my_location`. Each tool call counts as one request on your key. Guide: [MCP and AI agents](https://flyitalyadsb.com/data/mcp/?utm_source=github&utm_campaign=adsb-api).
+Tools: `find_aircraft`, `aircraft_near`, `special_traffic`, `aircraft_history`, `aircraft_profile`, `observed_flights`, `overflights`, `notable_traffic`, `watched_aircraft`, `fleet_status`, `set_my_location`, `clear_my_location`. Each tool call counts as one request on your key. Guide: [MCP and AI agents](https://flyitalyadsb.com/data/mcp/?utm_source=github&utm_campaign=adsb-api).
 
 For agents and LLMs: [`llms.txt`](llms.txt) in this repository summarises the API, and the site publishes [its own](https://flyitalyadsb.com/llms.txt) plus an [API catalog](https://flyitalyadsb.com/.well-known/api-catalog).
 
