@@ -24,6 +24,7 @@ final class Client
     private const WORLD_KM = 20040;
 
     private readonly string $apiKey;
+    /** @var non-empty-string */
     private readonly string $agent;
     private readonly string $baseUrl;
     private readonly \Closure $sleep;
@@ -54,7 +55,7 @@ final class Client
         if (preg_match('/[\r\n]/', $this->apiKey . $userAgent) === 1) {
             throw new \InvalidArgumentException('The key and the user agent must be on one line.');
         }
-        $this->agent = ltrim("$userAgent flyitalyadsb-php/" . self::VERSION);
+        $this->agent = ($userAgent === null ? '' : "$userAgent ") . 'flyitalyadsb-php/' . self::VERSION;
         $this->baseUrl = rtrim($baseUrl ?? self::BASE_URL, '/');
         $this->sleep = \Closure::fromCallable($sleep ?? static function (int $seconds): void {
             sleep($seconds);
@@ -228,7 +229,10 @@ final class Client
         }
     }
 
-    /** @return array{int, string, int|null} status, body, seconds to wait */
+    /**
+     * @param non-empty-string $url
+     * @return array{int, string, int|null} status, body, seconds to wait
+     */
     private function send(string $url, string $path): array
     {
         $headers = [];

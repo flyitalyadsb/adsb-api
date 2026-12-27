@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace FlyItalyADSB\Laravel;
 
 use FlyItalyADSB\Client;
+use Illuminate\Contracts\Config\Repository;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Contracts\Support\DeferrableProvider;
 use Illuminate\Support\ServiceProvider;
@@ -17,7 +18,7 @@ final class FlyItalyADSBServiceProvider extends ServiceProvider implements Defer
         $this->mergeConfigFrom(__DIR__ . '/../../config/flyitalyadsb.php', 'flyitalyadsb');
         $this->app->singleton(Client::class, static function (Application $app): Client {
             /** @var array{key: string|null, max_retry_wait: int} $config */
-            $config = $app->make('config')->get('flyitalyadsb');
+            $config = $app->make(Repository::class)->get('flyitalyadsb');
 
             return new Client($config['key'], userAgent: 'laravel', maxRetryWait: $config['max_retry_wait']);
         });
