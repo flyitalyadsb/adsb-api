@@ -2,7 +2,7 @@
 
 Show the aircraft around you on an ESP32, without a receiver: callsign, type, altitude, distance and direction, nearest first.
 
-The data comes from [FlyItalyADSB](https://flyitalyadsb.com/data/api/?utm_source=arduino&utm_campaign=esp32-library): about 3,200 ADS-B receivers around the world send it to us directly. It is unfiltered, military aircraft included, and you can use it commercially on every plan, Free included.
+The data comes from [FlyItalyADSB](https://flyitalyadsb.com/data/api/?utm_source=arduino&utm_campaign=esp32-library), a global community network with about 3,200 ADS-B receivers. The service is operated by Nesso Labs S.r.l. The data is unfiltered, military aircraft included, and you can use it commercially on every plan, Free included.
 
 You need an ESP32 board, Arduino-ESP32 core 3, the ArduinoJson library (version 7) and a [free key](https://flyitalyadsb.com/data/api/?utm_source=arduino&utm_campaign=esp32-library#api-key).
 
