@@ -38,6 +38,7 @@ The cache matters: with it, a thousand visitors cost you one request every 10 se
 ## Good to know
 
 - **Answers are the API's JSON as arrays**, so the [field list](https://flyitalyadsb.com/data/api/docs/fields/) applies as it is. A field the aircraft does not send is missing: use `??`.
+- **`fields: ['light']`** is a ready-made set for a map, without the military flag: add `'dbFlags'` if you need it. An aircraft is military when `($a['dbFlags'] ?? 0) & 1`.
 - **An aircraft not seen now** is `null`: `$client->registration('G-TTSI')`.
 - **When the API says "try again in N seconds"**, the client waits and retries, up to three times, if N is at most `maxRetryWait` (5 seconds, because in a web request your visitor waits too). In a queue or a script you can raise it.
 - **`PlanLimitException`** is a limit of your plan, and `upgradeTo()` the cheapest plan that lifts it. `AuthException` is a missing or wrong key, `ApiException` any other error, `TransportException` no usable answer.
