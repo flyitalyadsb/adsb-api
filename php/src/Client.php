@@ -303,7 +303,7 @@ final class Client
     private static function within(float $value, string $name, float $min, float $max): void
     {
         if (!($value >= $min && $value <= $max)) { // also true for NAN
-            throw new \InvalidArgumentException("$name must be from $min to $max, not $value.");
+            throw new \InvalidArgumentException("$name must be from $min to $max, not " . (is_nan($value) ? 'NaN' : $value) . '.');
         }
     }
 
