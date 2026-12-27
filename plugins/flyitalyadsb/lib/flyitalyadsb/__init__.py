@@ -1,6 +1,6 @@
 """Official Python client for the FlyItalyADSB ADS-B API.
 
-Live aircraft positions as JSON for any point on Earth, from a community network of
+Live aircraft positions as JSON for any point on Earth, from a global network of
 ADS-B and MLAT receivers, plus history, overflights and notable-traffic events.
 Commercial use is allowed on every plan, Free included. Standard library only.
 
