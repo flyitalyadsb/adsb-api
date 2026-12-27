@@ -1,0 +1,26 @@
+name: esp32-emulator
+# Builds the library into a program for Espressif's ESP32 emulator. No key here.
+on:
+  push:
+    branches: ["test/esp32-emulator"]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    container: espressif/idf:release-v5.5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - shell: bash
+        run: |
+          . $IDF_PATH/export.sh >/dev/null
+          cd emu && idf.py build 2>&1 | tail -60
+          test -f build/emu.bin
+          cd build && esptool.py --chip esp32 merge_bin --fill-flash-size 4MB -o ../emu-flash.bin @flash_args
+      - uses: actions/upload-artifact@v4
+        with:
+          name: emu
+          path: emu/emu-flash.bin
+          retention-days: 3

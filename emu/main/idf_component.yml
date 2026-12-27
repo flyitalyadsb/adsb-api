@@ -1,0 +1,3 @@
+dependencies:
+  espressif/arduino-esp32: "~3.3"
+  bblanchon/arduinojson: "^7.0.0"
