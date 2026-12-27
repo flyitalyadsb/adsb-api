@@ -276,6 +276,21 @@ def test_monthly_quota_is_not_retried(api: FakeApi) -> None:
     assert len(api.requests) == 1
 
 
+def test_every_live_method_takes_fields_and_route(api: FakeApi) -> None:
+    calls = [("near", (1, 2, 3), "/lat/1/lon/2/dist/3"), ("world", (), "/lat/0/lon/0/dist/20040"),
+             ("by_icao", ("4ca7b5",), "/icao/4ca7b5"), ("by_callsign", ("RYR1",), "/callsign/RYR1"),
+             ("by_registration", ("G-TTSI",), "/reg/G-TTSI"), ("military", (), "/mil"), ("pia", (), "/pia"),
+             ("ladd", (), "/ladd"), ("squawk", (7700,), "/sqk/7700"), ("aircraft_type", ("A320",), "/type/A320")]
+    for name, args, path in calls:
+        full = f"/v2{path}?fields=light%2CdbFlags&with=route"
+        api.add("GET", full, reply(body={"hex": "4ca7b5", "ac": []}))
+        assert getattr(client(api), name)(*args, fields=["light", "dbFlags"], route=True) is not None
+        assert api.last["path"] == full
+    api.add("GET", "/v2/mil?fields=light", reply(body={"ac": []}))
+    client(api).military(fields="light")
+    assert api.last["path"] == "/v2/mil?fields=light"
+
+
 def test_rate_limit_waits_retry_after_once(api: FakeApi) -> None:
     limited = reply(429, {"error": "rate limit exceeded for this API key", "limit_per_min": 30},
                     headers={"Retry-After": "2"})
@@ -287,14 +302,14 @@ def test_rate_limit_waits_retry_after_once(api: FakeApi) -> None:
     assert waits == [2] and len(api.requests) == 2
 
 
-def test_rate_limit_twice_raises_after_one_retry(api: FakeApi) -> None:
+def test_rate_limit_that_lasts_raises_after_three_retries(api: FakeApi) -> None:
     limited = reply(429, {"error": "rate limit exceeded for this API key", "limit_per_min": 30},
                     headers={"Retry-After": "1"})
     api.add("GET", "/v2/mil", limited)
     with pytest.raises(PlanLimitError) as info:
         client(api).military()
     assert (info.value.reason, info.value.retry_after, info.value.limit_per_min) == ("rate_limit", 1, 30)
-    assert len(api.requests) == 2
+    assert len(api.requests) == 4
 
 
 def test_no_retry_when_the_wait_is_too_long_or_disabled(api: FakeApi) -> None:
@@ -309,7 +324,7 @@ def test_no_retry_when_the_wait_is_too_long_or_disabled(api: FakeApi) -> None:
     assert len(api.requests) == 2
 
 
-def test_unavailable_with_retry_after_is_retried_once(api: FakeApi) -> None:
+def test_unavailable_with_retry_after_is_retried(api: FakeApi) -> None:
     api.add("GET", "/v2/overflights?lat=1&lon=2&dist=5&from=1&to=2",
             reply(503, {"error": "unavailable"}, headers={"Retry-After": "5"}),
             reply(body={"count": 0, "overflights": []}))

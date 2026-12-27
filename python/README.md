@@ -72,6 +72,13 @@ Every method is one request on your key; the account calls through `request()` (
 | `request(method, path, params=, body=)` | any other, e.g. `/me/location`, `/webhooks` | the parsed JSON |
 | `request_key(email, found_via="pypi", audience=, other_source=)` (a function) | `POST /keys` | asks for a free key: the address gets a one-time link. Never called for you |
 
+The methods that return live aircraft take two options: `fields`, to receive only those fields (`"light"` is a much smaller answer), and `route=True`, to add each aircraft's usual route, observed and not a schedule. `"light"` leaves out the military flag: ask for it by name.
+
+```python
+for a in client.military(fields=["light", "dbFlags"], route=True):
+    print(a.callsign, a.military, a.get("route"))
+```
+
 `Aircraft` has typed fields with readable names (`callsign`, `registration`, `icao_type`, `lat`, `lon`, `altitude` in feet or `"ground"`, `ground_speed` in knots, `vertical_rate` in ft/min, `squawk`, `source` such as `adsb_icao` or `mlat`, `db_flags`) and the flags `military`, `interesting`, `pia`, `ladd`, `on_ground` and `from_mlat`. Every field the API sent stays available with its own name in `raw` and through `get()`, e.g. `a.get("nav_altitude_mcp")`. Lists are iterable and have `len()`. Every result keeps the full JSON in `raw`. The fields and units: [fields and units](https://flyitalyadsb.com/data/api/docs/fields/?utm_source=pypi&utm_campaign=python-client).
 
 ```python
@@ -119,10 +126,10 @@ Choose mostly by area: each request asks for the aircraft in a circle, and the l
 
 | Exception | When | Useful attributes |
 | --- | --- | --- |
-| `PlanLimitError` | 403 or 429: a limit of the plan | `reason` (`"radius"`, `"overflights"`, `"paid_plan"`, `"rate_limit"`, `"monthly_quota"`), `max_radius_km`, `retry_after`, `resets`, `plans_url` |
+| `PlanLimitError` | 403 or 429: a limit of the plan | `reason` (`"radius"`, `"overflights"`, `"paid_plan"`, `"rate_limit"`, `"monthly_quota"`), `upgrade_to` (the cheapest plan that allows it), `max_radius_km`, `retry_after`, `resets`, `plans_url` |
 | `AuthError` | 401: missing or invalid key | `help_url` |
 | `NotFoundError` | 404 (the lookups return `None` instead) | |
-| `ApiError` | any other error answer, e.g. 400 | `status`, `message`, `code`, `body`, `limits` |
+| `ApiError` | any other error answer, e.g. 400 | `status`, `message`, `code`, `body`, `retry_after`, `limits` |
 | `TransportError` | no usable answer: network, timeout, not JSON | |
 
 All of them are `FlyItalyADSBError`.
@@ -142,7 +149,20 @@ except PlanLimitError as e:
         print(e)
 ```
 
-The client never hammers the API. On a 429 or 503 that carries `Retry-After` of at most `max_retry_wait` seconds (default 30), it waits once and tries again; otherwise it raises. Radius and monthly-quota errors are never retried. The timeout is 30 seconds by default (`Client(timeout=...)`).
+The client never hammers the API. On a 429 or 503 that carries `Retry-After` of at most `max_retry_wait` seconds (default 30), it waits that long and tries again, at most three times; otherwise it raises. Radius and monthly-quota errors are never retried. The timeout is 30 seconds by default (`Client(timeout=...)`).
+
+## Webhooks
+
+`verify_webhook()` tells whether a delivery really comes from FlyItalyADSB and is recent. Give it the body as received, before parsing it:
+
+```python
+from flyitalyadsb import verify_webhook
+
+if not verify_webhook(secret, request.headers, request.get_data()):  # Flask; request.body in Django
+    return "", 401
+```
+
+`secret` is the `whsec_...` shown once when you create the webhook. The `webhook-id` header stays the same on every retry: use it to ignore duplicates.
 
 ## What's in the data
 

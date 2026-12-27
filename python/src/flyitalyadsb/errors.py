@@ -25,7 +25,8 @@ class ApiError(FlyItalyADSBError):
     """The API answered with an error status.
 
     ``status`` is the HTTP code, ``message`` the API's ``error`` text, ``body`` the JSON
-    body (empty if it was not JSON), ``limits`` the ``X-FIA-*`` headers of the answer.
+    body (empty if it was not JSON), ``limits`` the ``X-FIA-*`` headers of the answer,
+    ``retry_after`` the seconds the API asked to wait, or None.
     """
 
     def __init__(self, message: str, *, status: Optional[int] = None,
@@ -38,6 +39,7 @@ class ApiError(FlyItalyADSBError):
         self.body: Dict[str, Any] = dict(body or {})
         self.headers: Dict[str, str] = dict(headers or {})
         self.limits = limits
+        self.retry_after: Optional[int] = retry_after(self.headers)
 
     @property
     def code(self) -> Optional[str]:
@@ -79,6 +81,7 @@ class PlanLimitError(ApiError):
     - ``"monthly_quota"`` (429): the month's quota is used up until ``resets``.
     - ``"forbidden"`` (403): any other refusal; see ``message``.
 
+    ``upgrade_to`` is the cheapest plan that allows it, when the API says one;
     ``plans_url`` links to the plans.
     """
 
@@ -100,7 +103,8 @@ class PlanLimitError(ApiError):
             self.reason = "forbidden"
         plans = b.get("plans")
         self.plans_url: str = plans if isinstance(plans, str) and plans else PLANS_URL
-        self.retry_after: Optional[int] = retry_after(self.headers)
+        upgrade = b.get("upgrade_to")
+        self.upgrade_to: Optional[str] = upgrade if isinstance(upgrade, str) else None
         self.max_radius_km: Optional[float] = _number(b.get("max_radius_km"))
         self.resets: Optional[str] = b.get("resets") if isinstance(b.get("resets"), str) else None
         per_min = b.get("limit_per_min", b.get("limit_per_min_per_ip"))
