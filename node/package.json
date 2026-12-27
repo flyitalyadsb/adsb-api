@@ -1,0 +1,24 @@
+{
+  "name": "flyitalyadsb",
+  "version": "0.1.0",
+  "description": "Official Node.js and TypeScript client for the FlyItalyADSB API: live ADS-B and MLAT aircraft positions, free key, commercial use allowed.",
+  "keywords": ["ads-b", "adsb", "flight-tracking", "aircraft", "aviation", "mlat", "flight-data", "typescript"],
+  "homepage": "https://flyitalyadsb.com/data/api/?utm_source=npm&utm_campaign=node-client",
+  "repository": { "type": "git", "url": "git+https://github.com/flyitalyadsb/adsb-api.git", "directory": "node" },
+  "bugs": "https://github.com/flyitalyadsb/adsb-api/issues",
+  "license": "MIT",
+  "author": "FlyItalyADSB (https://flyitalyadsb.com)",
+  "type": "module",
+  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
+  "types": "./dist/index.d.ts",
+  "files": ["dist"],
+  "sideEffects": false,
+  "engines": { "node": ">=20.19" },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "check": "tsc --noEmit",
+    "test": "npm run build && node --test --test-timeout=8000 test/*.test.mjs",
+    "prepack": "npm run build"
+  },
+  "devDependencies": { "@types/node": "^20.19.0", "typescript": "^5.9.0" }
+}
