@@ -80,7 +80,7 @@ func TestFollow(t *testing.T) {
 		}
 	})
 	for name, a := range map[string]answer{
-		"a wrong key":      {Status: 401, Body: json.RawMessage(`{"error":"invalid key"}`)},
+		"a wrong key":       {Status: 401, Body: json.RawMessage(`{"error":"invalid key"}`)},
 		"the month's quota": {Status: 429, Headers: map[string]string{"Retry-After": "90000"}, Body: json.RawMessage(`{"error":"quota","quota_month":300000}`)},
 	} {
 		t.Run(name+" ends it", func(t *testing.T) {
