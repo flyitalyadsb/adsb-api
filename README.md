@@ -1,6 +1,6 @@
 # Free ADS-B flight tracking API: FlyItalyADSB
 
-**Live aircraft positions as JSON, for any point on Earth.** One `curl` returns every aircraft within a radius of a point (position, altitude, speed, callsign, registration, type, squawk, military/PIA/LADD flags), from a community network of <!-- sync:receivers:start -->about 3,200<!-- sync:receivers:end --> ADS-B and MLAT receivers. The key is free and self-serve, and commercial use is allowed on every plan, Free included, within its limits.
+**Live aircraft positions as JSON, for any point on Earth.** One `curl` returns every aircraft within a radius of a point (position, altitude, speed, callsign, registration, type, squawk, military/PIA/LADD flags), from a global network of <!-- sync:receivers:start -->about 3,200<!-- sync:receivers:end --> ADS-B and MLAT receivers. The key is free and self-serve, and commercial use is allowed on every plan, Free included, within its limits.
 
 [Get a free API key](https://flyitalyadsb.com/data/api/?utm_source=github&utm_campaign=adsb-api#api-key) ·
 [API docs](https://flyitalyadsb.com/data/api/docs/?utm_source=github&utm_campaign=adsb-api) ·
