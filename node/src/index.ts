@@ -14,6 +14,7 @@ export function callsign(aircraft: Aircraft): string | undefined {
   return aircraft.flight?.trim() || undefined;
 }
 
+/** Whether the aircraft is flagged as military. It needs `dbFlags`, which `fields: "light"` leaves out: ask for `["light", "dbFlags"]`. */
 export function isMilitary(aircraft: Aircraft): boolean {
   return ((aircraft.dbFlags ?? 0) & 1) !== 0;
 }

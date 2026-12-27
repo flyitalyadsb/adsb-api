@@ -38,7 +38,7 @@ If a round fails because of the network or a busy server, it skips it and goes o
 
 If many people use your app, run one `follow` on your server and send its result to all of them. They then cost you one request, not one each.
 
-`fields: "light"` keeps the 14 fields a map needs and makes the answer much smaller.
+`fields: "light"` keeps the 14 fields a map needs and makes the answer much smaller. The military flag is not one of them: for `isMilitary()` ask for `["light", "dbFlags"]`.
 
 ## What you can ask
 
