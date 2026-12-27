@@ -378,16 +378,16 @@ def check_examples(spec, plans):
         if free["radius_km"] is not None and int(m.group(1)) > free["radius_km"]:
             fail(f"{path}: default radius {m.group(1)} km is above the Free plan's {free['radius_km']} km")
     desc = spec["paths"]["/v2/overflights"]["get"].get("description", "")
-    m = re.search(r"Free (\d+) km / (\d+) h", desc)
+    m = re.search(r"Starter (\d+) km / (\d+) h", desc)  # Free has no overflights
     if not m:
-        fail("/v2/overflights: the spec no longer states the Free plan's radius and window")
+        fail("/v2/overflights: the spec no longer states the Starter plan's radius and window")
     src = (ROOT / "examples/python/overflights.py").read_text(encoding="utf-8")
     d_km = re.search(r'"--km", type=float, default=(\d+)', src)
     d_h = re.search(r'"--hours", type=float, default=(\d+)', src)
     if not (d_km and d_h):
         fail("overflights.py: cannot find its defaults; update scripts/sync.py")
     if int(d_km.group(1)) > int(m.group(1)) or int(d_h.group(1)) > int(m.group(2)):
-        fail(f"overflights.py: defaults {d_km.group(1)} km / {d_h.group(1)} h exceed Free {m.group(1)} km / {m.group(2)} h")
+        fail(f"overflights.py: defaults {d_km.group(1)} km / {d_h.group(1)} h exceed Starter {m.group(1)} km / {m.group(2)} h")
 
 
 def check_coverage_endpoint():

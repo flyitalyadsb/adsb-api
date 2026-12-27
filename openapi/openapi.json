@@ -57,7 +57,7 @@
     },
     {
       "name": "webhooks",
-      "description": "Signed push alerts on the same events, paid plans only; on the Production plan also the takeoffs and landings of the watched aircraft. https://flyitalyadsb.com/data/api/docs/alerts/"
+      "description": "Signed push alerts on the same events, on paid plans, and one area webhook for a Free key with the feeder perk; on the Production plan also the takeoffs and landings of the watched aircraft. https://flyitalyadsb.com/data/api/docs/alerts/"
     },
     {
       "name": "watch",
@@ -86,7 +86,7 @@
             "name": "fields",
             "in": "query",
             "required": false,
-            "description": "Only these fields of each aircraft, comma-separated. `light` = hex, flight, r, t, lat, lon, alt_baro, gs, track, squawk, seen_pos, category, baro_rate, seen (fields are only added at the end, never removed). Presets and names can be mixed (`light,rssi`). `hex` is always present and first; a field the aircraft does not have is missing, as in the full record. An unknown name: 400 with `allowed` and `presets`, not counted. https://flyitalyadsb.com/data/api/docs/endpoints/#list-options",
+            "description": "Only these fields of each aircraft, comma-separated. `light` = hex, flight, r, t, lat, lon, alt_baro, gs, track, squawk, seen_pos, category, baro_rate, seen (fields are only added at the end, never removed). Presets and names can be mixed (`light,rssi`). `hex` is always present and first; a field the aircraft does not have is missing, as in the full record. An unknown name: 400 with `allowed` and `presets`, not counted. `rId`, `recentReceiverIds`, `rr_lat` and `rr_lon` are accepted but never returned, and `allowed` does not list them (no receiver identity in any answer). https://flyitalyadsb.com/data/api/docs/endpoints/#list-options",
             "schema": {
               "type": "string",
               "examples": [
@@ -194,7 +194,7 @@
             "name": "fields",
             "in": "query",
             "required": false,
-            "description": "Only these fields of each aircraft, comma-separated. `light` = hex, flight, r, t, lat, lon, alt_baro, gs, track, squawk, seen_pos, category, baro_rate, seen (fields are only added at the end, never removed). Presets and names can be mixed (`light,rssi`). `hex` is always present and first; a field the aircraft does not have is missing, as in the full record. An unknown name: 400 with `allowed` and `presets`, not counted. https://flyitalyadsb.com/data/api/docs/endpoints/#list-options",
+            "description": "Only these fields of each aircraft, comma-separated. `light` = hex, flight, r, t, lat, lon, alt_baro, gs, track, squawk, seen_pos, category, baro_rate, seen (fields are only added at the end, never removed). Presets and names can be mixed (`light,rssi`). `hex` is always present and first; a field the aircraft does not have is missing, as in the full record. An unknown name: 400 with `allowed` and `presets`, not counted. `rId`, `recentReceiverIds`, `rr_lat` and `rr_lon` are accepted but never returned, and `allowed` does not list them (no receiver identity in any answer). https://flyitalyadsb.com/data/api/docs/endpoints/#list-options",
             "schema": {
               "type": "string",
               "examples": [
@@ -302,7 +302,7 @@
             "name": "fields",
             "in": "query",
             "required": false,
-            "description": "Only these fields of each aircraft, comma-separated. `light` = hex, flight, r, t, lat, lon, alt_baro, gs, track, squawk, seen_pos, category, baro_rate, seen (fields are only added at the end, never removed). Presets and names can be mixed (`light,rssi`). `hex` is always present and first; a field the aircraft does not have is missing, as in the full record. An unknown name: 400 with `allowed` and `presets`, not counted. https://flyitalyadsb.com/data/api/docs/endpoints/#list-options",
+            "description": "Only these fields of each aircraft, comma-separated. `light` = hex, flight, r, t, lat, lon, alt_baro, gs, track, squawk, seen_pos, category, baro_rate, seen (fields are only added at the end, never removed). Presets and names can be mixed (`light,rssi`). `hex` is always present and first; a field the aircraft does not have is missing, as in the full record. An unknown name: 400 with `allowed` and `presets`, not counted. `rId`, `recentReceiverIds`, `rr_lat` and `rr_lon` are accepted but never returned, and `allowed` does not list them (no receiver identity in any answer). https://flyitalyadsb.com/data/api/docs/endpoints/#list-options",
             "schema": {
               "type": "string",
               "examples": [
@@ -410,7 +410,7 @@
             "name": "fields",
             "in": "query",
             "required": false,
-            "description": "Only these fields of each aircraft, comma-separated. `light` = hex, flight, r, t, lat, lon, alt_baro, gs, track, squawk, seen_pos, category, baro_rate, seen (fields are only added at the end, never removed). Presets and names can be mixed (`light,rssi`). `hex` is always present and first; a field the aircraft does not have is missing, as in the full record. An unknown name: 400 with `allowed` and `presets`, not counted. https://flyitalyadsb.com/data/api/docs/endpoints/#list-options",
+            "description": "Only these fields of each aircraft, comma-separated. `light` = hex, flight, r, t, lat, lon, alt_baro, gs, track, squawk, seen_pos, category, baro_rate, seen (fields are only added at the end, never removed). Presets and names can be mixed (`light,rssi`). `hex` is always present and first; a field the aircraft does not have is missing, as in the full record. An unknown name: 400 with `allowed` and `presets`, not counted. `rId`, `recentReceiverIds`, `rr_lat` and `rr_lon` are accepted but never returned, and `allowed` does not list them (no receiver identity in any answer). https://flyitalyadsb.com/data/api/docs/endpoints/#list-options",
             "schema": {
               "type": "string",
               "examples": [
@@ -596,7 +596,7 @@
             "name": "fields",
             "in": "query",
             "required": false,
-            "description": "Only these fields of each aircraft, comma-separated. `light` = hex, flight, r, t, lat, lon, alt_baro, gs, track, squawk, seen_pos, category, baro_rate, seen (fields are only added at the end, never removed). Presets and names can be mixed (`light,rssi`). `hex` is always present and first; a field the aircraft does not have is missing, as in the full record. An unknown name: 400 with `allowed` and `presets`, not counted. https://flyitalyadsb.com/data/api/docs/endpoints/#list-options",
+            "description": "Only these fields of each aircraft, comma-separated. `light` = hex, flight, r, t, lat, lon, alt_baro, gs, track, squawk, seen_pos, category, baro_rate, seen (fields are only added at the end, never removed). Presets and names can be mixed (`light,rssi`). `hex` is always present and first; a field the aircraft does not have is missing, as in the full record. An unknown name: 400 with `allowed` and `presets`, not counted. `rId`, `recentReceiverIds`, `rr_lat` and `rr_lon` are accepted but never returned, and `allowed` does not list them (no receiver identity in any answer). https://flyitalyadsb.com/data/api/docs/endpoints/#list-options",
             "schema": {
               "type": "string",
               "examples": [
@@ -726,7 +726,7 @@
             "name": "fields",
             "in": "query",
             "required": false,
-            "description": "Only these fields of each aircraft, comma-separated. `light` = hex, flight, r, t, lat, lon, alt_baro, gs, track, squawk, seen_pos, category, baro_rate, seen (fields are only added at the end, never removed). Presets and names can be mixed (`light,rssi`). `hex` is always present and first; a field the aircraft does not have is missing, as in the full record. An unknown name: 400 with `allowed` and `presets`, not counted. https://flyitalyadsb.com/data/api/docs/endpoints/#list-options",
+            "description": "Only these fields of each aircraft, comma-separated. `light` = hex, flight, r, t, lat, lon, alt_baro, gs, track, squawk, seen_pos, category, baro_rate, seen (fields are only added at the end, never removed). Presets and names can be mixed (`light,rssi`). `hex` is always present and first; a field the aircraft does not have is missing, as in the full record. An unknown name: 400 with `allowed` and `presets`, not counted. `rId`, `recentReceiverIds`, `rr_lat` and `rr_lon` are accepted but never returned, and `allowed` does not list them (no receiver identity in any answer). https://flyitalyadsb.com/data/api/docs/endpoints/#list-options",
             "schema": {
               "type": "string",
               "examples": [
@@ -812,7 +812,7 @@
             "name": "fields",
             "in": "query",
             "required": false,
-            "description": "Only these fields of each aircraft, comma-separated. `light` = hex, flight, r, t, lat, lon, alt_baro, gs, track, squawk, seen_pos, category, baro_rate, seen (fields are only added at the end, never removed). Presets and names can be mixed (`light,rssi`). `hex` is always present and first; a field the aircraft does not have is missing, as in the full record. An unknown name: 400 with `allowed` and `presets`, not counted. https://flyitalyadsb.com/data/api/docs/endpoints/#list-options",
+            "description": "Only these fields of each aircraft, comma-separated. `light` = hex, flight, r, t, lat, lon, alt_baro, gs, track, squawk, seen_pos, category, baro_rate, seen (fields are only added at the end, never removed). Presets and names can be mixed (`light,rssi`). `hex` is always present and first; a field the aircraft does not have is missing, as in the full record. An unknown name: 400 with `allowed` and `presets`, not counted. `rId`, `recentReceiverIds`, `rr_lat` and `rr_lon` are accepted but never returned, and `allowed` does not list them (no receiver identity in any answer). https://flyitalyadsb.com/data/api/docs/endpoints/#list-options",
             "schema": {
               "type": "string",
               "examples": [
@@ -888,7 +888,7 @@
             "name": "fields",
             "in": "query",
             "required": false,
-            "description": "Only these fields of each aircraft, comma-separated. `light` = hex, flight, r, t, lat, lon, alt_baro, gs, track, squawk, seen_pos, category, baro_rate, seen (fields are only added at the end, never removed). Presets and names can be mixed (`light,rssi`). `hex` is always present and first; a field the aircraft does not have is missing, as in the full record. An unknown name: 400 with `allowed` and `presets`, not counted. https://flyitalyadsb.com/data/api/docs/endpoints/#list-options",
+            "description": "Only these fields of each aircraft, comma-separated. `light` = hex, flight, r, t, lat, lon, alt_baro, gs, track, squawk, seen_pos, category, baro_rate, seen (fields are only added at the end, never removed). Presets and names can be mixed (`light,rssi`). `hex` is always present and first; a field the aircraft does not have is missing, as in the full record. An unknown name: 400 with `allowed` and `presets`, not counted. `rId`, `recentReceiverIds`, `rr_lat` and `rr_lon` are accepted but never returned, and `allowed` does not list them (no receiver identity in any answer). https://flyitalyadsb.com/data/api/docs/endpoints/#list-options",
             "schema": {
               "type": "string",
               "examples": [
@@ -964,7 +964,7 @@
             "name": "fields",
             "in": "query",
             "required": false,
-            "description": "Only these fields of each aircraft, comma-separated. `light` = hex, flight, r, t, lat, lon, alt_baro, gs, track, squawk, seen_pos, category, baro_rate, seen (fields are only added at the end, never removed). Presets and names can be mixed (`light,rssi`). `hex` is always present and first; a field the aircraft does not have is missing, as in the full record. An unknown name: 400 with `allowed` and `presets`, not counted. https://flyitalyadsb.com/data/api/docs/endpoints/#list-options",
+            "description": "Only these fields of each aircraft, comma-separated. `light` = hex, flight, r, t, lat, lon, alt_baro, gs, track, squawk, seen_pos, category, baro_rate, seen (fields are only added at the end, never removed). Presets and names can be mixed (`light,rssi`). `hex` is always present and first; a field the aircraft does not have is missing, as in the full record. An unknown name: 400 with `allowed` and `presets`, not counted. `rId`, `recentReceiverIds`, `rr_lat` and `rr_lon` are accepted but never returned, and `allowed` does not list them (no receiver identity in any answer). https://flyitalyadsb.com/data/api/docs/endpoints/#list-options",
             "schema": {
               "type": "string",
               "examples": [
@@ -1050,7 +1050,7 @@
             "name": "fields",
             "in": "query",
             "required": false,
-            "description": "Only these fields of each aircraft, comma-separated. `light` = hex, flight, r, t, lat, lon, alt_baro, gs, track, squawk, seen_pos, category, baro_rate, seen (fields are only added at the end, never removed). Presets and names can be mixed (`light,rssi`). `hex` is always present and first; a field the aircraft does not have is missing, as in the full record. An unknown name: 400 with `allowed` and `presets`, not counted. https://flyitalyadsb.com/data/api/docs/endpoints/#list-options",
+            "description": "Only these fields of each aircraft, comma-separated. `light` = hex, flight, r, t, lat, lon, alt_baro, gs, track, squawk, seen_pos, category, baro_rate, seen (fields are only added at the end, never removed). Presets and names can be mixed (`light,rssi`). `hex` is always present and first; a field the aircraft does not have is missing, as in the full record. An unknown name: 400 with `allowed` and `presets`, not counted. `rId`, `recentReceiverIds`, `rr_lat` and `rr_lon` are accepted but never returned, and `allowed` does not list them (no receiver identity in any answer). https://flyitalyadsb.com/data/api/docs/endpoints/#list-options",
             "schema": {
               "type": "string",
               "examples": [
@@ -1136,7 +1136,7 @@
             "name": "fields",
             "in": "query",
             "required": false,
-            "description": "Only these fields of each aircraft, comma-separated. `light` = hex, flight, r, t, lat, lon, alt_baro, gs, track, squawk, seen_pos, category, baro_rate, seen (fields are only added at the end, never removed). Presets and names can be mixed (`light,rssi`). `hex` is always present and first; a field the aircraft does not have is missing, as in the full record. An unknown name: 400 with `allowed` and `presets`, not counted. https://flyitalyadsb.com/data/api/docs/endpoints/#list-options",
+            "description": "Only these fields of each aircraft, comma-separated. `light` = hex, flight, r, t, lat, lon, alt_baro, gs, track, squawk, seen_pos, category, baro_rate, seen (fields are only added at the end, never removed). Presets and names can be mixed (`light,rssi`). `hex` is always present and first; a field the aircraft does not have is missing, as in the full record. An unknown name: 400 with `allowed` and `presets`, not counted. `rId`, `recentReceiverIds`, `rr_lat` and `rr_lon` are accepted but never returned, and `allowed` does not list them (no receiver identity in any answer). https://flyitalyadsb.com/data/api/docs/endpoints/#list-options",
             "schema": {
               "type": "string",
               "examples": [
@@ -1222,7 +1222,7 @@
             "name": "fields",
             "in": "query",
             "required": false,
-            "description": "Only these fields of each aircraft, comma-separated. `light` = hex, flight, r, t, lat, lon, alt_baro, gs, track, squawk, seen_pos, category, baro_rate, seen (fields are only added at the end, never removed). Presets and names can be mixed (`light,rssi`). `hex` is always present and first; a field the aircraft does not have is missing, as in the full record. An unknown name: 400 with `allowed` and `presets`, not counted. https://flyitalyadsb.com/data/api/docs/endpoints/#list-options",
+            "description": "Only these fields of each aircraft, comma-separated. `light` = hex, flight, r, t, lat, lon, alt_baro, gs, track, squawk, seen_pos, category, baro_rate, seen (fields are only added at the end, never removed). Presets and names can be mixed (`light,rssi`). `hex` is always present and first; a field the aircraft does not have is missing, as in the full record. An unknown name: 400 with `allowed` and `presets`, not counted. `rId`, `recentReceiverIds`, `rr_lat` and `rr_lon` are accepted but never returned, and `allowed` does not list them (no receiver identity in any answer). https://flyitalyadsb.com/data/api/docs/endpoints/#list-options",
             "schema": {
               "type": "string",
               "examples": [
@@ -1363,10 +1363,10 @@
             "name": "icao",
             "in": "path",
             "required": true,
-            "description": "24-bit ICAO address, 6 hex characters.",
+            "description": "24-bit ICAO address, 6 hex characters, or a non-ICAO address: ~ and 6 hex characters (%7E for the ~ works too). No archived days are listed for a ~ address.",
             "schema": {
               "type": "string",
-              "pattern": "^[0-9a-fA-F]{6}$"
+              "pattern": "^(~|%7[eE])?[0-9a-fA-F]{6}$"
             }
           }
         ],
@@ -1390,7 +1390,7 @@
             }
           },
           "400": {
-            "description": "icao is not 6 hex characters.",
+            "description": "icao is not 6 hex characters, with or without a leading ~.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1414,7 +1414,7 @@
     "/v2/history/{icao}/{date}": {
       "get": {
         "summary": "One aircraft's track for one day",
-        "description": "readsb's trace_full file for that aircraft and day, passed through as written. From 2022-04-10 to 2023-10-04 the archive also holds imported Virtual Radar Server data: only the first and last point of each flight (\"version\": \"vrs-basestation-import\"). From 2023-03-03 that file is returned only when there is no full track for that aircraft and day. The current day is built from readsb's live trace files (X-History-Source live), or from the overflights store once readsb no longer has the aircraft (store: position, altitude, flags, source and callsign only); it may answer 503 while a file is being written. With since, only the points after that time, the rest of the file unchanged (X-Since-Applied: 1). https://flyitalyadsb.com/data/api/docs/endpoints/#since",
+        "description": "readsb's trace_full file for that aircraft and day, as written except the receiver id of each point (index 14), which is null; the points keep their length. From 2022-04-10 to 2023-10-04 the archive also holds imported Virtual Radar Server data: only the first and last point of each flight (\"version\": \"vrs-basestation-import\"). From 2023-03-03 that file is returned only when there is no full track for that aircraft and day. The current day is built from readsb's live trace files (X-History-Source live), or from the overflights store once readsb no longer has the aircraft (store: position, altitude, flags, source and callsign only); it may answer 503 while a file is being written. With since, only the points after that time, the rest of the file unchanged (X-Since-Applied: 1). https://flyitalyadsb.com/data/api/docs/endpoints/#since",
         "tags": [
           "history"
         ],
@@ -1423,10 +1423,10 @@
             "name": "icao",
             "in": "path",
             "required": true,
-            "description": "24-bit ICAO address, 6 hex characters.",
+            "description": "24-bit ICAO address, 6 hex characters, or a non-ICAO address: ~ and 6 hex characters (%7E for the ~ works too). No archived days are listed for a ~ address.",
             "schema": {
               "type": "string",
-              "pattern": "^[0-9a-fA-F]{6}$"
+              "pattern": "^(~|%7[eE])?[0-9a-fA-F]{6}$"
             }
           },
           {
@@ -1617,7 +1617,7 @@
     "/v2/overflights": {
       "get": {
         "summary": "Aircraft that flew over a place in a time window",
-        "description": "Every aircraft whose recorded track passed within `dist` km of the point between `from` and `to`, one entry per aircraft, sorted by the time of its closest point. Tracks are interpolated between received positions (gaps over 5 minutes are not). Covers the days since 2026-08-17, the current day up to about 10 minutes ago, and the periods not searched are listed in `coverage.gaps`. One request per call. The maximum `dist` and window depend on the plan (Free 10 km / 6 h, Starter 25 km / 24 h, others 50 km / 24 h): https://flyitalyadsb.com/data/api/#piani. Aircraft data only: registration, type, description and dbFlags, never the owner or operator.",
+        "description": "Every aircraft whose recorded track passed within `dist` km of the point between `from` and `to`, one entry per aircraft, sorted by the time of its closest point. Tracks are interpolated between received positions (gaps over 5 minutes are not). Covers the days since 2026-08-17, the current day up to about 10 minutes ago, and the periods not searched are listed in `coverage.gaps`. One request per call. The maximum `dist` and window depend on the plan (Starter 10 km / 6 h, Pro and Production 50 km / 24 h; Free has none): https://flyitalyadsb.com/data/api/#piani. Aircraft data only: registration, type, description and dbFlags, never the owner or operator.",
         "tags": [
           "history"
         ],
@@ -2059,7 +2059,7 @@
     "/v2/flights/airport/{code}": {
       "get": {
         "summary": "Departures or arrivals observed at an airport on one day",
-        "description": "The flights observed leaving (or reaching) an airport on one UTC day, sorted by time. How far back `date` can go depends on the plan: https://flyitalyadsb.com/data/api/docs/endpoints/#observed-flights-depth",
+        "description": "The flights observed leaving (or reaching) an airport on one UTC day, sorted by time, at most 3,000 flights: `truncated` is true when the day had more. How far back `date` can go depends on the plan: https://flyitalyadsb.com/data/api/docs/endpoints/#observed-flights-depth",
         "tags": [
           "flights"
         ],
@@ -2309,7 +2309,7 @@
       },
       "post": {
         "summary": "Save the position on the key's account",
-        "description": "Replaces any saved position. Stored rounded to 2 decimals (about 1 km). At most 10 changes a minute per key.",
+        "description": "Replaces any saved position. Stored rounded to 2 decimals (about 1 km). At most 10 changes a minute per key (per account on Production).",
         "tags": [
           "account"
         ],
@@ -2537,7 +2537,7 @@
     "/v2/webhooks": {
       "get": {
         "summary": "The account's webhooks",
-        "description": "Never includes the signing secret. Not counted as a request (at most 20 webhook calls a minute per key).",
+        "description": "Never includes the signing secret. Not counted as a request (at most 20 webhook calls a minute per key, or per account on Production).",
         "tags": [
           "webhooks"
         ],
@@ -2572,7 +2572,7 @@
       },
       "post": {
         "summary": "Create a webhook",
-        "description": "Paid plans only, at most 5 per account. The URL must be https on port 443 or 8443 and resolve only to public addresses. The answer carries the signing secret, shown this once. An area webhook has lat, lon and dist (capped by the plan's radius) and area kinds. A webhook for the watched aircraft (Production) has kinds takeoff and/or landing and no area: it receives flight.takeoff, flight.landing and flight.landing_retracted for every aircraft in /v2/watch. https://flyitalyadsb.com/data/api/docs/alerts/#aircraft",
+        "description": "Paid plans, and one area webhook for a Free key with the feeder perk. At most 5 per account, of which area webhooks: 1 area on Starter, 5 on Pro and Production. The URL must be https on port 443 or 8443 and resolve only to public addresses. The answer carries the signing secret, shown this once. An area webhook has lat, lon and dist (capped by the plan's radius) and area kinds. A webhook for the watched aircraft (Production) has kinds takeoff and/or landing and no area: it receives flight.takeoff, flight.landing and flight.landing_retracted for every aircraft in /v2/watch. https://flyitalyadsb.com/data/api/docs/alerts/#aircraft",
         "tags": [
           "webhooks"
         ],
@@ -2699,7 +2699,7 @@
             "$ref": "#/components/responses/Unauthorized"
           },
           "403": {
-            "description": "Webhooks are for paid plans (code \"paid-plan-required\"); takeoff and landing webhooks are for the plan with watched aircraft, Production (code \"watch-plan-required\").",
+            "description": "Webhooks are for paid plans, and one area webhook for a Free key with the feeder perk (code \"paid-plan-required\"); takeoff and landing webhooks are for the plan with watched aircraft, Production (code \"watch-plan-required\").",
             "content": {
               "application/json": {
                 "schema": {
@@ -2709,7 +2709,7 @@
             }
           },
           "409": {
-            "description": "The account already has the maximum number of webhooks (code \"webhook-limit\").",
+            "description": "The account already has 5 webhooks (code \"webhook-limit\", with max), or as many area webhooks as the plan allows (code \"area-webhook-limit\", with max_area).",
             "content": {
               "application/json": {
                 "schema": {
@@ -2883,7 +2883,7 @@
             "$ref": "#/components/responses/Unauthorized"
           },
           "403": {
-            "description": "Webhooks are for paid plans (code \"paid-plan-required\").",
+            "description": "Webhooks are for paid plans, and one area webhook for a Free key with the feeder perk (code \"paid-plan-required\").",
             "content": {
               "application/json": {
                 "schema": {
@@ -2952,7 +2952,7 @@
             "$ref": "#/components/responses/Unauthorized"
           },
           "403": {
-            "description": "Webhooks are for paid plans (code \"paid-plan-required\").",
+            "description": "Webhooks are for paid plans, and one area webhook for a Free key with the feeder perk (code \"paid-plan-required\").",
             "content": {
               "application/json": {
                 "schema": {
@@ -3000,7 +3000,7 @@
     "/v2/watch": {
       "get": {
         "summary": "The account's watched aircraft",
-        "description": "The aircraft whose takeoffs and landings the account's flight webhooks receive, with the plan's max. Any plan. Not counted as a request (at most 20 webhook and watch calls a minute per key). https://flyitalyadsb.com/data/api/docs/alerts/#aircraft",
+        "description": "The aircraft whose takeoffs and landings the account's flight webhooks receive, with the plan's max. Any plan. Not counted as a request (at most 20 webhook and watch calls a minute per key, or per account on Production). https://flyitalyadsb.com/data/api/docs/alerts/#aircraft",
         "tags": [
           "watch"
         ],
@@ -3294,6 +3294,7 @@
                       "perplexity",
                       "gemini",
                       "copilot",
+                      "grok",
                       "other_ai",
                       "search",
                       "github",
@@ -3349,7 +3350,7 @@
                   "ai_prompt": {
                     "type": "string",
                     "maxLength": 300,
-                    "description": "Optional, kept only when found_via is an AI assistant (chatgpt, claude, perplexity, gemini, copilot, other_ai): what the user asked it."
+                    "description": "Optional, kept only when found_via is an AI assistant (chatgpt, claude, perplexity, gemini, copilot, grok, other_ai): what the user asked it."
                   },
                   "options_order": {
                     "type": "object",
@@ -3603,7 +3604,7 @@
         }
       },
       "TooManyRequests": {
-        "description": "Per-minute limit (key or, on Free, IP) or the plan's monthly quota. Per-minute answers carry Retry-After.",
+        "description": "Per-minute limit (key or, on Free, IP) or the plan's monthly quota. Per-minute answers carry Retry-After. The monthly one carries quota_month, resets (the day the counter resets, YYYY-MM-DD; the month is UTC) and resets_at (the same moment, YYYY-MM-DDT00:00:00Z).",
         "headers": {
           "Retry-After": {
             "description": "Seconds to wait.",
@@ -4227,7 +4228,12 @@
             "format": "date"
           },
           "count": {
-            "type": "integer"
+            "type": "integer",
+            "description": "How many flights the answer lists."
+          },
+          "truncated": {
+            "type": "boolean",
+            "description": "True when the day had more than the 3,000 flights listed."
           },
           "flights": {
             "type": "array",
@@ -5202,7 +5208,7 @@
       },
       "Aircraft": {
         "type": "object",
-        "description": "A record from readsb's aircraft.json. Which fields are present depends on what was received; only common ones are listed.",
+        "description": "A record from readsb's aircraft.json. Which fields are present depends on what was received; only common ones are listed. It carries no receiver identity: rId, recentReceiverIds, rr_lat and rr_lon are never present; receiverCount stays.",
         "required": [
           "hex"
         ],
@@ -5802,7 +5808,7 @@
       },
       "Trace": {
         "type": "object",
-        "description": "readsb trace_full JSON: icao, timestamp, and trace (array of points relative to timestamp), plus aircraft metadata.",
+        "description": "readsb trace_full JSON: icao, timestamp, and trace (array of points relative to timestamp), plus aircraft metadata. Each point's element at index 14, the receiver id, is null.",
         "properties": {
           "icao": {
             "type": "string"

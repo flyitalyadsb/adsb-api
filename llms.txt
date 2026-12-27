@@ -8,8 +8,8 @@
 - ADS-B Exchange v2 format: `https://api.flyitalyadsb.com/api/aircraft/v2`. It has the same paths (`/hex`, `/icao`, `/callsign`, `/registration`, `/sqk`, `/mil`, `/lat/{lat}/lon/{lon}/dist/{nm}`, `/point`, `/closest`), the same key headers (`api-auth`, `X-RapidAPI-Key` or `X-Api-Key`) and the same JSON (`{ac, msg, now (ms), total, ctime, ptime}`, radius in nautical miles) as the ADS-B Exchange v2 API, with the same key and limits. Code written for it only changes host and key.
 - Get a key: https://flyitalyadsb.com/data/api/?utm_source=github&utm_campaign=adsb-api#api-key (email only, no approval; the same key works for the MCP server).
 - Main call: `GET /v2/lat/{lat}/lon/{lon}/dist/{km}` returns `{"now": <unix seconds>, "count", "total", "ac": [ ... ]}`, every aircraft within `km` kilometres (not nautical miles) of the point. Records are readsb aircraft.json: `hex`, `flight` (callsign, space-padded), `r` (registration), `t` (ICAO type), `lat`, `lon`, `alt_baro` (feet, or "ground"), `alt_geom`, `gs` (knots), `track`, `baro_rate` (ft/min), `squawk`, `category`, `dbFlags` (1 military, 2 interesting, 4 PIA, 8 LADD), `type` (position source: adsb_icao, mlat, ...), `seen_pos` (seconds).
-- Other endpoints: `/icao/{hex}`, `/callsign/{callsign}`, `/reg/{reg}` (one aircraft object, 404 if not seen now), `/mil`, `/pia`, `/ladd`, `/sqk/{squawk}`, `/type/{type}`, `/profile/{icao}`, `/history/{icao}[/{YYYY-MM-DD}]`, `/overflights?lat=&lon=&dist=&from=&to=`, `/events?lat=&lon=&dist=`, `POST /webhooks` (paid plans).
-- Not in the data: routes (departure/arrival airports), airlines, schedules, photos. Unfiltered: military, PIA and LADD aircraft are flagged, not hidden.
+- Other endpoints: `/icao/{hex}`, `/callsign/{callsign}`, `/reg/{reg}` (one aircraft object, 404 if not seen now), `/mil`, `/pia`, `/ladd`, `/sqk/{squawk}`, `/type/{type}`, `/profile/{icao}`, `/history/{icao}[/{YYYY-MM-DD}]`, `/overflights?lat=&lon=&dist=&from=&to=`, `/events?lat=&lon=&dist=`, `POST /webhooks` (these three from the Starter plan).
+- Departure and arrival airports: as observed by the receivers (`/v2/flights`, `?with=route`), not from schedules. Not in the data: airline schedules, photos. Unfiltered: military, PIA and LADD aircraft are flagged, not hidden.
 - Freshness: the picture refreshes every 0.5 s (live map and API); positions older than ~60 s are not returned.
 <!-- sync:coverage:start -->
 - Where the receivers are: of those that share their position, about 36% are in the United States, 15% in Germany, 11% in the UK and Ireland and 16% in the rest of Europe; Asia, Australia and New Zealand follow; Latin America and Africa are thinner; Italy is about 3% (26 October 2026).
@@ -42,7 +42,7 @@
 ## AI assistants (MCP)
 
 - MCP server: `https://flyitalyadsb.com/mcp` (Streamable HTTP), official MCP registry name `com.flyitalyadsb/mcp`. OAuth for claude.ai-style connectors, or `X-Api-Key` with the same key.
-- Tools: find_aircraft, aircraft_near, special_traffic, aircraft_history, aircraft_profile, overflights, notable_traffic, set_my_location, clear_my_location. Each call counts as one request.
+- Tools: find_aircraft, aircraft_near, special_traffic, aircraft_history, aircraft_profile, observed_flights, overflights, notable_traffic, watched_aircraft, fleet_status, set_my_location, clear_my_location. Each call counts as one request.
 - Guide: https://flyitalyadsb.com/data/mcp/?utm_source=github&utm_campaign=adsb-api
 
 ## In this repository
