@@ -1,0 +1,14 @@
+{
+    "name": "flyitalyadsb/flyitalyadsb",
+    "description": "Official PHP client for the FlyItalyADSB API, with Laravel support: live ADS-B and MLAT aircraft positions, free key, commercial use allowed.",
+    "keywords": ["ads-b", "adsb", "flight tracking", "aircraft", "aviation", "flight data", "laravel"],
+    "homepage": "https://flyitalyadsb.com/data/api/?utm_source=packagist&utm_campaign=php-client",
+    "license": "MIT",
+    "support": { "issues": "https://github.com/flyitalyadsb/adsb-api/issues", "docs": "https://flyitalyadsb.com/data/api/docs/" },
+    "require": { "php": ">=8.2", "ext-curl": "*", "ext-json": "*" },
+    "require-dev": { "orchestra/testbench": "^10.0 || ^11.0", "phpstan/phpstan": "^2.1", "phpunit/phpunit": "^11.5" },
+    "autoload": { "psr-4": { "FlyItalyADSB\\": "src/" } },
+    "autoload-dev": { "psr-4": { "FlyItalyADSB\\Tests\\": "tests/" } },
+    "extra": { "laravel": { "providers": ["FlyItalyADSB\\Laravel\\FlyItalyADSBServiceProvider"] } },
+    "config": { "sort-packages": true }
+}
