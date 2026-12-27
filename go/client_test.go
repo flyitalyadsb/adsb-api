@@ -99,6 +99,7 @@ func TestFollow(t *testing.T) {
 	t.Run("ends with the context", func(t *testing.T) {
 		f := newFake(t, Options{}, ok(1))
 		ctx, cancel := context.WithCancel(context.Background())
+		defer cancel()
 		rounds := 0
 		for range f.Follow(ctx, 45, 9, 50, time.Second, nil) {
 			rounds++
