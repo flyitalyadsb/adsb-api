@@ -2,7 +2,7 @@
 
 Live aircraft positions for Node.js and TypeScript. Ask for an area, one aircraft or the whole world, and get JSON.
 
-The data comes from [FlyItalyADSB](https://flyitalyadsb.com/data/api/?utm_source=npm&utm_campaign=node-client): about 3,200 ADS-B receivers around the world send it to us directly. It is unfiltered, military aircraft included, and you can use it commercially on every plan, Free included.
+The data comes from [FlyItalyADSB](https://flyitalyadsb.com/data/api/?utm_source=npm&utm_campaign=node-client), a global community network with about 3,200 ADS-B receivers. The service is operated by Nesso Labs S.r.l. The data is unfiltered, military aircraft included, and you can use it commercially on every plan, Free included.
 
 This is the official client. It has no dependencies.
 
