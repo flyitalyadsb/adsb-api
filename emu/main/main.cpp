@@ -2,6 +2,9 @@
 #include <Arduino.h>
 #include <FlyItalyADSB.h>
 #include <WiFi.h>
+#include <HTTPClient.h>
+#include <WiFiClientSecure.h>
+#include "FlyItalyADSBRoots.h"
 
 #include "esp_eth.h"
 #include "esp_event.h"
@@ -52,6 +55,42 @@ static void ask(FlyItalyADSB& sky, const char* what, double lat, double lon, dou
   }
 }
 
+struct Counting {
+  Stream& in;
+  size_t bytes = 0;
+  uint32_t longest = 0;
+  char tail[41] = {0};
+  size_t readBytes(char* to, size_t n) {
+    uint32_t t = millis();
+    size_t got = in.readBytes(to, n);
+    if (millis() - t > longest) longest = millis() - t;
+    bytes += got;
+    for (size_t i = 0; i < got; i++) { memmove(tail, tail + 1, 39); tail[39] = to[i] < 32 ? ' ' : to[i]; }
+    return got;
+  }
+};
+
+static void diagnose(const String& key, bool parse) {
+  WiFiClientSecure tls;
+  tls.setCACert(ROOT_CA);
+  HTTPClient http;
+  http.useHTTP10(true);
+  http.setTimeout(10000);
+  http.begin(tls, String("https://api.flyitalyadsb.com/v2/lat/50.5/lon/4.5/dist/500?fields=") + fia::FIELDS);
+  http.addHeader("X-Api-Key", key);
+  uint32_t t = millis();
+  int status = http.GET();
+  uint32_t head = millis() - t;
+  Counting in{http.getStream()};
+  static Plane planes[8];
+  int total = 0, count = -2;
+  if (parse) count = fia::readPlanes(in, 50.5, 4.5, false, planes, 8, total);
+  else { char c; while (in.readBytes(&c, 1) == 1) {} }
+  Serial.printf("[diagnose parse=%d] status=%d size=%d head=%lums body=%lums bytes=%u count=%d total=%d longest wait=%lums timeout=%lu connected=%d tail=%s\n", parse, status, http.getSize(),
+                (unsigned long)head, (unsigned long)(millis() - t - head), (unsigned)in.bytes, count, total, (unsigned long)in.longest, (unsigned long)tls.getTimeout(), tls.connected(), in.tail);
+  http.end();
+}
+
 static void run(void*) {
   Serial.println("READY");
   String key = line();
@@ -61,25 +100,14 @@ static void run(void*) {
   configTime(0, 0, "pool.ntp.org");
   for (t = millis(); time(nullptr) < 1700000000 && millis() - t < 20000;) delay(100);
   Serial.printf("clock=%lld\n", (long long)time(nullptr));
-  {
-    FlyItalyADSB sky(key.c_str(), "emulator/1.0");
-    sky.every(5);
-    ask(sky, "15 km", 51.47, -0.4543, 15);
-    for (int i = 0; i < 6; i++) {
-      int turns = 0;
-      while (!sky.due()) { turns++; delay(10); }
-      Serial.printf("(the loop ran %d times while waiting)", turns);
-      ask(sky, "50 km again", 51.47, -0.4543, 50);
-    }
-    while (!sky.due()) delay(10);
-    ask(sky, "500 km, a long answer", 50.5, 4.5, 500);
-    while (!sky.due()) delay(10);
-    ask(sky, "over the plan's radius", 50.5, 4.5, 900);
-    while (!sky.due()) delay(10);
-    ask(sky, "after an error", 51.47, -0.4543, 50);
-  }
   FlyItalyADSB wrong("not-a-key", "emulator/1.0");
   ask(wrong, "wrong key", 51.47, -0.4543, 15);
+  FlyItalyADSB sky(key.c_str(), "emulator/1.0");
+  sky.every(3);
+  ask(sky, "over the plan's radius", 50.5, 4.5, 900);
+  while (!sky.due()) delay(10);
+  ask(sky, "after an error", 51.47, -0.4543, 50);
+  for (int i = 0; i < 6; i++) { delay(1500); diagnose(key, i % 2 == 0); }
   Serial.println("DONE");
   vTaskDelete(nullptr);
 }
