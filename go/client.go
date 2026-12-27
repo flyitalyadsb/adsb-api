@@ -92,7 +92,8 @@ func (c *Client) Usage() Usage {
 // ListOptions are the choices common to the live lists and lookups. nil is fine.
 type ListOptions struct {
 	// Fields asks for these fields only, which makes the answer much smaller.
-	// "light" is a ready-made set for a map.
+	// "light" is a ready-made set for a map. It has no military flag: add "dbFlags" for
+	// [Aircraft.Military].
 	Fields []string
 	// Route adds the usual route of each callsign.
 	Route bool

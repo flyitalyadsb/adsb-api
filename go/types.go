@@ -55,7 +55,8 @@ type Aircraft struct {
 // Callsign is Flight without its padding, or "" when the aircraft sends none.
 func (a Aircraft) Callsign() string { return strings.TrimSpace(a.Flight) }
 
-// Military reports whether the aircraft is flagged as military.
+// Military reports whether the aircraft is flagged as military. It needs DBFlags, which
+// the "light" fields leave out: ask for "light" and "dbFlags".
 func (a Aircraft) Military() bool { return a.DBFlags&1 != 0 }
 
 // Altitude is a barometric altitude. The API sends a number of feet or the word "ground".
