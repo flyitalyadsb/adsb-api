@@ -2,7 +2,7 @@
 
 Live aircraft positions for PHP and Laravel. Ask for an area, one aircraft or the whole world, and get arrays.
 
-The data comes from [FlyItalyADSB](https://flyitalyadsb.com/data/api/?utm_source=packagist&utm_campaign=php-client): about 3,200 ADS-B receivers around the world send it to us directly. It is unfiltered, military aircraft included, and you can use it commercially on every plan, Free included.
+The data comes from [FlyItalyADSB](https://flyitalyadsb.com/data/api/?utm_source=packagist&utm_campaign=php-client), a global community network with about 3,200 ADS-B receivers. The service is operated by Nesso Labs S.r.l. The data is unfiltered, military aircraft included, and you can use it commercially on every plan, Free included.
 
 This is the official client. It needs PHP 8.2 or later with curl, and no other package.
 
