@@ -120,11 +120,12 @@ def plans_from_page(url):
         if not table:
             continue
         head = [h.lower() for h in table[0]]
+        # Exact names: other columns can be monthly too ("Followed flights/month").
         cols = {
             "plan": [i for i, h in enumerate(head) if h == "plan"],
             "price": [i for i, h in enumerate(head) if "price" in h],
-            "per_min": [i for i, h in enumerate(head) if "minute" in h],
-            "per_month": [i for i, h in enumerate(head) if "month" in h and "minute" not in h],
+            "per_min": [i for i, h in enumerate(head) if h in ("requests/minute", "per minute")],
+            "per_month": [i for i, h in enumerate(head) if h in ("requests/month", "per month")],
             "radius": [i for i, h in enumerate(head) if "radius" in h],
         }
         if all(len(v) == 1 for v in cols.values()):
