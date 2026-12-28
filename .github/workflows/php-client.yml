@@ -1,0 +1,45 @@
+name: php-client
+
+# The PHP client in php/. It must behave like every other client: clients/cases.json.
+# No test uses the network.
+
+on:
+  pull_request:
+    paths: ["php/**", "clients/**", ".github/workflows/php-client.yml"]
+  push:
+    branches: [main]
+    paths: ["php/**", "clients/**", ".github/workflows/php-client.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: php-client-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: test (PHP ${{ matrix.php }})
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ["8.2", "8.3", "8.4", "8.5"]
+    defaults:
+      run:
+        working-directory: php
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a  # 2.41.0
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: curl, intl
+          coverage: none
+      - name: A locale with a decimal comma, for one test
+        run: sudo locale-gen de_DE.UTF-8
+      - run: composer validate --strict
+      - run: composer install --no-progress --no-interaction
+      - run: vendor/bin/phpstan analyse --no-progress
+      - run: vendor/bin/phpunit
