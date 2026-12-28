@@ -88,6 +88,26 @@ void addPlane(const Plane& p) {
   planes[i] = p;
 }
 
+// Reads the answer and waits when the next bytes are not here yet: the ESP32's secure client
+// says "no data yet" as an error, so on its own it gives up at the first gap in a long answer.
+struct PatientReader {
+  WiFiClientSecure& client;
+  int read() {
+    for (uint32_t start = millis(); millis() - start < 10000; delay(2)) {
+      bool open = client.connected();
+      int c = client.available() > 0 ? client.read() : -1;
+      if (c >= 0) return c;
+      if (!open) break;  // the server has closed: that was all
+    }
+    return -1;
+  }
+  size_t readBytes(char* to, size_t size) {
+    size_t n = 0;
+    for (int c; n < size && (c = read()) >= 0;) to[n++] = c;
+    return n;
+  }
+};
+
 bool fetchPlanes() {
   char url[100];
   snprintf(url, sizeof url, "https://api.flyitalyadsb.com/v2/lat/%.4f/lon/%.4f/dist/%.0f",
@@ -96,7 +116,7 @@ bool fetchPlanes() {
   WiFiClientSecure tls;
   tls.setCACert(ROOT_CA);
   HTTPClient http;
-  http.useHTTP10(true);  // no chunked encoding, so ArduinoJson can read the stream directly
+  http.useHTTP10(true);  // no chunked encoding, so the answer can be read as it arrives
   if (!http.begin(tls, url)) return false;
   http.addHeader("X-Api-Key", FLYITALYADSB_API_KEY);
   http.setUserAgent("planes-overhead-esp32/1.0");
@@ -123,7 +143,8 @@ bool fetchPlanes() {
   f["lon"] = true;
 
   JsonDocument doc;
-  DeserializationError err = deserializeJson(doc, http.getStream(), DeserializationOption::Filter(filter));
+  PatientReader answer{tls};
+  DeserializationError err = deserializeJson(doc, answer, DeserializationOption::Filter(filter));
   http.end();
   if (err) {
     Serial.printf("JSON error: %s\n", err.c_str());
