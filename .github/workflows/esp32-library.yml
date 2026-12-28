@@ -1,0 +1,60 @@
+name: esp32-library
+
+# The Arduino library in arduino/: its logic tested on a computer with the memory checkers,
+# then the example compiled for three boards. No test uses the network or a real board.
+
+on:
+  pull_request:
+    paths: ["arduino/**", "clients/**", ".github/workflows/esp32-library.yml"]
+  push:
+    branches: [main]
+    paths: ["arduino/**", "clients/**", ".github/workflows/esp32-library.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: esp32-library-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  logic:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: arduino
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - name: ArduinoJson
+        run: curl -sSfL --retry 3 -o test/ArduinoJson.h https://github.com/bblanchon/ArduinoJson/releases/download/v7.4.2/ArduinoJson-v7.4.2.h
+      - run: g++ -std=c++17 -g -Wall -Wextra -Werror -fsanitize=address,undefined -Isrc -isystem test test/core_test.cpp -o /tmp/core_test
+      - run: /tmp/core_test ../clients/cases.json
+
+  compile:
+    name: compile (${{ matrix.board }})
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        board: [esp32, esp32c3, esp32s3]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: arduino/compile-sketches@v1
+        with:
+          fqbn: esp32:esp32:${{ matrix.board }}
+          platforms: |
+            - name: esp32:esp32
+              source-url: https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          libraries: |
+            - source-path: arduino
+            - name: ArduinoJson
+          sketch-paths: |
+            - arduino/examples/PlanesOverhead
+          cli-compile-flags: |
+            - --warnings
+            - all
+          enable-deltas-report: false

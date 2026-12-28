@@ -1,0 +1,11 @@
+FlyItalyADSB	KEYWORD1
+Plane	KEYWORD1
+near	KEYWORD2
+due	KEYWORD2
+every	KEYWORD2
+withGround	KEYWORD2
+total	KEYWORD2
+status	KEYWORD2
+error	KEYWORD2
+waitSeconds	KEYWORD2
+direction	KEYWORD2
