@@ -7,6 +7,7 @@
 [OpenAPI spec](openapi/openapi.json) ·
 [Examples](#examples) ·
 [Python client](python/README.md) ·
+[Node.js client](node/README.md) ·
 [Plans](#plans-and-limits) ·
 [Who uses it](#who-uses-it-and-what-others-say) ·
 [FAQ](#faq) ·
@@ -85,6 +86,22 @@ for a in client.near(51.47, -0.45, 25):  # 25 km around London Heathrow
 
 One method per endpoint (`near`, `world`, `by_icao`, `military`, `squawk`, `history`, `profile`, `overflights`, `events`…), typed errors for the plan limits (403 and 429) and your usage from the `X-FIA-*` headers in `client.limits`. The same package installs the `flyitalyadsb` command, for people and AI agents (`uvx flyitalyadsb near 45.46 9.19`): JSON output for agents, a login by email that keeps the key out of the chat. Details: [python/README.md](python/README.md).
 
+## Node.js and TypeScript client
+
+The official client for Node.js 20.19+ is in [`node/`](node/README.md), published on npm as `flyitalyadsb`: typed, no dependencies.
+
+```bash
+npm install flyitalyadsb
+```
+
+```js
+import { FlyItalyADSB, callsign } from "flyitalyadsb";
+
+const client = new FlyItalyADSB(); // reads FLYITALYADSB_API_KEY
+const { ac } = await client.near(51.47, -0.45, 25); // 25 km around London Heathrow
+for (const a of ac) console.log(callsign(a) ?? a.hex, a.t, a.alt_baro);
+```
+
 ## Endpoints
 
 Base URL `https://api.flyitalyadsb.com/v2`. Every request carries the key in the `X-Api-Key` header and gets JSON back; all are `GET` except webhook management. The machine-readable description is [openapi/openapi.json](openapi/openapi.json) (OpenAPI 3.1).
@@ -151,6 +168,7 @@ All examples read the key from the `FLYITALYADSB_API_KEY` environment variable a
 | --- | --- |
 | [`examples/curl.sh`](examples/curl.sh) | curl + jq: a radius, one aircraft by callsign, squawk 7700, military traffic, your usage headers, coverage of an area |
 | [`python/`](python/README.md) | The official Python client, `pip install flyitalyadsb` (standard library only) |
+| [`node/`](node/README.md) | The official Node.js and TypeScript client, `npm install flyitalyadsb` (no dependencies) |
 | [`examples/python/quickstart.py`](examples/python/quickstart.py) | The smallest Python client (standard library) |
 | [`examples/python/near_me.py`](examples/python/near_me.py) | "Aircraft near me" CLI: nearest first, with distance and direction, `--watch` to refresh, handles 403/429 |
 | [`examples/python/overflights.py`](examples/python/overflights.py) | What flew over a place in a time window (noise, helicopters, "what was that?"). Needs Starter or above |
