@@ -2,6 +2,7 @@
 //   c++ -std=c++17 -Wall -Wextra -Werror -fsanitize=address,undefined -Isrc -Itest test/core_test.cpp -o core_test && ./core_test ../clients/cases.json
 #include "FlyItalyADSBCore.h"
 
+#include <algorithm>
 #include <fstream>
 #include <iostream>
 #include <sstream>
@@ -27,6 +28,37 @@ struct Network {
     return n;
   }
 };
+
+// The ESP32's secure client: the answer comes in pieces with a gap before each one, and "no
+// data yet" is -1. After the last piece the server closes, or goes silent.
+struct Board {
+  static uint32_t now;
+  static uint32_t millis() { return now; }
+  static void delay(uint32_t ms) { now += ms; }
+};
+uint32_t Board::now = 4294966000u;  // millis() goes back to 0 during the test
+struct SecureClient {
+  std::string text;
+  size_t piece;
+  uint32_t gapMs;
+  bool closes;
+  size_t at = 0;
+  uint32_t last = Board::now;
+  int read(uint8_t* to, size_t size) {
+    if (at == text.size() || (at % piece == 0 && Board::now - last < gapMs)) return -1;
+    size_t n = std::min({size, piece - at % piece, text.size() - at});
+    memcpy(to, text.data() + at, n);
+    at += n;
+    last = Board::now;
+    return (int)n;
+  }
+  bool connected() { return at < text.size() || !closes; }
+};
+
+static int readSlowly(SecureClient client, Plane* planes, int& total) {
+  fia::Patient<SecureClient, Board> in(client, 10000);
+  return fia::readPlanes(in, 45.0, 9.0, false, planes, 8, total);
+}
 
 static int read(const std::string& text, Plane* planes, int max, int& total, bool ground = false) {
   Network in{text};
@@ -120,6 +152,18 @@ int main(int argc, char** argv) {
   for (const char* bad : {"", "hello", "{\"error\":\"busy\"}", "{\"ac\":null}", "{\"ac\":[1]}", "{\"ac\":[{\"hex\":\"1\"} {\"hex\":\"2\"}]}"}) {
     CHECK(read(bad, planes, 8, total) == -1);
   }
+
+  // A long answer with gaps between its pieces is read whole, whatever their size.
+  for (size_t piece : {1, 100, 256, 1369, 4096}) {
+    CHECK(readSlowly({sky(500), piece, 300, true}, planes, total) == 8 && total == 500);
+  }
+  CHECK(readSlowly({sky(500), 1369, 9000, true}, planes, total) == 8 && total == 500);
+  // Closed or silent halfway, it ends: at once when closed, after the timeout when silent.
+  std::string half = sky(500).substr(0, 20000);
+  uint32_t start = Board::now;
+  CHECK(readSlowly({half, 1369, 0, true}, planes, total) == -1 && Board::now - start < 100);
+  start = Board::now;
+  CHECK(readSlowly({half, 1369, 0, false}, planes, total) == -1 && Board::now - start >= 10000 && Board::now - start < 10200);
 
   // Text longer than its place is cut, not written past it.
   CHECK(read("{\"ac\":[{\"hex\":\"123456789012\",\"flight\":\"ABCDEFGHIJKL\",\"r\":\"A-VERY-LONG-REGISTRATION\",\"t\":\"LONGER\",\"lat\":1,\"lon\":1}]}", planes, 8, total) == 1);

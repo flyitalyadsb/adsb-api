@@ -10,6 +10,14 @@
 
 #include "FlyItalyADSBRoots.h"
 
+namespace {
+const uint16_t TIMEOUT_MS = 10000;
+struct Board {
+  static uint32_t millis() { return ::millis(); }
+  static void delay(uint32_t ms) { ::delay(ms); }
+};
+}  // namespace
+
 int FlyItalyADSB::near(double lat, double lon, double km, Plane* planes, int max) {
   char path[80];
   if (!fia::nearPath(lat, lon, km, path, sizeof path)) return done(0, -1, "wrong position");
@@ -20,7 +28,7 @@ int FlyItalyADSB::near(double lat, double lon, double km, Plane* planes, int max
   tls.setCACert(ROOT_CA);
   HTTPClient http;
   http.useHTTP10(true);  // no chunks, so the answer can be read as it arrives
-  http.setTimeout(10000);
+  http.setTimeout(TIMEOUT_MS);
   String url = String("https://api.flyitalyadsb.com") + path + "?fields=" + fia::FIELDS;
   if (!http.begin(tls, url)) return done(0, -1, "no connection");
   http.setUserAgent(String(app_ ? app_ : "") + " flyitalyadsb-esp32/0.1.0");
@@ -41,7 +49,8 @@ int FlyItalyADSB::near(double lat, double lon, double km, Plane* planes, int max
     return done(status, retryAfterS, status > 0 ? "server error" : "no connection");
   }
   int total;
-  int count = fia::readPlanes(http.getStream(), lat, lon, withGround_, planes, max, total);
+  fia::Patient<WiFiClientSecure, Board> answer(tls, TIMEOUT_MS);
+  int count = fia::readPlanes(answer, lat, lon, withGround_, planes, max, total);
   http.end();
   if (count < 0) return done(0, -1, "answer cut short");
   total_ = total;

@@ -125,6 +125,42 @@ inline void keepNearest(const Plane& p, Plane* planes, int& count, int max) {
   planes[i] = p;
 }
 
+/// Reads from a connection and waits when the next bytes are not here yet. The secure client
+/// of the ESP32 core answers "no data yet" as an error, so its own readBytes() gives up at the
+/// first gap in a long answer. Ends when the server has closed or after `timeoutMs` of silence.
+/// Board has millis() and delay().
+template <typename Client, typename Board>
+class Patient {
+ public:
+  Patient(Client& client, uint32_t timeoutMs) : client_(client), timeoutMs_(timeoutMs) {}
+
+  size_t readBytes(char* to, size_t size) {
+    size_t n = 0;
+    while (n < size && (at_ < have_ || fill())) to[n++] = (char)buffer_[at_++];
+    return n;
+  }
+
+ private:
+  bool fill() {
+    at_ = have_ = 0;
+    for (uint32_t start = Board::millis(); Board::millis() - start < timeoutMs_; Board::delay(2)) {
+      bool open = client_.connected();  // before reading: what came with the closing is still read
+      int got = client_.read(buffer_, sizeof buffer_);
+      if (got > 0) {
+        have_ = got;
+        return true;
+      }
+      if (!open) return false;
+    }
+    return false;
+  }
+
+  Client& client_;
+  uint32_t timeoutMs_;
+  int at_ = 0, have_ = 0;
+  uint8_t buffer_[256];
+};
+
 /// The next character that is not white space, or 0 at the end.
 template <typename Reader>
 char nextChar(Reader& in) {
