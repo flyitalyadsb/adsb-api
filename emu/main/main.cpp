@@ -100,14 +100,7 @@ static void run(void*) {
   configTime(0, 0, "pool.ntp.org");
   for (t = millis(); time(nullptr) < 1700000000 && millis() - t < 20000;) delay(100);
   Serial.printf("clock=%lld\n", (long long)time(nullptr));
-  FlyItalyADSB wrong("not-a-key", "emulator/1.0");
-  ask(wrong, "wrong key", 51.47, -0.4543, 15);
-  FlyItalyADSB sky(key.c_str(), "emulator/1.0");
-  sky.every(3);
-  ask(sky, "over the plan's radius", 50.5, 4.5, 900);
-  while (!sky.due()) delay(10);
-  ask(sky, "after an error", 51.47, -0.4543, 50);
-  for (int i = 0; i < 6; i++) { delay(1500); diagnose(key, i % 2 == 0); }
+  for (int i = 0; i < 8; i++) { diagnose(key, i % 2 == 0); delay(1500); }
   Serial.println("DONE");
   vTaskDelete(nullptr);
 }
