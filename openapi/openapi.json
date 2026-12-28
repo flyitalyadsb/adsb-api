@@ -60,6 +60,10 @@
       "description": "Signed push alerts on the same events, on paid plans, and one area webhook for a Free key with the feeder perk; on the Production plan also the takeoffs and landings of the watched aircraft. https://flyitalyadsb.com/data/api/docs/alerts/"
     },
     {
+      "name": "follow",
+      "description": "Flights followed by the number on the ticket until they land at a US airport, on every plan. A month: 10 on Free, 300 on Starter, 3,000 on Pro and Production. Not counted as requests. https://flyitalyadsb.com/data/api/docs/alerts/#follow"
+    },
+    {
       "name": "watch",
       "description": "The aircraft the account watches for takeoff and landing webhooks (Production 25). Not counted as requests. https://flyitalyadsb.com/data/api/docs/alerts/#aircraft"
     }
@@ -2668,6 +2672,34 @@
                         "maxLength": 200
                       }
                     }
+                  },
+                  {
+                    "title": "Followed flights webhook",
+                    "type": "object",
+                    "required": [
+                      "url",
+                      "kinds"
+                    ],
+                    "description": "Every flight in /v2/follow, on every plan. No lat, lon or dist.",
+                    "properties": {
+                      "url": {
+                        "type": "string",
+                        "format": "uri",
+                        "maxLength": 500
+                      },
+                      "kinds": {
+                        "type": "array",
+                        "minItems": 1,
+                        "maxItems": 1,
+                        "items": {
+                          "const": "followed"
+                        }
+                      },
+                      "description": {
+                        "type": "string",
+                        "maxLength": 200
+                      }
+                    }
                   }
                 ]
               }
@@ -3253,6 +3285,279 @@
         }
       }
     },
+    "/v2/follow": {
+      "get": {
+        "summary": "The flights followed",
+        "description": "The account's followed flights with their status, also without a webhook; those scheduled up to 3 days ago stay listed. Not counted as a request (at most 20 webhook, watch and follow calls a minute per key, or per account on Production). https://flyitalyadsb.com/data/api/docs/alerts/#follow",
+        "tags": [
+          "follow"
+        ],
+        "responses": {
+          "200": {
+            "description": "The followed flights.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FollowList"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "503": {
+            "description": "Database unavailable, try again shortly.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Follow a flight until it lands",
+        "description": "By the number on the ticket, the arrival airport and the scheduled time: arrivals at US airports. One flight, or up to 50 in flights. A month: 10 on Free, 300 on Starter, 3,000 on Pro and Production. The same flight asked twice counts once. All or nothing: one invalid flight (400), or more than the plan's number (403), adds none. Not counted as a request. https://flyitalyadsb.com/data/api/docs/alerts/#follow",
+        "tags": [
+          "follow"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "title": "One flight",
+                    "type": "object",
+                    "required": [
+                      "flight",
+                      "to",
+                      "arrives"
+                    ],
+                    "properties": {
+                      "flight": {
+                        "type": "string",
+                        "description": "The number on the ticket, e.g. AA5123. Regional flights sold by American, Delta, United and Alaska are recognised under the code of the airline that flies them."
+                      },
+                      "to": {
+                        "type": "string",
+                        "description": "The arrival airport, IATA or ICAO code, in the United States."
+                      },
+                      "arrives": {
+                        "type": "string",
+                        "description": "The scheduled arrival, at most 30 days ahead: 2026-12-28T17:45 is local time at the airport, 2026-12-28T17:45-06:00 has its own offset."
+                      },
+                      "notify_minutes": {
+                        "type": "integer",
+                        "minimum": 5,
+                        "maximum": 30,
+                        "default": 20,
+                        "description": "How long before landing to send followed.arriving."
+                      },
+                      "label": {
+                        "type": "string",
+                        "maxLength": 60,
+                        "description": "Yours; it comes back in every alert."
+                      }
+                    }
+                  },
+                  {
+                    "title": "Several flights",
+                    "type": "object",
+                    "required": [
+                      "flights"
+                    ],
+                    "properties": {
+                      "flights": {
+                        "type": "array",
+                        "minItems": 1,
+                        "maxItems": 50,
+                        "items": {
+                          "type": "object",
+                          "required": [
+                            "flight",
+                            "to",
+                            "arrives"
+                          ],
+                          "properties": {
+                            "flight": {
+                              "type": "string",
+                              "description": "The number on the ticket, e.g. AA5123. Regional flights sold by American, Delta, United and Alaska are recognised under the code of the airline that flies them."
+                            },
+                            "to": {
+                              "type": "string",
+                              "description": "The arrival airport, IATA or ICAO code, in the United States."
+                            },
+                            "arrives": {
+                              "type": "string",
+                              "description": "The scheduled arrival, at most 30 days ahead: 2026-12-28T17:45 is local time at the airport, 2026-12-28T17:45-06:00 has its own offset."
+                            },
+                            "notify_minutes": {
+                              "type": "integer",
+                              "minimum": 5,
+                              "maximum": 30,
+                              "default": 20,
+                              "description": "How long before landing to send followed.arriving."
+                            },
+                            "label": {
+                              "type": "string",
+                              "maxLength": 60,
+                              "description": "Yours; it comes back in every alert."
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              "example": {
+                "flight": "AA5123",
+                "to": "DFW",
+                "arrives": "2026-12-28T17:45",
+                "label": "Rossi, 2 bags"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The flights of this request, with added.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FollowList"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A flight number, airport or time that can't be read (code \"follow-invalid\"), or an arrival outside the United States (code \"follow-us-only\").",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "description": "More flights this month than the plan has (code \"follow-limit\"): nothing added.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FollowLimitError"
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "503": {
+            "description": "Database unavailable, try again shortly.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/follow/remove": {
+      "post": {
+        "summary": "Stop following flights",
+        "description": "By ids from the list. A flight removed before anything happened doesn't count in the month. Not counted as a request. https://flyitalyadsb.com/data/api/docs/alerts/#follow",
+        "tags": [
+          "follow"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "ids"
+                ],
+                "properties": {
+                  "ids": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "How many were removed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "removed"
+                  ],
+                  "properties": {
+                    "removed": {
+                      "type": "integer"
+                    },
+                    "docs": {
+                      "type": "string",
+                      "format": "uri"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "No ids (code \"follow-invalid\").",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          },
+          "503": {
+            "description": "Database unavailable, try again shortly.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v2/keys": {
       "post": {
         "summary": "Request an API key by email",
@@ -3533,6 +3838,60 @@
                     "$ref": "#/components/schemas/FlightRetractPayload"
                   }
                 ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Any 2xx: delivered."
+          }
+        }
+      }
+    },
+    "followedFlight": {
+      "post": {
+        "summary": "What happens to a flight in /v2/follow, sent to a followed-flights webhook",
+        "description": "Signed and retried like trafficEvent. followed.departed (only when it is certain which aircraft it is), followed.arriving about notify_minutes before landing, followed.landed, followed.landing_retracted when the aircraft is seen flying again, and followed.not_seen when our receivers did not see the flight or its landing. https://flyitalyadsb.com/data/api/docs/alerts/#follow",
+        "tags": [
+          "webhooks"
+        ],
+        "security": [],
+        "parameters": [
+          {
+            "name": "webhook-id",
+            "in": "header",
+            "required": true,
+            "description": "msg_<delivery id>, the same on every retry.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "webhook-timestamp",
+            "in": "header",
+            "required": true,
+            "description": "Unix seconds of this attempt.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "webhook-signature",
+            "in": "header",
+            "required": true,
+            "description": "\"v1,<base64 signature>\".",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FollowedPayload"
               }
             }
           }
@@ -4632,9 +4991,10 @@
           "for": {
             "enum": [
               "area",
-              "aircraft"
+              "aircraft",
+              "flights"
             ],
-            "description": "aircraft: a takeoff and landing webhook for the watched aircraft, with no area."
+            "description": "aircraft: a takeoff and landing webhook for the watched aircraft, with no area; flights: the followed flights."
           },
           "url": {
             "type": "string"
@@ -4766,7 +5126,7 @@
                 },
                 "type": {
                   "type": "string",
-                  "description": "event.emergency, event.military, event.interesting, flight.takeoff, flight.landing, flight.landing_retracted, webhook.test"
+                  "description": "event.emergency, event.military, event.interesting, flight.takeoff, flight.landing, flight.landing_retracted, followed.departed, followed.arriving, followed.landed, followed.landing_retracted, followed.not_seen, webhook.test"
                 },
                 "event_id": {
                   "type": [
@@ -4894,6 +5254,274 @@
           "docs": {
             "type": "string",
             "format": "uri"
+          }
+        }
+      },
+      "FollowedFlight": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "flight": {
+            "type": "string",
+            "description": "As asked, without spaces or dashes."
+          },
+          "to": {
+            "type": "string",
+            "description": "ICAO code."
+          },
+          "arrives": {
+            "type": "string",
+            "format": "date-time",
+            "description": "The scheduled arrival, in UTC."
+          },
+          "notify_minutes": {
+            "type": "integer"
+          },
+          "label": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "status": {
+            "enum": [
+              "waiting",
+              "departed",
+              "arriving",
+              "landed",
+              "not_seen"
+            ],
+            "description": "waiting: not seen yet. not_seen: our receivers did not see the flight, or not its landing."
+          },
+          "icao": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The aircraft, once recognised."
+          },
+          "estimated_arrival": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "An estimate from distance and speed, from arriving on."
+          },
+          "landed_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "closed_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
+      "FollowList": {
+        "type": "object",
+        "required": [
+          "flights",
+          "used_this_month",
+          "max_per_month",
+          "webhooks"
+        ],
+        "properties": {
+          "flights": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FollowedFlight"
+            }
+          },
+          "count": {
+            "type": "integer",
+            "description": "On the list."
+          },
+          "added": {
+            "type": "integer",
+            "description": "On follow: the new ones."
+          },
+          "used_this_month": {
+            "type": "integer"
+          },
+          "max_per_month": {
+            "type": "integer",
+            "description": "The plan's number: 10 on Free, 300 on Starter, 3,000 on Pro and Production."
+          },
+          "webhooks": {
+            "type": "integer",
+            "description": "The account's webhooks for followed flights; with 0, read the list."
+          },
+          "note": {
+            "type": "string",
+            "description": "On follow, when there is no webhook yet."
+          },
+          "docs": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      },
+      "FollowLimitError": {
+        "type": "object",
+        "required": [
+          "error",
+          "code",
+          "max_per_month",
+          "used_this_month"
+        ],
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "code": {
+            "const": "follow-limit"
+          },
+          "plan": {
+            "type": "string"
+          },
+          "max_per_month": {
+            "type": "integer"
+          },
+          "used_this_month": {
+            "type": "integer"
+          },
+          "upgrade_to": {
+            "type": "string",
+            "description": "The cheapest plan with more, when there is one."
+          },
+          "plans": {
+            "type": "string",
+            "format": "uri"
+          },
+          "docs": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      },
+      "FollowedPayload": {
+        "type": "object",
+        "required": [
+          "type",
+          "timestamp",
+          "data"
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "followed.departed",
+              "followed.arriving",
+              "followed.landed",
+              "followed.landing_retracted",
+              "followed.not_seen"
+            ]
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "data": {
+            "type": "object",
+            "required": [
+              "webhook_id",
+              "follow_id",
+              "flight",
+              "to",
+              "scheduled_arrival",
+              "label"
+            ],
+            "properties": {
+              "webhook_id": {
+                "type": "integer"
+              },
+              "follow_id": {
+                "type": "integer",
+                "description": "The id in /v2/follow."
+              },
+              "flight": {
+                "type": "string"
+              },
+              "to": {
+                "type": "string"
+              },
+              "scheduled_arrival": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "label": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "time": {
+                "type": "string",
+                "format": "date-time",
+                "description": "departed, landed: when it happened."
+              },
+              "detected_at": {
+                "type": "string",
+                "format": "date-time",
+                "description": "departed, landed."
+              },
+              "airport": {
+                "type": "string",
+                "description": "departed: where from; landed and landing_retracted: where."
+              },
+              "seen": {
+                "enum": [
+                  "ground",
+                  "low",
+                  "approach"
+                ],
+                "description": "departed, landed."
+              },
+              "runway": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "departed, landed."
+              },
+              "aircraft": {
+                "$ref": "#/components/schemas/FlightAlertAircraft"
+              },
+              "estimated_arrival": {
+                "type": "string",
+                "format": "date-time",
+                "description": "arriving."
+              },
+              "estimate": {
+                "const": true,
+                "description": "arriving."
+              },
+              "minutes": {
+                "type": "integer",
+                "description": "arriving: minutes to landing, estimated."
+              },
+              "message": {
+                "type": "string",
+                "description": "landing_retracted, not_seen: what to tell the user."
+              },
+              "map": {
+                "type": "string",
+                "format": "uri",
+                "description": "The aircraft on the live map, once recognised."
+              }
+            }
           }
         }
       },
