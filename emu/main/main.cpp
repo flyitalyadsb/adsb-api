@@ -100,7 +100,11 @@ static void run(void*) {
   configTime(0, 0, "pool.ntp.org");
   for (t = millis(); time(nullptr) < 1700000000 && millis() - t < 20000;) delay(100);
   Serial.printf("clock=%lld\n", (long long)time(nullptr));
-  for (int i = 0; i < 8; i++) { diagnose(key, i % 2 == 0); delay(1500); }
+  FlyItalyADSB sky(key.c_str(), "emulator/1.0");
+  sky.every(2);
+  for (int i = 0; i < 6; i++) { while (!sky.due()) delay(10); ask(sky, "500 km, a long answer", 50.5, 4.5, 500); }
+  while (!sky.due()) delay(10);
+  ask(sky, "50 km", 51.47, -0.4543, 50);
   Serial.println("DONE");
   vTaskDelete(nullptr);
 }
