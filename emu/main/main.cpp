@@ -91,6 +91,8 @@ static void diagnose(const String& key, bool parse) {
   http.end();
 }
 
+void run_example(const char* key);
+
 static void run(void*) {
   Serial.println("READY");
   String key = line();
@@ -102,9 +104,10 @@ static void run(void*) {
   Serial.printf("clock=%lld\n", (long long)time(nullptr));
   FlyItalyADSB sky(key.c_str(), "emulator/1.0");
   sky.every(2);
-  for (int i = 0; i < 6; i++) { while (!sky.due()) delay(10); ask(sky, "500 km, a long answer", 50.5, 4.5, 500); }
+  for (int i = 0; i < 2; i++) { while (!sky.due()) delay(10); ask(sky, "500 km, a long answer", 50.5, 4.5, 500); }
   while (!sky.due()) delay(10);
   ask(sky, "50 km", 51.47, -0.4543, 50);
+  run_example(key.c_str());
   Serial.println("DONE");
   vTaskDelete(nullptr);
 }
