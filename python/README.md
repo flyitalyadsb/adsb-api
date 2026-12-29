@@ -1,6 +1,6 @@
 # flyitalyadsb: official Python client for the FlyItalyADSB ADS-B API
 
-**flyitalyadsb** is the official Python client for the [FlyItalyADSB](https://flyitalyadsb.com/data/api/?utm_source=pypi&utm_campaign=python-client) ADS-B API: live and historical aircraft positions as JSON for any point on Earth, from a community network of about 3,200 ADS-B and MLAT receivers. Commercial use is allowed on every plan, Free included. The Free key is self-serve and answers up to 500 km around a point; the Pro plan (€49/month) returns the whole world in one request. The data is unfiltered: military, PIA and LADD aircraft are flagged, not removed, and the network's own MLAT locates aircraft that don't broadcast a position. Beyond live positions there are per-aircraft history, overflights of a place, notable-traffic events, a command-line tool for people and AI agents, and an MCP server for AI assistants. Standard library only (no dependencies), fully typed, Python 3.9+.
+**flyitalyadsb** is the official Python client for the [FlyItalyADSB](https://flyitalyadsb.com/data/api/?utm_source=pypi&utm_campaign=python-client) ADS-B API: live and historical aircraft positions as JSON for any point on Earth, from a community network of about 3,200 ADS-B and MLAT receivers. Commercial use is allowed on every plan, Free included. The Free key is self-serve and answers up to 500 km around a point; the Pro plan (€79/month) returns the whole world in one request. The data is unfiltered: military, PIA and LADD aircraft are flagged, not removed, and the network's own MLAT locates aircraft that don't broadcast a position. Beyond live positions there are per-aircraft history, overflights of a place, notable-traffic events, a command-line tool for people and AI agents, and an MCP server for AI assistants. Standard library only (no dependencies), fully typed, Python 3.9+.
 
 ```bash
 pip install flyitalyadsb
@@ -109,7 +109,7 @@ Choose mostly by area: each request asks for the aircraft in a circle, and the l
 | --- | --- | --- | --- | --- | --- | --- |
 | Free | €0 | 30 | 300,000 | up to 500 km | last 7 days | not included |
 | Starter | €9 | 60 | 1,000,000 | up to 1,000 km | last 30 days | 10 km, 6 h window |
-| Pro | €49 | 300 | 10,000,000 | whole world | last 90 days | 50 km, 24 h |
+| Pro | €79 | 300 | 10,000,000 | whole world | last 90 days | 50 km, 24 h |
 | Production | €149 | 300 | 10,000,000 | whole world | the whole archive | 50 km, 24 h |
 
 - The Free plan also has a cap of 100 requests a minute per IP.
