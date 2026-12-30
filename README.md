@@ -212,7 +212,7 @@ Choose mostly by area: each request asks for the aircraft in a circle, and the l
 | --- | --- | --- | --- | --- |
 | Free | €0 | 30 | 300,000 | up to 500 km |
 | Starter | €9/month + tax | 60 | 1,000,000 | up to 1,000 km |
-| Pro | €49/month + tax | 300 | 10,000,000 | whole world |
+| Pro | €79/month + tax | 300 | 10,000,000 | whole world |
 | Production | €149/month + tax | 300 | 10,000,000 | whole world |
 
 - The Free plan also has a cap of 100 requests a minute per IP.
