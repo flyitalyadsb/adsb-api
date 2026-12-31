@@ -104,7 +104,7 @@
             "name": "with",
             "in": "query",
             "required": false,
-            "description": "`route` adds `route` to each aircraft whose callsign has a known route: the most frequent one in the latest 7 days of flight history (not a schedule). The field is absent when no route is known. Any other value: 400, not counted.",
+            "description": "`route` adds `route` to each aircraft whose callsign has a known route: the most frequent one in the latest 7 days of flight history (not a schedule). When only the arrival is known (no receivers near the departure airport), the aircraft has `destination` instead. Neither field is there when nothing is known. Any other value: 400, not counted.",
             "schema": {
               "type": "string",
               "enum": [
@@ -212,7 +212,7 @@
             "name": "with",
             "in": "query",
             "required": false,
-            "description": "`route` adds `route` to each aircraft whose callsign has a known route: the most frequent one in the latest 7 days of flight history (not a schedule). The field is absent when no route is known. Any other value: 400, not counted.",
+            "description": "`route` adds `route` to each aircraft whose callsign has a known route: the most frequent one in the latest 7 days of flight history (not a schedule). When only the arrival is known (no receivers near the departure airport), the aircraft has `destination` instead. Neither field is there when nothing is known. Any other value: 400, not counted.",
             "schema": {
               "type": "string",
               "enum": [
@@ -320,7 +320,7 @@
             "name": "with",
             "in": "query",
             "required": false,
-            "description": "`route` adds `route` to each aircraft whose callsign has a known route: the most frequent one in the latest 7 days of flight history (not a schedule). The field is absent when no route is known. Any other value: 400, not counted.",
+            "description": "`route` adds `route` to each aircraft whose callsign has a known route: the most frequent one in the latest 7 days of flight history (not a schedule). When only the arrival is known (no receivers near the departure airport), the aircraft has `destination` instead. Neither field is there when nothing is known. Any other value: 400, not counted.",
             "schema": {
               "type": "string",
               "enum": [
@@ -428,7 +428,7 @@
             "name": "with",
             "in": "query",
             "required": false,
-            "description": "`route` adds `route` to each aircraft whose callsign has a known route: the most frequent one in the latest 7 days of flight history (not a schedule). The field is absent when no route is known. Any other value: 400, not counted.",
+            "description": "`route` adds `route` to each aircraft whose callsign has a known route: the most frequent one in the latest 7 days of flight history (not a schedule). When only the arrival is known (no receivers near the departure airport), the aircraft has `destination` instead. Neither field is there when nothing is known. Any other value: 400, not counted.",
             "schema": {
               "type": "string",
               "enum": [
@@ -614,7 +614,7 @@
             "name": "with",
             "in": "query",
             "required": false,
-            "description": "`route` adds `route` to each aircraft whose callsign has a known route: the most frequent one in the latest 7 days of flight history (not a schedule). The field is absent when no route is known. Any other value: 400, not counted.",
+            "description": "`route` adds `route` to each aircraft whose callsign has a known route: the most frequent one in the latest 7 days of flight history (not a schedule). When only the arrival is known (no receivers near the departure airport), the aircraft has `destination` instead. Neither field is there when nothing is known. Any other value: 400, not counted.",
             "schema": {
               "type": "string",
               "enum": [
@@ -744,7 +744,7 @@
             "name": "with",
             "in": "query",
             "required": false,
-            "description": "`route` adds `route` to each aircraft whose callsign has a known route: the most frequent one in the latest 7 days of flight history (not a schedule). The field is absent when no route is known. Any other value: 400, not counted.",
+            "description": "`route` adds `route` to each aircraft whose callsign has a known route: the most frequent one in the latest 7 days of flight history (not a schedule). When only the arrival is known (no receivers near the departure airport), the aircraft has `destination` instead. Neither field is there when nothing is known. Any other value: 400, not counted.",
             "schema": {
               "type": "string",
               "enum": [
@@ -830,7 +830,7 @@
             "name": "with",
             "in": "query",
             "required": false,
-            "description": "`route` adds `route` to each aircraft whose callsign has a known route: the most frequent one in the latest 7 days of flight history (not a schedule). The field is absent when no route is known. Any other value: 400, not counted.",
+            "description": "`route` adds `route` to each aircraft whose callsign has a known route: the most frequent one in the latest 7 days of flight history (not a schedule). When only the arrival is known (no receivers near the departure airport), the aircraft has `destination` instead. Neither field is there when nothing is known. Any other value: 400, not counted.",
             "schema": {
               "type": "string",
               "enum": [
@@ -906,7 +906,7 @@
             "name": "with",
             "in": "query",
             "required": false,
-            "description": "`route` adds `route` to each aircraft whose callsign has a known route: the most frequent one in the latest 7 days of flight history (not a schedule). The field is absent when no route is known. Any other value: 400, not counted.",
+            "description": "`route` adds `route` to each aircraft whose callsign has a known route: the most frequent one in the latest 7 days of flight history (not a schedule). When only the arrival is known (no receivers near the departure airport), the aircraft has `destination` instead. Neither field is there when nothing is known. Any other value: 400, not counted.",
             "schema": {
               "type": "string",
               "enum": [
@@ -982,7 +982,7 @@
             "name": "with",
             "in": "query",
             "required": false,
-            "description": "`route` adds `route` to each aircraft whose callsign has a known route: the most frequent one in the latest 7 days of flight history (not a schedule). The field is absent when no route is known. Any other value: 400, not counted.",
+            "description": "`route` adds `route` to each aircraft whose callsign has a known route: the most frequent one in the latest 7 days of flight history (not a schedule). When only the arrival is known (no receivers near the departure airport), the aircraft has `destination` instead. Neither field is there when nothing is known. Any other value: 400, not counted.",
             "schema": {
               "type": "string",
               "enum": [
@@ -1068,7 +1068,7 @@
             "name": "with",
             "in": "query",
             "required": false,
-            "description": "`route` adds `route` to each aircraft whose callsign has a known route: the most frequent one in the latest 7 days of flight history (not a schedule). The field is absent when no route is known. Any other value: 400, not counted.",
+            "description": "`route` adds `route` to each aircraft whose callsign has a known route: the most frequent one in the latest 7 days of flight history (not a schedule). When only the arrival is known (no receivers near the departure airport), the aircraft has `destination` instead. Neither field is there when nothing is known. Any other value: 400, not counted.",
             "schema": {
               "type": "string",
               "enum": [
@@ -1154,7 +1154,7 @@
             "name": "with",
             "in": "query",
             "required": false,
-            "description": "`route` adds `route` to each aircraft whose callsign has a known route: the most frequent one in the latest 7 days of flight history (not a schedule). The field is absent when no route is known. Any other value: 400, not counted.",
+            "description": "`route` adds `route` to each aircraft whose callsign has a known route: the most frequent one in the latest 7 days of flight history (not a schedule). When only the arrival is known (no receivers near the departure airport), the aircraft has `destination` instead. Neither field is there when nothing is known. Any other value: 400, not counted.",
             "schema": {
               "type": "string",
               "enum": [
@@ -1240,7 +1240,7 @@
             "name": "with",
             "in": "query",
             "required": false,
-            "description": "`route` adds `route` to each aircraft whose callsign has a known route: the most frequent one in the latest 7 days of flight history (not a schedule). The field is absent when no route is known. Any other value: 400, not counted.",
+            "description": "`route` adds `route` to each aircraft whose callsign has a known route: the most frequent one in the latest 7 days of flight history (not a schedule). When only the arrival is known (no receivers near the departure airport), the aircraft has `destination` instead. Neither field is there when nothing is known. Any other value: 400, not counted.",
             "schema": {
               "type": "string",
               "enum": [
@@ -1621,7 +1621,7 @@
     "/v2/overflights": {
       "get": {
         "summary": "Aircraft that flew over a place in a time window",
-        "description": "Every aircraft whose recorded track passed within `dist` km of the point between `from` and `to`, one entry per aircraft, sorted by the time of its closest point. Tracks are interpolated between received positions (gaps over 5 minutes are not). Covers the days since 2026-08-17, the current day up to about 10 minutes ago, and the periods not searched are listed in `coverage.gaps`. One request per call. The maximum `dist` and window depend on the plan (Starter 10 km / 6 h, Pro and Production 50 km / 24 h; Free has none): https://flyitalyadsb.com/data/api/#piani. Aircraft data only: registration, type, description and dbFlags, never the owner or operator.",
+        "description": "Every aircraft whose recorded track passed within `dist` km of the point between `from` and `to`, one entry per aircraft, sorted by the time of its closest point. Tracks are interpolated between received positions (gaps over 5 minutes are not). Covers the days since 2026-08-17, the current day up to about 10 minutes ago, and the periods not searched, or only in part, are listed in `coverage.gaps`. One request per call. The maximum `dist` and window depend on the plan (Starter 10 km / 6 h, Pro and Production 50 km / 24 h; Free has none): https://flyitalyadsb.com/data/api/#piani. Aircraft data only: registration, type, description and dbFlags, never the owner or operator.",
         "tags": [
           "history"
         ],
@@ -5918,6 +5918,9 @@
           },
           "route": {
             "$ref": "#/components/schemas/ObservedRoute"
+          },
+          "destination": {
+            "$ref": "#/components/schemas/ObservedDestination"
           }
         },
         "additionalProperties": true
@@ -5949,6 +5952,33 @@
           "count": {
             "type": "integer",
             "description": "Times flown in those days."
+          },
+          "last_day": {
+            "type": "string",
+            "format": "date"
+          },
+          "source": {
+            "const": "observed"
+          }
+        }
+      },
+      "ObservedDestination": {
+        "type": "object",
+        "description": "Only with with=route on a list, instead of route: the callsign was seen landing at this airport in the latest 7 days of flight history, at least twice and in at least 80% of its landings, and no route is known for it. Not a schedule.",
+        "properties": {
+          "to": {
+            "type": "string",
+            "description": "ICAO code."
+          },
+          "to_iata": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "count": {
+            "type": "integer",
+            "description": "Times seen landing there in those days."
           },
           "last_day": {
             "type": "string",
@@ -6270,7 +6300,7 @@
           },
           "truncated": {
             "type": "boolean",
-            "description": "More passes exist than were returned."
+            "description": "More passes exist than were returned, or the search ran out of time."
           },
           "complete_until": {
             "type": [
@@ -6278,7 +6308,7 @@
               "null"
             ],
             "format": "date-time",
-            "description": "When truncated: every pass whose closest_time is before this is listed. Ask again from here."
+            "description": "When truncated: every pass whose closest_time is before this is listed, except in the periods in coverage.gaps. Ask again from here."
           },
           "coverage": {
             "type": "object",
@@ -6288,7 +6318,7 @@
               },
               "gaps": {
                 "type": "array",
-                "description": "Periods NOT searched (not indexed yet, not covered, or tracks that could not be read).",
+                "description": "Periods NOT searched, or only in part (not indexed yet, not covered, no data, out of time, or tracks that could not be read). `reason` says which.",
                 "items": {
                   "type": "object",
                   "properties": {
