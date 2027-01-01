@@ -5921,6 +5921,9 @@
           },
           "destination": {
             "$ref": "#/components/schemas/ObservedDestination"
+          },
+          "origin": {
+            "$ref": "#/components/schemas/ListedOrigin"
           }
         },
         "additionalProperties": true
@@ -5986,6 +5989,25 @@
           },
           "source": {
             "const": "observed"
+          }
+        }
+      },
+      "ListedOrigin": {
+        "type": "object",
+        "description": "Only with with=route on a list, next to destination: the airport the callsign leaves from. Marked listed, not observed.",
+        "properties": {
+          "from": {
+            "type": "string",
+            "description": "ICAO code."
+          },
+          "from_iata": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source": {
+            "const": "listed"
           }
         }
       },
